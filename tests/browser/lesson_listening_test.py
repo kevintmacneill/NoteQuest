@@ -67,6 +67,8 @@ async def run(url):
                 and not r.url.startswith("blob:") and not r.url.startswith("data:"))) else None)
             await page.route("https://fonts.googleapis.com/**",
                              lambda route: route.fulfill(status=200, content_type="text/css", body=""))
+            # legacy emoji onboarding: these flows predate the painted-avatar builder (same stub as main's older browser tests)
+            await page.route('**/assets/avatars/avatar-art-manifest.json', lambda route: route.fulfill(json={'status': 'draft', 'approvedBy': None}))
             await page.goto(url)
             await page.evaluate(FAKE_MIC)
             await page.get_by_role("button", name="Tap to Play", exact=True).click()
