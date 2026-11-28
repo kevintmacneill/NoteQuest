@@ -115,6 +115,14 @@ async def run(browser, url, width, height):
       return out;
     }''')
     assert len(set(sizes)) == 1, sizes
+    # Kevin 2026-11-28: skin tones have no names on screen (pill or tiles); screen readers
+    # still get "Skin tone N" from the labels.
+    await category('Skin').click()
+    assert (await page.locator('.nq-avatar-position-name').inner_text()).strip() == ''
+    skin_tiles = page.get_by_role('group', name='Skin', exact=True).get_by_role('button')
+    skin_text = [(await tile.inner_text()).lower().replace('coming soon', '').strip() for tile in await skin_tiles.all()]
+    assert not any(skin_text), skin_text
+    assert (await skin_tiles.first.get_attribute('aria-label')).startswith('Skin tone')
     await category('Eyes').click()
     await choice('Eyes', 'Hazel').click()
     await expect(choice('Eyes', 'Hazel')).to_have_attribute('aria-pressed', 'true')

@@ -395,3 +395,52 @@
   .nq-avatar-preview { min-height: 0; max-height: 19rem; padding-block: .3rem 0; }
   .nq-avatar-painting { max-height: 18.5rem; }
 }
+
+/* ===== Grounded child, harbor amphitheater, nameless skin tones (Kevin 2026-11-28 11:58) =====
+   "It looks like she is floating": the child stands at the bottom of the preview on a small
+   round stage riser (sand top, coral rim) with a contact shadow, so she is grounded on every
+   screen whatever part of the backdrop is behind her. */
+.nq-avatar-preview { place-items: end center; padding-block-end: 1rem; isolation: isolate; }
+.nq-avatar-painting { position: relative; z-index: 1; place-items: end center; }
+.nq-avatar-painting > canvas, .nq-avatar-painting > img { object-position: 50% 100%; }
+.nq-avatar-preview::before, .nq-avatar-preview::after {
+  content: ''; position: absolute; left: 50%; transform: translateX(-50%); border-radius: 50%; z-index: 0;
+}
+.nq-avatar-preview::before {
+  bottom: .15rem; width: min(80%, 15rem); height: 1.8rem;
+  background: radial-gradient(ellipse at 50% 38%, #fff8e6 0 40%, #f4d59b 72%, #e9bf7e 100%);
+  box-shadow: 0 .32rem 0 #ff8c7a, 0 .32rem 0 2px #e9705f, 0 .7rem .7rem #1d4a5a40;
+}
+.nq-avatar-preview::after {
+  bottom: .75rem; width: min(42%, 7.5rem); height: .75rem;
+  background: radial-gradient(ellipse, #6b4a2e66 0, #6b4a2e33 45%, #0000 72%);
+}
+.nq-avatar-preview { filter: none; }
+.nq-avatar-painting > canvas { filter: drop-shadow(0 .3rem .35rem #1d3b5a40); }
+/* Skin tones show no name: blank pill keeps its place; tiles are picture only. */
+.nq-avatar-builder .nq-avatar-position.nq-avatar-position-blank { background: none; border-color: transparent; box-shadow: none; }
+/* Wider screens: tabs size to their labels, on one line ("Accessories" no longer overflows). */
+@media (min-width: 601px) {
+  .nq-avatar-builder nav { display: flex; }
+  .nq-avatar-builder nav button { flex: 1 1 auto; white-space: nowrap; padding-inline: .4rem; }
+}
+/* Phones: the child's frame sits over the sky, so it carries its own small bandshell and stage
+   floor (same harbor colors), and the backdrop shows the sea-and-lighthouse side instead. The
+   floor runs edge to edge and continues under the panel, so it reads as ground, not a slab. */
+@media (max-width: 600px) {
+  .nq-avatar-builder { background-position: 100% 100%; }
+  .nq-avatar-controls { z-index: 2; }
+  .nq-avatar-preview {
+    --pad: clamp(.55rem, 2vw, 1.3rem);
+    margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) -1.8rem;
+    padding-block: calc(var(--pad) + .4rem) 2.8rem;
+    min-height: clamp(13rem, calc(28vh + 2.6rem), 19.6rem); max-height: 19.6rem;
+    border-radius: 1.2rem 1.2rem 0 0;
+    background:
+      linear-gradient(to top, #e5bb78 0, #f6dca6 3.7rem, #fff3da 3.7rem, #fff3da 3.95rem, #0000 3.95rem),
+      radial-gradient(circle at 50% calc(100% - 3.8rem), #fff6e4 0, #ffe9c6 7.4rem, #fffaf0 7.4rem 7.8rem,
+        #9fe3d8 7.8rem 8.6rem, #fffaf0 8.6rem 9rem, #ff8c7a 9rem 9.5rem, #0000 9.5rem);
+  }
+  .nq-avatar-preview::before { bottom: 2.1rem; }
+  .nq-avatar-preview::after { bottom: 2.7rem; }
+}

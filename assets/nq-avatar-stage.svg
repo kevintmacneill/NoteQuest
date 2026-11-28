@@ -1,63 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
-  <!-- Recital stage behind the avatar builder (Kevin 2026-11-28: calm, piano-themed).
-       Plum back wall, velvet curtains, a spotlight pool where the avatar stands (left third),
-       a wooden stage floor and a keyboard along the front edge. Kept low-contrast on purpose. -->
+  <!-- Melody Harbor amphitheater behind the avatar builder (Kevin 2026-11-28: vibrant like the
+       harbor, with the feel of a piano stage). Palette from the Nine World Art Guide, NQ-00:
+       harbor sky #A9D8FF, sea glass #69D2C3, sand #F4D59B, coral trim #FF8C7A.
+       A bandshell frames the avatar's spot (left third, x ~320); sea, a far lighthouse and a
+       sailboat stay small and soft so nothing competes with the child. -->
   <defs>
-    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3a1747"/>
-      <stop offset=".55" stop-color="#5a2668"/>
-      <stop offset="1" stop-color="#6e3274"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fc4f5"/>
+      <stop offset=".55" stop-color="#a9d8ff"/>
+      <stop offset="1" stop-color="#dff1ff"/>
     </linearGradient>
-    <radialGradient id="glow" cx=".22" cy=".55" r=".55">
-      <stop offset="0" stop-color="#ffe6b0" stop-opacity=".55"/>
-      <stop offset=".45" stop-color="#e9b37a" stop-opacity=".18"/>
-      <stop offset="1" stop-color="#e9b37a" stop-opacity="0"/>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fbfb3"/>
+      <stop offset="1" stop-color="#8fe0d4"/>
+    </linearGradient>
+    <radialGradient id="shellIn" cx=".5" cy="1" r="1">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset=".55" stop-color="#fff1d6"/>
+      <stop offset="1" stop-color="#ffe2b8"/>
     </radialGradient>
-    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff3d2" stop-opacity=".0"/>
-      <stop offset=".25" stop-color="#fff3d2" stop-opacity=".16"/>
-      <stop offset="1" stop-color="#fff3d2" stop-opacity=".26"/>
-    </linearGradient>
     <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8a4f2a"/>
-      <stop offset=".5" stop-color="#9c5c31"/>
-      <stop offset="1" stop-color="#6f3b1d"/>
+      <stop offset="0" stop-color="#f6dca6"/>
+      <stop offset="1" stop-color="#e5bb78"/>
     </linearGradient>
-    <radialGradient id="pool" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#ffe9b8" stop-opacity=".75"/>
-      <stop offset=".6" stop-color="#ffd58e" stop-opacity=".28"/>
-      <stop offset="1" stop-color="#ffd58e" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="velvet" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#5e1230"/>
-      <stop offset=".18" stop-color="#8c2343"/>
-      <stop offset=".32" stop-color="#6a1636"/>
-      <stop offset=".5" stop-color="#93284a"/>
-      <stop offset=".66" stop-color="#651434"/>
-      <stop offset=".82" stop-color="#8a2242"/>
-      <stop offset="1" stop-color="#561029"/>
-    </linearGradient>
-    <linearGradient id="valance" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#6a1636"/>
-      <stop offset="1" stop-color="#8f2646"/>
+    <linearGradient id="step" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb3a6"/>
+      <stop offset="1" stop-color="#ff8c7a"/>
     </linearGradient>
     <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f3cf7a"/>
-      <stop offset="1" stop-color="#b9842f"/>
+      <stop offset="0" stop-color="#ffe089"/>
+      <stop offset="1" stop-color="#e0a93e"/>
     </linearGradient>
     <linearGradient id="key" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fffaf0"/>
-      <stop offset="1" stop-color="#eadbc2"/>
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eee4d2"/>
     </linearGradient>
     <pattern id="keys" width="168" height="78" patternUnits="userSpaceOnUse">
       <rect width="168" height="78" fill="url(#key)"/>
-      <g stroke="#b9a383" stroke-width="2">
+      <g stroke="#c9b8a0" stroke-width="2">
         <line x1="24" y1="0" x2="24" y2="78"/><line x1="48" y1="0" x2="48" y2="78"/>
         <line x1="72" y1="0" x2="72" y2="78"/><line x1="96" y1="0" x2="96" y2="78"/>
         <line x1="120" y1="0" x2="120" y2="78"/><line x1="144" y1="0" x2="144" y2="78"/>
         <line x1="168" y1="0" x2="168" y2="78"/>
       </g>
-      <g fill="#2a1a24">
+      <g fill="#33264a">
         <rect x="16" y="0" width="14" height="46" rx="2"/><rect x="42" y="0" width="14" height="46" rx="2"/>
         <rect x="88" y="0" width="14" height="46" rx="2"/><rect x="113" y="0" width="14" height="46" rx="2"/>
         <rect x="138" y="0" width="14" height="46" rx="2"/>
@@ -65,44 +51,60 @@
     </pattern>
   </defs>
 
-  <!-- back wall with faint panelling -->
-  <rect width="1600" height="1000" fill="url(#wall)"/>
-  <g stroke="#ffffff" stroke-opacity=".035" stroke-width="3">
-    <line x1="260" y1="120" x2="260" y2="740"/><line x1="560" y1="120" x2="560" y2="740"/>
-    <line x1="860" y1="120" x2="860" y2="740"/><line x1="1160" y1="120" x2="1160" y2="740"/>
+  <!-- sky and a few soft clouds -->
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <g fill="#ffffff" fill-opacity=".85">
+    <ellipse cx="760" cy="150" rx="120" ry="34"/><ellipse cx="830" cy="128" rx="80" ry="40"/>
+    <ellipse cx="1290" cy="210" rx="140" ry="36"/><ellipse cx="1370" cy="186" rx="86" ry="42"/>
+    <ellipse cx="140" cy="110" rx="110" ry="30"/>
   </g>
-  <!-- a quiet music staff arcing across the wall -->
-  <g fill="none" stroke="#f3cf7a" stroke-opacity=".13" stroke-width="3">
-    <path d="M120 300 Q800 170 1480 300"/><path d="M120 322 Q800 192 1480 322"/>
-    <path d="M120 344 Q800 214 1480 344"/><path d="M120 366 Q800 236 1480 366"/>
-    <path d="M120 388 Q800 258 1480 388"/>
+
+  <!-- sea, far shore, lighthouse and a sailboat -->
+  <rect x="0" y="560" width="1600" height="240" fill="url(#sea)"/>
+  <g stroke="#ffffff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round">
+    <line x1="660" y1="610" x2="760" y2="610"/><line x1="900" y1="650" x2="1040" y2="650"/>
+    <line x1="1180" y1="600" x2="1260" y2="600"/><line x1="720" y1="700" x2="820" y2="700"/>
   </g>
-  <g fill="#f3cf7a" fill-opacity=".16">
-    <ellipse cx="520" cy="262" rx="13" ry="10" transform="rotate(-20 520 262)"/><rect x="530" y="200" width="4" height="60"/>
-    <ellipse cx="700" cy="232" rx="13" ry="10" transform="rotate(-20 700 232)"/><rect x="710" y="170" width="4" height="60"/>
-    <ellipse cx="1060" cy="250" rx="13" ry="10" transform="rotate(-20 1060 250)"/><rect x="1070" y="188" width="4" height="60"/>
+  <path d="M1080 562 Q1250 500 1420 540 Q1520 520 1600 548 V562 Z" fill="#7cc58e"/>
+  <g transform="translate(1440 400)">
+    <path d="M-22 150 L-14 0 H14 L22 150 Z" fill="#fffaf0"/>
+    <path d="M-19.5 105 H19.5 L20.6 125 H-20.6 Z M-17 55 H17 L18 75 H-18 Z" fill="#ff8c7a"/>
+    <rect x="-20" y="-26" width="40" height="26" rx="3" fill="#ffe089"/>
+    <path d="M-24 -26 L0 -50 L24 -26 Z" fill="#ff8c7a"/>
   </g>
-  <rect width="1600" height="1000" fill="url(#glow)"/>
-
-  <!-- stage floor -->
-  <path d="M0 700 H1600 V922 H0 Z" fill="url(#floor)"/>
-  <g stroke="#3d1f0e" stroke-opacity=".22" stroke-width="2">
-    <line x1="0" y1="752" x2="1600" y2="752"/><line x1="0" y1="808" x2="1600" y2="808"/><line x1="0" y1="866" x2="1600" y2="866"/>
+  <g transform="translate(980 585)">
+    <path d="M-40 0 H40 L28 16 H-28 Z" fill="#fffaf0"/>
+    <path d="M2 -4 V-86 L44 -8 Z" fill="#ffffff"/><path d="M-4 -8 V-70 L-34 -10 Z" fill="#ff8c7a"/>
   </g>
-  <rect x="0" y="692" width="1600" height="10" fill="#5a2f15" fill-opacity=".6"/>
 
-  <!-- spotlight on the avatar's spot -->
-  <path d="M250 -20 L470 -20 L560 790 L80 790 Z" fill="url(#beam)"/>
-  <ellipse cx="320" cy="790" rx="300" ry="62" fill="url(#pool)"/>
+  <!-- the bandshell: concentric arches framing the avatar's spot -->
+  <g transform="translate(320 900)">
+    <path d="M-700 0 A700 700 0 0 1 700 0 Z" fill="#ff8c7a"/>
+    <path d="M-676 0 A676 676 0 0 1 676 0 Z" fill="#fffaf0"/>
+    <path d="M-600 0 A600 600 0 0 1 600 0 Z" fill="#9fe3d8"/>
+    <path d="M-584 0 A584 584 0 0 1 584 0 Z" fill="#fff6e4"/>
+    <path d="M-500 0 A500 500 0 0 1 500 0 Z" fill="#ffd0a6" fill-opacity=".55"/>
+    <path d="M-488 0 A488 488 0 0 1 488 0 Z" fill="url(#shellIn)"/>
+    <!-- shell ribs -->
+    <g stroke="#f3d7ac" stroke-width="5" stroke-opacity=".8">
+      <line x1="0" y1="0" x2="-488" y2="0"/><line x1="0" y1="0" x2="-422" y2="-244"/>
+      <line x1="0" y1="0" x2="-244" y2="-422"/><line x1="0" y1="0" x2="0" y2="-488"/>
+      <line x1="0" y1="0" x2="244" y2="-422"/><line x1="0" y1="0" x2="422" y2="-244"/>
+    </g>
+    <!-- a few gold notes on the shell's crown -->
+    <g fill="#e0a93e" fill-opacity=".9">
+      <ellipse cx="-150" cy="-630" rx="15" ry="11" transform="rotate(-20 -150 -630)"/><rect x="-138" y="-700" width="5" height="68"/>
+      <ellipse cx="160" cy="-622" rx="15" ry="11" transform="rotate(-20 160 -622)"/><rect x="172" y="-692" width="5" height="68"/>
+    </g>
+  </g>
 
-  <!-- curtains -->
-  <path d="M0 0 H150 Q120 360 160 700 Q120 880 150 1000 H0 Z" fill="url(#velvet)"/>
-  <path d="M1600 0 H1450 Q1480 360 1440 700 Q1480 880 1450 1000 H1600 Z" fill="url(#velvet)"/>
-  <rect x="0" y="0" width="1600" height="34" fill="url(#valance)"/>
-  <path d="M0 34 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 Z" fill="url(#valance)"/>
-  <path d="M0 34 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0 q50 22 100 0" fill="none" stroke="url(#gold)" stroke-width="5"/>
-
-  <!-- keyboard along the front of the stage -->
+  <!-- stage floor with a coral step and the keyboard along its front edge -->
+  <rect x="0" y="800" width="1600" height="120" fill="url(#floor)"/>
+  <g stroke="#c9945a" stroke-opacity=".35" stroke-width="2">
+    <line x1="0" y1="840" x2="1600" y2="840"/><line x1="0" y1="880" x2="1600" y2="880"/>
+  </g>
+  <rect x="0" y="796" width="1600" height="8" fill="#fff3da"/>
+  <rect x="0" y="906" width="1600" height="16" fill="url(#step)"/>
   <rect x="0" y="914" width="1600" height="10" fill="url(#gold)"/>
   <rect x="0" y="922" width="1600" height="78" fill="url(#keys)"/>
 </svg>
