@@ -143,8 +143,10 @@
 /* ===== Approved Melody Harbor "Create Your Avatar" look (owner mockup, 2026-11-25) =====
    Bright scene, ornate parchment panel under a NoteQuest sign, icon tabs, glowing purple
    selection, sunburst centre card, round purple arrows with gold rims, framed tile strip and
-   big Back / Surprise Me / Done buttons. Background: a calm recital stage (Kevin 2026-11-28:
-   the village was too busy behind the avatar; use something that reinforces the piano). */
+   big Back / Surprise Me / Done buttons. Background: Melody Harbor itself (Kevin 2026-11-28),
+   the painted village around the Practice Hall and its grand piano, with the town softened
+   like a camera's depth of field so it doesn't compete with the child; piano keys along the
+   bottom edge. */
 .nq-avatar-builder {
   --mh-purple: #7a2f9c;
   --mh-purple-deep: #571c78;
@@ -153,8 +155,11 @@
   --mh-parchment: #fbf1db;
   --mh-parchment-2: #f2ddb4;
   --mh-ink: #5d1d6e;
-  background: url('nq-avatar-stage.svg') 50% 100% / cover;
-  background-color: #4a1d57;
+  background:
+    url('nq-avatar-keys.svg') left bottom / auto 2.4rem repeat-x,
+    linear-gradient(#e0a93e, #e0a93e) left bottom 2.4rem / 100% .3rem no-repeat,
+    url('nq-avatar-harbor-backdrop.webp') 0 100% / cover;
+  background-color: #6fb3ec;
   width: 100%; box-sizing: border-box;   /* never shrink to fit a tab's content */
   box-shadow: 0 .4rem 1.6rem #1d2b5a55;
   color: var(--mh-ink);
@@ -408,8 +413,8 @@
 }
 .nq-avatar-preview::before {
   bottom: .15rem; width: min(80%, 15rem); height: 1.8rem;
-  background: radial-gradient(ellipse at 50% 38%, #fff8e6 0 40%, #f4d59b 72%, #e9bf7e 100%);
-  box-shadow: 0 .32rem 0 #ff8c7a, 0 .32rem 0 2px #e9705f, 0 .7rem .7rem #1d4a5a40;
+  background: radial-gradient(ellipse at 50% 38%, #fbf5ea 0 38%, #e2d4bb 70%, #c7b293 100%);
+  box-shadow: 0 .3rem 0 #d9a441, 0 .3rem 0 2px #a8742b, 0 .7rem .8rem #2a204060;
 }
 .nq-avatar-preview::after {
   bottom: .75rem; width: min(42%, 7.5rem); height: .75rem;
@@ -424,13 +429,10 @@
   .nq-avatar-builder nav { display: flex; }
   .nq-avatar-builder nav button { flex: 1 1 auto; white-space: nowrap; padding-inline: .4rem; }
 }
-/* Phones: the child's frame shows the same harbor scene as the wide backdrop, scaled and
-   lined up so the stage floor is under her feet and the open arch and lighthouse are around her
-   (#app is a size container, so 1cqw = 1% of the builder's width). The floor runs edge to edge
-   and continues under the panel, so it reads as ground. */
-#app:has(.nq-avatar-builder) { container-type: inline-size; }
+/* Phones: the child's frame shows the same painted harbor (Practice Hall behind her); the
+   builder keeps the keys along its bottom edge. */
 @media (max-width: 600px) {
-  .nq-avatar-builder { background-position: 100% 100%; }
+  .nq-avatar-builder { background-position: left bottom, left bottom 2.4rem, 0 100%; }
   .nq-avatar-controls { z-index: 2; }
   .nq-avatar-preview {
     --pad: clamp(.55rem, 2vw, 1.3rem);
@@ -439,10 +441,7 @@
     padding-block: calc(var(--pad) + .4rem) 2.8rem;
     height: var(--h); min-height: 0; max-height: none;
     border-radius: 1.2rem 1.2rem 0 0;
-    background:
-      linear-gradient(to top, #e5bb78 0, #f6dca6 3.7rem, #fff3da 3.7rem, #fff3da 3.95rem, #0000 3.95rem),
-      url('nq-avatar-stage.svg') 0 calc(var(--h) - 3.95rem - 125cqw) / 250cqw auto no-repeat,
-      #a9d8ff;
+    background: url('nq-avatar-harbor-backdrop.webp') 8% 80% / cover, #6fb3ec;
   }
   .nq-avatar-preview::before { bottom: 2.1rem; }
   .nq-avatar-preview::after { bottom: 2.7rem; }
