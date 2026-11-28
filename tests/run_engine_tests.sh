@@ -41,3 +41,6 @@ node tests/world_theme_node.js
 
 # M6 synthetic manifest/compositor foundation (no production art).
 node tests/avatar_art_factory_node.js
+
+# Pure replacement-UI route and profile admission.
+node tests/routes_node.js
