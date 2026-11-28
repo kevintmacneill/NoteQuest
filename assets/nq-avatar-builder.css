@@ -347,3 +347,51 @@
 .nq-onboard-body{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .nq-onboard-body label{display:flex;flex:1;align-items:center;gap:8px;min-height:48px;padding:0 12px;border:1px solid #b99b67;border-radius:12px;cursor:pointer}
 .nq-onboard-body input{accent-color:#376b6b}
+
+/* ===== Tighter builder, bigger child (Kevin 2026-11-28 11:20) =====
+   "The avatar picture should be bigger on all displays. The different sections are too big."
+   The preview draws the 'figure' crop (the child, not a mostly empty 512 px square); tabs are
+   icon-beside-label and shorter; tiles give most of their height to the picture, with the
+   name on one or two tight lines and "Coming soon" as a small badge over the picture. */
+.nq-avatar-preview { padding-block: .6rem .2rem; box-sizing: border-box; }
+.nq-avatar-painting { max-height: 34rem; }
+.nq-avatar-builder nav { gap: .25rem; }
+.nq-avatar-builder nav button {
+  display: flex; align-items: center; justify-content: center; gap: .25rem;
+  min-height: 2.5rem; padding: .2rem .25rem; line-height: 1.05;
+  font-size: clamp(.74rem, 1.3vw, .92rem);
+}
+.nq-avatar-builder nav .nq-avatar-icon { flex: none; width: 1.25rem; height: 1.25rem; }
+.nq-avatar-builder h1 { margin-block: .1rem .45rem; }
+.nq-avatar-carousel { margin-block: .45rem .15rem; }
+.nq-avatar-position { margin-block: .2rem .4rem; }
+.nq-avatar-choices { padding: .35rem; gap: .35rem; }
+.nq-avatar-choices button,
+.nq-avatar-choices button.nq-avatar-soon {
+  position: relative;
+  flex: 0 0 4.9rem; height: 6.2rem; padding: .2rem .15rem .25rem;
+  grid-template-rows: minmax(0, 1fr) auto; gap: .1rem; align-content: stretch;
+  font-size: .76rem; line-height: 1.05;
+}
+.nq-avatar-choices button > :not(.nq-avatar-swatch):not(.nq-avatar-soon-label) {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.nq-avatar-choices .nq-avatar-soon-label {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%);
+  padding: .08rem .3rem; border-radius: .5rem;
+  background: #fffaf0e6; border: 1px solid #b5a593;
+  font-size: .5rem; letter-spacing: .02em; white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .nq-avatar-preview { min-height: clamp(10.5rem, 28vh, 17rem); max-height: 17rem; }
+  .nq-avatar-painting { max-height: clamp(10rem, 27vh, 16.5rem); }
+  .nq-avatar-builder nav button { min-height: 2.35rem; font-size: .74rem; gap: .2rem; padding-inline: .15rem; }
+  .nq-avatar-builder nav .nq-avatar-icon { width: 1.05rem; height: 1.05rem; }
+}
+@media (max-height: 460px) and (min-width: 601px) {
+  .nq-avatar-builder nav button { min-height: 2.2rem; font-size: clamp(.64rem, 1.4vw, .74rem); gap: .15rem; }
+  .nq-avatar-builder nav .nq-avatar-icon { width: .95rem; height: .95rem; }
+  .nq-avatar-choices button, .nq-avatar-choices button.nq-avatar-soon { height: 5rem; flex-basis: 4.4rem; }
+  .nq-avatar-preview { min-height: 0; max-height: 19rem; padding-block: .3rem 0; }
+  .nq-avatar-painting { max-height: 18.5rem; }
+}

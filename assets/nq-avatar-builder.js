@@ -194,7 +194,7 @@
       painting.classList.add('pending');
       preview.querySelector('.pending')?.remove();
       preview.append(painting);
-      Promise.resolve().then(() => art.draw(painting, selected, 'front')).then(() => {
+      Promise.resolve().then(() => art.draw(painting, selected, 'figure')).then(() => {
         if (revision !== current || !page.isConnected) return;
         painting.classList.remove('pending');
         preview.replaceChildren(painting);
