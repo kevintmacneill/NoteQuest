@@ -143,8 +143,8 @@
 /* ===== Approved Melody Harbor "Create Your Avatar" look (owner mockup, 2026-11-25) =====
    Bright scene, ornate parchment panel under a NoteQuest sign, icon tabs, glowing purple
    selection, sunburst centre card, round purple arrows with gold rims, framed tile strip and
-   big Back / Surprise Me / Done buttons. Background: the bright village layers until the
-   painted harbor boardwalk background (lighthouse, boats) is approved. */
+   big Back / Surprise Me / Done buttons. Background: a calm recital stage (Kevin 2026-11-28:
+   the village was too busy behind the avatar; use something that reinforces the piano). */
 .nq-avatar-builder {
   --mh-purple: #7a2f9c;
   --mh-purple-deep: #571c78;
@@ -153,13 +153,9 @@
   --mh-parchment: #fbf1db;
   --mh-parchment-2: #f2ddb4;
   --mh-ink: #5d1d6e;
-  background:
-    linear-gradient(180deg, #ffffff00 55%, #ffe9b833),
-    url('nq-overlook-foreground-v2.webp') 30% 85% / cover,
-    url('nq-overlook-city-v2.webp') 30% 85% / cover,
-    url('nq-overlook-mountains-v2.webp') 30% 85% / cover,
-    url('nq-overlook-sky-v2.webp') 30% 85% / cover;
-  background-color: #8fc9f5;
+  background: url('nq-avatar-stage.svg') 50% 100% / cover;
+  background-color: #4a1d57;
+  width: 100%; box-sizing: border-box;   /* never shrink to fit a tab's content */
   box-shadow: 0 .4rem 1.6rem #1d2b5a55;
   color: var(--mh-ink);
 }
@@ -260,6 +256,13 @@
 .nq-avatar-position::before, .nq-avatar-position::after {
   position: absolute; display: none;
 }
+/* Same size on every tab (Kevin 2026-11-28); long names end in an ellipsis. */
+.nq-avatar-position { justify-content: center; width: min(13rem, 92%); box-sizing: border-box; }
+.nq-avatar-position-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nq-avatar-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
 
 /* Framed strip of picture tiles with labels underneath. */
 .nq-avatar-choices {
@@ -274,6 +277,15 @@
   border: 1.5px solid #e1c793; border-radius: .7rem;
   background: linear-gradient(180deg, #fffdf7, #fbf0da);
   color: var(--mh-ink); font: 700 .82rem/1.1 Georgia, serif;
+}
+/* One tile size on every tab (Kevin 2026-11-28): the strip no longer grows or shrinks, so
+   the builder and its backdrop stay put when switching tabs. Room for a two-line name plus
+   "Coming soon"; the strip scrolls sideways when there are more tiles than fit. */
+.nq-avatar-choices { justify-content: safe center; }
+.nq-avatar-choices button,
+.nq-avatar-choices button.nq-avatar-soon {
+  flex: 0 0 5rem; height: 7rem; min-height: 0; box-sizing: border-box;
+  grid-template-rows: 3rem auto auto; align-content: start;
 }
 .nq-avatar-choices button[aria-pressed="true"] {
   border: 2.5px solid #b56ad8; box-shadow: 0 0 0 2px #f3dcff, 0 0 .5rem #b66ae288;
@@ -322,7 +334,7 @@
   .nq-avatar-builder nav .nq-avatar-icon { width: 1.05rem; height: 1.05rem; }
   .nq-avatar-builder .nq-avatar-arrow { width: 2.8rem; height: 2.8rem; min-height: 2.8rem; }
   .nq-avatar-choices { padding: .3rem; }
-  .nq-avatar-choices button { grid-template-rows: 2.2rem auto; min-height: 3.9rem; }
+  .nq-avatar-choices button, .nq-avatar-choices button.nq-avatar-soon { grid-template-rows: 2.2rem auto auto; height: 5.6rem; }
   .nq-avatar-position { padding-block: .15rem; margin-block: .15rem .3rem; }
   .nq-avatar-actions button { min-height: 2.8rem; font-size: 1.1rem; }
   .nq-avatar-preview { min-height: 11rem; }

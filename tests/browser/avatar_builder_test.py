@@ -100,6 +100,22 @@ async def run(browser, url, width, height):
     ]
     await expect(choice('Eyes', 'Brown')).to_have_attribute('aria-pressed', 'true')
     await expect(page.locator('.nq-avatar-position')).to_contain_text('Brown · 2 of 8 · Selected')
+    # Kevin 2026-11-28: the pill shows only the name; position and state are for screen readers.
+    await expect(page.locator('.nq-avatar-position-name')).to_have_text('Brown')
+    # Kevin 2026-11-28: the builder, the pill and the tiles keep one size on every tab, so the
+    # backdrop never re-zooms when switching tabs.
+    sizes = await page.evaluate('''async () => {
+      const out = [];
+      for (const tab of document.querySelectorAll('.nq-avatar-builder nav button')) {
+        tab.click(); await new Promise(r => setTimeout(r, 120));
+        const box = s => { const r = document.querySelector(s).getBoundingClientRect(); return Math.round(r.width) + 'x' + Math.round(r.height); };
+        const tiles = [...document.querySelectorAll('.nq-avatar-choices button')].map(t => { const r = t.getBoundingClientRect(); return Math.round(r.width) + 'x' + Math.round(r.height); });
+        out.push([box('.nq-avatar-builder'), box('.nq-avatar-position'), ...new Set(tiles)].join(' '));
+      }
+      return out;
+    }''')
+    assert len(set(sizes)) == 1, sizes
+    await category('Eyes').click()
     await choice('Eyes', 'Hazel').click()
     await expect(choice('Eyes', 'Hazel')).to_have_attribute('aria-pressed', 'true')
     assert (await page.evaluate('window.nqTestLook'))['eyeColor'] == 'ec-hazel'

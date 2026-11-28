@@ -297,8 +297,12 @@
       const state = field !== 'accessory' ? 'Selected'
         : centre === 'acc-none' ? (worn(look).length ? 'Tap to take all off' : 'Selected')
         : worn(look).includes(centre) ? 'Wearing' : 'Tap to wear';
-      position.textContent = soon ? name(centre) + ' · ' + state + ' · ' + soon + ' more coming soon'
-        : name(centre) + ' · ' + (index + 1) + ' of ' + options.length + ' · ' + state;
+      // Kevin 2026-11-28: the pill shows only the name of what's picked ("Buns"). Position and
+      // state stay available to screen readers in a visually hidden span.
+      const shown = create('span', name(centre), 'nq-avatar-position-name');
+      const spoken = create('span', soon ? ' · ' + state + ' · ' + soon + ' more coming soon'
+        : ' · ' + (index + 1) + ' of ' + options.length + ' · ' + state, 'nq-avatar-sr');
+      position.replaceChildren(shown, spoken);
       prev.disabled = !neighbor(-1);
       next.disabled = !neighbor(1);
       stage.replaceChildren();
