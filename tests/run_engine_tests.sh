@@ -41,3 +41,6 @@ node tests/world_theme_node.js
 
 # M6 synthetic manifest/compositor foundation (no production art).
 node tests/avatar_art_factory_node.js
+
+# Stable cosmetic egg color and legacy fallback.
+node tests/egg_color_node.js /tmp/nq-engine.js
