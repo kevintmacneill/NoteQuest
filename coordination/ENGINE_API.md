@@ -429,7 +429,12 @@ Phase 1 supports multiple learners sharing one device. Playing the same learners
 
 On divergence the canonical cloud document is left alone. The engine attempts a copy to `<saveFormat().cloud>-conflict-<ms>`, stays in device mode and emits `save:conflict {where:'cloud', backedUp}`. A successful copy stores the remote revision in the device-only `conflictBackedUp` marker and later launches skip a repeat copy of that revision. A failed copy can be retried. Portable save codes omit both markers. Incoming markers are ignored and the receiving device keeps its own trusted baseline, if present.
 
+## World availability (WP-0.6)
+
+`learn.worldState(worldId)` returns a fresh frozen result `{exists, unlocked, contentReady, types, grownUp, childStops, adultOnlyStops, notReadyStops}`; both arrays are frozen too. Unknown worlds return false flags, zero counts and empty arrays. `unlocked` uses the same current-learner admission gate as `learn.start`; it is false without a learner. An authored all-human stop (self, teacher, caregiver) is not a required child lesson; missing child generators never turn a child-learning stop into an adult-only stop. `contentReady` requires at least one child-learning stop, at least one valid playable child skill in every such stop and no invalid playable child content. `types` lists valid playable non-human types; `grownUp` counts human skills independently. `notReadyStops` identifies child stops with missing playable content or invalid data. The placement UI separately checks Phase 1 rollout (Harbor/Amazon), a supported playable child skill in every child-learning stop, and checks eligibility again on submit. Check placement additionally requires that the next destination passes that predicate. Content readiness does not grant admission or activate unfinished worlds. E4 progression and remaining route selector adoption are separate work; actual device/browser regressions and version reconciliation are required before merge.
+
 ## Changelog
+- **1.10.2 (proposed; was 1.8.9 in #143):** Expose world content readiness and admission to placement.
 - **1.10.1 (proposed):** `of-cream` (cream starter T-shirt) appended to the outfit catalog.
 - **1.10.0 (proposed):** Avatar eye color: `eyeColor` and `eyeColorBase` in the catalog, and `eyeColor` in looks. Saves without it read as brown.
 - **1.9.0 (proposed):** More than one avatar accessory, one per spot: `accessorySlot` in the catalog and `accessories` in looks. Existing single-accessory saves read unchanged.

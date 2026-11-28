@@ -17,7 +17,7 @@ function load(store){STORE=store||{};vm.runInThisContext(SRC);const NQ=window.NQ
 
 // ---------- data ----------
 let {NQ}=load();const C=NQ.learn.curriculum();
-eq('engine version',NQ.version,'1.10.1');
+eq('engine version',NQ.version,'1.10.2');
 eq('curriculum id and version',[C.id,C.version],['3.2','3.2']);
 eq('9 worlds, 70 stops, 210 skills',[C.levels.length,C.stops.length,C.skills.length],[9,70,210]);
 // the approved file lives in coordination/ (never published), so the browser runner skips this; build_v32.py --check covers it too
@@ -533,6 +533,45 @@ const full=({eyeColor='ec-brown',...l})=>({...l,accessories:l.accessory==='acc-n
   raw3.profiles.find(x=>x.id===oldIds[0]).look={...base};
   eq('a look saved before eye color shows brown',load({[gameKey]:JSON.stringify(raw3)}).NQ.profiles.displayLook(oldIds[0]).eyeColor,'ec-brown');
   eq('a pre-1.10.0 look still saves',legacy.NQ.profiles.setLook(oldIds[0],{...base}).look.eyeColor,'ec-brown');
+}
+// WP-0.6: availability is a read; content readiness does not grant admission.
+{
+  const {NQ: game,store}=load({});
+  eq('unknown world is safely unavailable',game.learn.worldState('unknown'),{exists:false,unlocked:false,contentReady:false,types:[],grownUp:0,childStops:0,adultOnlyStops:0,notReadyStops:[]});
+  t('no active learner means no world is unlocked',!game.learn.worldState('NQ-00').unlocked);
+  game.profiles.create('Harbor learner','🎵');
+  const before=JSON.stringify(game.state()), disk=JSON.stringify(store);
+  const harbor=game.learn.worldState('NQ-00'), amazon=game.learn.worldState('NQ-01');
+  t('Harbor stays ready with intentional adult-only stops',harbor.exists&&harbor.unlocked&&harbor.contentReady&&harbor.childStops===4&&harbor.adultOnlyStops===2&&harbor.grownUp===8);
+  const table=game.learn.levels().map(l=>game.learn.worldState(l.id));
+  eq('v3.2 readiness table',table.map(w=>w.contentReady),[true,true,true,true,false,true,true,false,false]);
+  eq('unavailable child stops stay blocking',table.map(w=>w.notReadyStops),[[],[],[],[],['NQ-04-U08'],[],[],['NQ-07-U03'],[]]);
+  t('capstone has no child-learning stops',table[8].childStops===0&&table[8].adultOnlyStops===8);
+  t('world result and both arrays frozen',Object.isFrozen(harbor)&&Object.isFrozen(harbor.types)&&Object.isFrozen(harbor.notReadyStops));
+  t('fresh result and arrays',harbor!==game.learn.worldState('NQ-00')&&harbor.types!==game.learn.worldState('NQ-00').types);
+   const capstone=game.learn.worldState('NQ-08');
+   t('grown-up-only capstone is not child-content ready',capstone.exists&&!capstone.contentReady&&capstone.types.length===0&&capstone.grownUp>0);
+  t('Amazon has discoverable types but stays locked for a new learner',amazon.exists&&!amazon.unlocked&&amazon.types.length>0);
+  const expected=[...new Set(C.stops.filter(s=>s.level==='NQ-00').flatMap(s=>s.skills).filter(id=>game.learn.playable(id).playable&&!['self','teacher','caregiver'].includes(game.learn.skill(id).content.type)).map(id=>game.learn.skill(id).content.type))];
+  eq('available types match live Harbor skill generators',harbor.types,expected);
+  try{harbor.types.length=0}catch(_){}
+  eq('caller cannot change later availability results',game.learn.worldState('NQ-00').types,expected);
+  eq('world query leaves in-memory and persisted saves alone',[JSON.stringify(game.state()),JSON.stringify(store)],[before,disk]);
+  // Test-only authoring mutations; classify by authored type, not generator availability.
+  const st=game.learn.curriculum().stops.find(x=>x.id==='NQ-00-U01');
+  const child=st.skills.map(id=>game.learn.skill(id)), saved=child.map(x=>x.content);
+  try{
+    child.forEach(x=>{x.content={...x.content,type:'futureTestOnly'}});
+    const missing=game.learn.worldState('NQ-00');
+    t('authored child stop is not exempt when no generators exist',!missing.contentReady&&missing.notReadyStops.includes(st.id)&&missing.childStops===4);
+    child.forEach(x=>{x.content={...x.content,type:'caregiver'}});
+    const adult=game.learn.worldState('NQ-00');
+    t('authored adult-only stop is exempt if other child stops exist',adult.contentReady&&adult.adultOnlyStops===3&&adult.childStops===3);
+  }finally{child.forEach((x,i)=>{x.content=saved[i]})}
+  game.placement.pick('NQ-01');
+  t('grown-up placement unlocks only the active learner',game.learn.worldState('NQ-01').unlocked);
+  game.profiles.create('Other learner','🎵');
+  t('switching learners rechecks admission',!game.learn.worldState('NQ-01').unlocked);
 }
 console.log(ok+' passed, '+bad+' failed');
   if(bad)process.exit(1);
