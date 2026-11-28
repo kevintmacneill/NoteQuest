@@ -36,6 +36,8 @@ node tests/milestone_cues_node.js
 # Runtime atlas capability and exact routing (WP-2.3).
 node tests/worlds_node.js
 
+# Local device setup must stay separate from learner saves and previews.
+node tests/device_setup_node.js /tmp/nq-engine.js
 # Pure WP-T1 theme identity, manifest coverage and asset paths.
 node tests/world_theme_node.js
 
