@@ -1,23 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
   <!-- Melody Harbor amphitheater behind the avatar builder (Kevin 2026-11-28: vibrant like the
-       harbor, with the feel of a piano stage). Palette from the Nine World Art Guide, NQ-00:
-       harbor sky #A9D8FF, sea glass #69D2C3, sand #F4D59B, coral trim #FF8C7A.
-       A bandshell frames the avatar's spot (left third, x ~320); sea, a far lighthouse and a
-       sailboat stay small and soft so nothing competes with the child. -->
+       harbor, piano-stage feel, harbor decor in the sky and background). NQ-00 palette from the
+       Nine World Art Guide: harbor sky #A9D8FF, sea glass #69D2C3, sand #F4D59B, coral #FF8C7A.
+       The child stands at x ~320 (left third) on the sandy stage. An open bandshell arch frames
+       her with the harbor visible through it; decor sits beside her and up high, never behind
+       her: the lighthouse (music-note lamp) to her left, bunting with music-note pennants and gulls
+       across the sky, the town and boats on the far shore to her right. -->
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#7fc4f5"/>
-      <stop offset=".55" stop-color="#a9d8ff"/>
-      <stop offset="1" stop-color="#dff1ff"/>
+      <stop offset="0" stop-color="#6fbaf2"/>
+      <stop offset=".6" stop-color="#a9d8ff"/>
+      <stop offset="1" stop-color="#e3f3ff"/>
     </linearGradient>
     <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4fbfb3"/>
+      <stop offset="0" stop-color="#3fb3a8"/>
       <stop offset="1" stop-color="#8fe0d4"/>
     </linearGradient>
-    <radialGradient id="shellIn" cx=".5" cy="1" r="1">
-      <stop offset="0" stop-color="#fffaf0"/>
-      <stop offset=".55" stop-color="#fff1d6"/>
-      <stop offset="1" stop-color="#ffe2b8"/>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff6c8"/>
+      <stop offset=".5" stop-color="#ffe9a0" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#f6dca6"/>
@@ -51,52 +53,54 @@
     </pattern>
   </defs>
 
-  <!-- sky and a few soft clouds -->
+  <!-- sky, sun glow, clouds -->
   <rect width="1600" height="1000" fill="url(#sky)"/>
-  <g fill="#ffffff" fill-opacity=".85">
-    <ellipse cx="760" cy="150" rx="120" ry="34"/><ellipse cx="830" cy="128" rx="80" ry="40"/>
-    <ellipse cx="1290" cy="210" rx="140" ry="36"/><ellipse cx="1370" cy="186" rx="86" ry="42"/>
-    <ellipse cx="140" cy="110" rx="110" ry="30"/>
+  <circle cx="1180" cy="190" r="190" fill="url(#sun)"/>
+  <g fill="#ffffff" fill-opacity=".9">
+    <ellipse cx="760" cy="190" rx="120" ry="32"/><ellipse cx="830" cy="168" rx="80" ry="40"/>
+    <ellipse cx="1300" cy="250" rx="140" ry="34"/><ellipse cx="1380" cy="226" rx="86" ry="40"/>
+    <ellipse cx="120" cy="190" rx="100" ry="28"/><ellipse cx="180" cy="172" rx="62" ry="32"/>
+  </g>
+  <!-- gulls -->
+  <g fill="none" stroke="#4f6580" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M54 300 q8 -9 16 0 q8 -9 16 0"/><path d="M114 270 q8 -9 16 0 q8 -9 16 0"/><path d="M604 250 q8 -9 16 0 q8 -9 16 0"/><path d="M674 226 q8 -9 16 0 q8 -9 16 0"/><path d="M1004 320 q8 -9 16 0 q8 -9 16 0"/><path d="M1164 300 q8 -9 16 0 q8 -9 16 0"/></g>
+
+  <!-- sea and far shore with the town (right of the child) -->
+  <rect x="0" y="600" width="1600" height="200" fill="url(#sea)"/>
+  <path d="M520 602 Q700 560 900 580 Q1150 548 1400 574 Q1520 560 1600 578 V602 Z" fill="#86cf96"/>
+  <!-- harbor town -->
+  <g><rect x="600" y="558" width="40" height="38" fill="#fff1d6"/><path d="M595 558 L620.0 536 L645 558 Z" fill="#ff8c7a"/><rect x="614" y="570" width="12" height="13" rx="2" fill="#5aa9c9" fill-opacity=".7"/><rect x="648" y="549" width="40" height="47" fill="#ffe9c6"/><path d="M643 549 L668.0 527 L693 549 Z" fill="#69d2c3"/><rect x="662" y="561" width="12" height="13" rx="2" fill="#5aa9c9" fill-opacity=".7"/><rect x="700" y="540" width="40" height="56" fill="#fffaf0"/><path d="M695 540 L720.0 518 L745 540 Z" fill="#ffd36a"/><rect x="714" y="552" width="12" height="13" rx="2" fill="#5aa9c9" fill-opacity=".7"/><rect x="752" y="558" width="40" height="38" fill="#fff1d6"/><path d="M747 558 L772.0 536 L797 558 Z" fill="#7fb8ff"/><rect x="766" y="570" width="12" height="13" rx="2" fill="#5aa9c9" fill-opacity=".7"/><rect x="1060" y="543" width="40" height="47" fill="#ffe9c6"/><path d="M1055 543 L1080.0 521 L1105 543 Z" fill="#ff8c7a"/><rect x="1074" y="555" width="12" height="13" rx="2" fill="#5aa9c9" fill-opacity=".7"/><rect x="1110" y="534" width="40" height="56" fill="#fffaf0"/><path d="M1105 534 L1130.0 512 L1155 534 Z" fill="#69d2c3"/><rect x="1124" y="546" width="12" height="13" rx="2" fill="#5aa9c9" fill-opacity=".7"/><rect x="1162" y="552" width="40" height="38" fill="#fff1d6"/><path d="M1157 552 L1182.0 530 L1207 552 Z" fill="#ffd36a"/><rect x="1176" y="564" width="12" height="13" rx="2" fill="#5aa9c9" fill-opacity=".7"/><rect x="1214" y="543" width="40" height="47" fill="#ffe9c6"/><path d="M1209 543 L1234.0 521 L1259 543 Z" fill="#7fb8ff"/><rect x="1228" y="555" width="12" height="13" rx="2" fill="#5aa9c9" fill-opacity=".7"/><rect x="1266" y="534" width="40" height="56" fill="#fffaf0"/><path d="M1261 534 L1286.0 512 L1311 534 Z" fill="#ff8c7a"/><rect x="1280" y="546" width="12" height="13" rx="2" fill="#5aa9c9" fill-opacity=".7"/></g>
+  <g stroke="#ffffff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round">
+    <line x1="560" y1="650" x2="640" y2="650"/><line x1="900" y1="690" x2="1040" y2="690"/>
+    <line x1="1180" y1="640" x2="1260" y2="640"/><line x1="60" y1="700" x2="140" y2="700"/>
+  </g>
+  <!-- sailboats -->
+  <g transform="translate(620 690)"><path d="M-34 0 H34 L24 14 H-24 Z" fill="#ff8c7a"/><path d="M2 -4 V-70 L38 -8 Z" fill="#fffaf0"/><path d="M-4 -8 V-54 L-28 -10 Z" fill="#69d2c3"/></g>
+  <g transform="translate(980 640)"><path d="M-30 0 H30 L22 12 H-22 Z" fill="#fffaf0"/><path d="M2 -4 V-62 L34 -8 Z" fill="#ffffff"/><path d="M-4 -8 V-48 L-26 -10 Z" fill="#ff8c7a"/></g>
+  <!-- the harbor lighthouse (staff-and-clef motif) on rocks, to the child's left -->
+  <g transform="translate(130 640)">
+    <path d="M-62 0 Q-56 -22 -20 -26 Q8 -36 34 -24 Q62 -18 70 0 Z" fill="#93a39b"/>
+    <path d="M-24 -20 L-16 -190 H16 L24 -20 Z" fill="#fffaf0"/>
+    <path d="M-22 -58 H22 L21.2 -82 H-21.2 Z M-19.6 -118 H19.6 L19 -138 H-19 Z" fill="#ff8c7a"/>
+    <g stroke="#ff8c7a" stroke-opacity=".4" stroke-width="2"><line x1="-20" y1="-94" x2="20" y2="-94"/><line x1="-20" y1="-101" x2="20" y2="-101"/><line x1="-20" y1="-108" x2="20" y2="-108"/></g>
+    <rect x="-25" y="-197" width="50" height="9" rx="3" fill="#e0a93e"/>
+    <rect x="-18" y="-234" width="36" height="37" rx="5" fill="#ffe089"/>
+    <g fill="#e0703f"><ellipse cx="-4" cy="-206" rx="6.5" ry="5" transform="rotate(-20 -4 -206)"/><rect x="1.5" y="-228" width="3" height="22"/><path d="M4.5 -228 q10 4 8 14 q-2 -6 -8 -7 Z"/></g>
+    <path d="M-25 -234 L0 -262 L25 -234 Z" fill="#ff8c7a"/><circle cx="0" cy="-267" r="4.5" fill="#e0a93e"/>
   </g>
 
-  <!-- sea, far shore, lighthouse and a sailboat -->
-  <rect x="0" y="560" width="1600" height="240" fill="url(#sea)"/>
-  <g stroke="#ffffff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round">
-    <line x1="660" y1="610" x2="760" y2="610"/><line x1="900" y1="650" x2="1040" y2="650"/>
-    <line x1="1180" y1="600" x2="1260" y2="600"/><line x1="720" y1="700" x2="820" y2="700"/>
-  </g>
-  <path d="M1080 562 Q1250 500 1420 540 Q1520 520 1600 548 V562 Z" fill="#7cc58e"/>
-  <g transform="translate(1440 400)">
-    <path d="M-22 150 L-14 0 H14 L22 150 Z" fill="#fffaf0"/>
-    <path d="M-19.5 105 H19.5 L20.6 125 H-20.6 Z M-17 55 H17 L18 75 H-18 Z" fill="#ff8c7a"/>
-    <rect x="-20" y="-26" width="40" height="26" rx="3" fill="#ffe089"/>
-    <path d="M-24 -26 L0 -50 L24 -26 Z" fill="#ff8c7a"/>
-  </g>
-  <g transform="translate(980 585)">
-    <path d="M-40 0 H40 L28 16 H-28 Z" fill="#fffaf0"/>
-    <path d="M2 -4 V-86 L44 -8 Z" fill="#ffffff"/><path d="M-4 -8 V-70 L-34 -10 Z" fill="#ff8c7a"/>
-  </g>
-
-  <!-- the bandshell: concentric arches framing the avatar's spot -->
-  <g transform="translate(320 900)">
-    <path d="M-700 0 A700 700 0 0 1 700 0 Z" fill="#ff8c7a"/>
-    <path d="M-676 0 A676 676 0 0 1 676 0 Z" fill="#fffaf0"/>
-    <path d="M-600 0 A600 600 0 0 1 600 0 Z" fill="#9fe3d8"/>
-    <path d="M-584 0 A584 584 0 0 1 584 0 Z" fill="#fff6e4"/>
-    <path d="M-500 0 A500 500 0 0 1 500 0 Z" fill="#ffd0a6" fill-opacity=".55"/>
-    <path d="M-488 0 A488 488 0 0 1 488 0 Z" fill="url(#shellIn)"/>
-    <!-- shell ribs -->
-    <g stroke="#f3d7ac" stroke-width="5" stroke-opacity=".8">
-      <line x1="0" y1="0" x2="-488" y2="0"/><line x1="0" y1="0" x2="-422" y2="-244"/>
-      <line x1="0" y1="0" x2="-244" y2="-422"/><line x1="0" y1="0" x2="0" y2="-488"/>
-      <line x1="0" y1="0" x2="244" y2="-422"/><line x1="0" y1="0" x2="422" y2="-244"/>
-    </g>
-    <!-- a few gold notes on the shell's crown -->
-    <g fill="#e0a93e" fill-opacity=".9">
-      <ellipse cx="-150" cy="-630" rx="15" ry="11" transform="rotate(-20 -150 -630)"/><rect x="-138" y="-700" width="5" height="68"/>
-      <ellipse cx="160" cy="-622" rx="15" ry="11" transform="rotate(-20 160 -622)"/><rect x="172" y="-692" width="5" height="68"/>
+  <!-- open bandshell arch framing the child; the harbor shows through it -->
+  <g transform="translate(320 800)" fill="none">
+    <path d="M-512 0 A512 512 0 0 1 512 0" stroke="#ff8c7a" stroke-width="22"/>
+    <path d="M-494 0 A494 494 0 0 1 494 0" stroke="#fffaf0" stroke-width="14"/>
+    <path d="M-474 0 A474 474 0 0 1 474 0" stroke="#69d2c3" stroke-width="26"/>
+    <path d="M-454 0 A454 454 0 0 1 454 0" stroke="#fffaf0" stroke-width="12"/>
+    <g fill="#ffe089" stroke="#e0a93e" stroke-width="3">
+      <circle cx="0" cy="-474" r="11"/><circle cx="-335" cy="-335" r="9"/><circle cx="335" cy="-335" r="9"/>
     </g>
   </g>
+  <!-- arch feet: coral pillars standing on the stage -->
+  <rect x="-212" y="760" width="56" height="46" rx="8" fill="#ff8c7a"/>
+  <rect x="796" y="760" width="56" height="46" rx="8" fill="#ff8c7a"/>
 
   <!-- stage floor with a coral step and the keyboard along its front edge -->
   <rect x="0" y="800" width="1600" height="120" fill="url(#floor)"/>
@@ -107,4 +111,30 @@
   <rect x="0" y="906" width="1600" height="16" fill="url(#step)"/>
   <rect x="0" y="914" width="1600" height="10" fill="url(#gold)"/>
   <rect x="0" y="922" width="1600" height="78" fill="url(#keys)"/>
+  <!-- bunting with music-note pennants -->
+  <path d="M-40 24 Q250.0 111.0 540 30 M540 30 Q810.0 110.0 1080 22 M1080 22 Q1360.0 110.0 1640 30" fill="none" stroke="#8a6a4a" stroke-width="3" stroke-opacity=".8"/>
+  <g transform="translate(24 41) rotate(13.3)"><path d="M-17 0 H17 L0 40 Z" fill="#ff8c7a"/></g>
+  <g transform="translate(89 54) rotate(9.7)"><path d="M-17 0 H17 L0 40 Z" fill="#69d2c3"/></g>
+  <g transform="translate(153 63) rotate(6.1)"><path d="M-17 0 H17 L0 40 Z" fill="#ffd36a"/><g transform="rotate(-6.1)" fill="#ffffff"><ellipse cx="-2" cy="20" rx="5" ry="3.6" transform="rotate(-20 -2 20)"/><rect x="2.2" y="5" width="2" height="15"/></g></g>
+  <g transform="translate(218 68) rotate(2.4)"><path d="M-17 0 H17 L0 40 Z" fill="#7fb8ff"/></g>
+  <g transform="translate(282 69) rotate(-1.3)"><path d="M-17 0 H17 L0 40 Z" fill="#ffffff"/></g>
+  <g transform="translate(347 65) rotate(-4.9)"><path d="M-17 0 H17 L0 40 Z" fill="#ff8c7a"/><g transform="rotate(4.9)" fill="#ffffff"><ellipse cx="-2" cy="20" rx="5" ry="3.6" transform="rotate(-20 -2 20)"/><rect x="2.2" y="5" width="2" height="15"/></g></g>
+  <g transform="translate(411 58) rotate(-8.6)"><path d="M-17 0 H17 L0 40 Z" fill="#69d2c3"/></g>
+  <g transform="translate(476 46) rotate(-12.1)"><path d="M-17 0 H17 L0 40 Z" fill="#ffd36a"/></g>
+  <g transform="translate(600 46) rotate(12.8)"><path d="M-17 0 H17 L0 40 Z" fill="#7fb8ff"/><g transform="rotate(-12.8)" fill="#ffffff"><ellipse cx="-2" cy="20" rx="5" ry="3.6" transform="rotate(-20 -2 20)"/><rect x="2.2" y="5" width="2" height="15"/></g></g>
+  <g transform="translate(660 57) rotate(9.0)"><path d="M-17 0 H17 L0 40 Z" fill="#ffffff"/></g>
+  <g transform="translate(720 65) rotate(5.1)"><path d="M-17 0 H17 L0 40 Z" fill="#ff8c7a"/></g>
+  <g transform="translate(780 68) rotate(1.1)"><path d="M-17 0 H17 L0 40 Z" fill="#69d2c3"/><g transform="rotate(-1.1)" fill="#ffffff"><ellipse cx="-2" cy="20" rx="5" ry="3.6" transform="rotate(-20 -2 20)"/><rect x="2.2" y="5" width="2" height="15"/></g></g>
+  <g transform="translate(840 67) rotate(-2.8)"><path d="M-17 0 H17 L0 40 Z" fill="#ffd36a"/></g>
+  <g transform="translate(900 62) rotate(-6.8)"><path d="M-17 0 H17 L0 40 Z" fill="#7fb8ff"/></g>
+  <g transform="translate(960 53) rotate(-10.6)"><path d="M-17 0 H17 L0 40 Z" fill="#ffffff"/><g transform="rotate(10.6)" fill="#ff8c7a"><ellipse cx="-2" cy="20" rx="5" ry="3.6" transform="rotate(-20 -2 20)"/><rect x="2.2" y="5" width="2" height="15"/></g></g>
+  <g transform="translate(1020 39) rotate(-14.4)"><path d="M-17 0 H17 L0 40 Z" fill="#ff8c7a"/></g>
+  <g transform="translate(1142 39) rotate(13.9)"><path d="M-17 0 H17 L0 40 Z" fill="#69d2c3"/></g>
+  <g transform="translate(1204 53) rotate(10.3)"><path d="M-17 0 H17 L0 40 Z" fill="#ffd36a"/><g transform="rotate(-10.3)" fill="#ffffff"><ellipse cx="-2" cy="20" rx="5" ry="3.6" transform="rotate(-20 -2 20)"/><rect x="2.2" y="5" width="2" height="15"/></g></g>
+  <g transform="translate(1267 62) rotate(6.5)"><path d="M-17 0 H17 L0 40 Z" fill="#7fb8ff"/></g>
+  <g transform="translate(1329 67) rotate(2.7)"><path d="M-17 0 H17 L0 40 Z" fill="#ffffff"/></g>
+  <g transform="translate(1391 68) rotate(-1.1)"><path d="M-17 0 H17 L0 40 Z" fill="#ff8c7a"/><g transform="rotate(1.1)" fill="#ffffff"><ellipse cx="-2" cy="20" rx="5" ry="3.6" transform="rotate(-20 -2 20)"/><rect x="2.2" y="5" width="2" height="15"/></g></g>
+  <g transform="translate(1453 65) rotate(-4.9)"><path d="M-17 0 H17 L0 40 Z" fill="#69d2c3"/></g>
+  <g transform="translate(1516 57) rotate(-8.7)"><path d="M-17 0 H17 L0 40 Z" fill="#ffd36a"/></g>
+  <g transform="translate(1578 46) rotate(-12.4)"><path d="M-17 0 H17 L0 40 Z" fill="#7fb8ff"/><g transform="rotate(12.4)" fill="#ffffff"><ellipse cx="-2" cy="20" rx="5" ry="3.6" transform="rotate(-20 -2 20)"/><rect x="2.2" y="5" width="2" height="15"/></g></g>
 </svg>

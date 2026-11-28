@@ -424,22 +424,25 @@
   .nq-avatar-builder nav { display: flex; }
   .nq-avatar-builder nav button { flex: 1 1 auto; white-space: nowrap; padding-inline: .4rem; }
 }
-/* Phones: the child's frame sits over the sky, so it carries its own small bandshell and stage
-   floor (same harbor colors), and the backdrop shows the sea-and-lighthouse side instead. The
-   floor runs edge to edge and continues under the panel, so it reads as ground, not a slab. */
+/* Phones: the child's frame shows the same harbor scene as the wide backdrop, scaled and
+   lined up so the stage floor is under her feet and the open arch and lighthouse are around her
+   (#app is a size container, so 1cqw = 1% of the builder's width). The floor runs edge to edge
+   and continues under the panel, so it reads as ground. */
+#app:has(.nq-avatar-builder) { container-type: inline-size; }
 @media (max-width: 600px) {
   .nq-avatar-builder { background-position: 100% 100%; }
   .nq-avatar-controls { z-index: 2; }
   .nq-avatar-preview {
     --pad: clamp(.55rem, 2vw, 1.3rem);
+    --h: clamp(13rem, calc(28vh + 2.6rem), 19.6rem);
     margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) -1.8rem;
     padding-block: calc(var(--pad) + .4rem) 2.8rem;
-    min-height: clamp(13rem, calc(28vh + 2.6rem), 19.6rem); max-height: 19.6rem;
+    height: var(--h); min-height: 0; max-height: none;
     border-radius: 1.2rem 1.2rem 0 0;
     background:
       linear-gradient(to top, #e5bb78 0, #f6dca6 3.7rem, #fff3da 3.7rem, #fff3da 3.95rem, #0000 3.95rem),
-      radial-gradient(circle at 50% calc(100% - 3.8rem), #fff6e4 0, #ffe9c6 7.4rem, #fffaf0 7.4rem 7.8rem,
-        #9fe3d8 7.8rem 8.6rem, #fffaf0 8.6rem 9rem, #ff8c7a 9rem 9.5rem, #0000 9.5rem);
+      url('nq-avatar-stage.svg') 0 calc(var(--h) - 3.95rem - 125cqw) / 250cqw auto no-repeat,
+      #a9d8ff;
   }
   .nq-avatar-preview::before { bottom: 2.1rem; }
   .nq-avatar-preview::after { bottom: 2.7rem; }
