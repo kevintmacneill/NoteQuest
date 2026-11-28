@@ -429,6 +429,12 @@ Phase 1 supports multiple learners sharing one device. Playing the same learners
 
 On divergence the canonical cloud document is left alone. The engine attempts a copy to `<saveFormat().cloud>-conflict-<ms>`, stays in device mode and emits `save:conflict {where:'cloud', backedUp}`. A successful copy stores the remote revision in the device-only `conflictBackedUp` marker and later launches skip a repeat copy of that revision. A failed copy can be retried. Portable save codes omit both markers. Incoming markers are ignored and the receiving device keeps its own trusted baseline, if present.
 
+## Local device and named piano setup (WP-L3 draft)
+
+`NQ.deviceSetup` stores optional device and piano metadata under `saveFormat().key + '.devices'`. The record is separate from learner data, portable save codes and the optional cloud. `defer()` suppresses the setup prompt for this launch only. A bad v1 record is copied verbatim to a verified `.unreadable.<ms>` slot before reset. The engine emits `deviceSetup:recovered {backup}`; failed backup preserves the original.
+
+`setCalibration(pianoId,{keys,range,measuredAt,deviceClass,placement})` attaches measurements to the specified piano. All 88 ordered entries identify MIDI 21–108 and have either `{midi,unheard:true}` or `{midi,heard:true,cents,confidence}`. Cents must be within ±100, confidence within 0–1. The range is the outermost heard keys `{low,high}`, or `null` when none are heard. Individual unheard keys inside that range remain unsupported. `calibration(pianoId)` reads the saved measurements. Audio is excluded. The C–D–E proof and live setup UI are separate from measurement storage.
+
 ## Changelog
 - **1.10.1 (proposed):** `of-cream` (cream starter T-shirt) appended to the outfit catalog.
 - **1.10.0 (proposed):** Avatar eye color: `eyeColor` and `eyeColorBase` in the catalog, and `eyeColor` in looks. Saves without it read as brown.
