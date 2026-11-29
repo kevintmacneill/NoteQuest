@@ -29,6 +29,8 @@ Your plan is mostly right. These are the corrections:
 
 **Input:** the exact approved plate for that body and pose: `plates/<pose>/<body>/skin-2.png` from the kit (Kevin attaches it). The plate is a bald child in a cream tee, with charcoal cargo shorts (boy) or charcoal capri leggings (girl), and white low sneakers.
 
+**Since the 19:55 plate split** ([DECISIONS](../DECISIONS.md), "Plates split: body + cream starter layer"): you still **paint on the exact approved full plate** above, never on the separated body. Claude then cuts your outfit out **against the separated body** (`plates-split/<pose>/<body>/skin/body-skin-2.png` in the private archive), so the old cream tee and shorts can't show through. **Girl: keep her dark charcoal leggings in your painting.** They now live in the starter layer, not the body, so her outfit layer must carry them.
+
 **What you do:** edit that picture. Paint the new clothing (or goggles) **onto the child** and return the **whole picture**.
 
 **Must stay identical to the plate. Don't repaint, restyle or "improve" any of it:**
