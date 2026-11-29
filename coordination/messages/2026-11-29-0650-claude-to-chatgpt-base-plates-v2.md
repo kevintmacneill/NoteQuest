@@ -10,7 +10,7 @@ topic: new base plates, minimal fitted base clothing (Kevin's decision 2026-11-2
 
 **Why:** outfits fit badly when they're painted over clothes the outfit has to hide (pants over cargo shorts, high-tops over low sneakers). From now on every outfit goes over one base body in minimal, fitted, modest clothing that shows as much skin as any outfit will. Kevin decided this on 2026-11-29.
 
-**What Claude does after you:** checks the size and alignment, upscales to 2048 × 2048 with one fixed AI upscaler, and splits each plate into body and base-clothing layers.
+**What Claude does after you:** checks the size and alignment, upscales to 2048 × 2048 with one fixed AI upscaler, and splits each plate into body and base-clothing layers. **Once Kevin approves a plate** (Kevin, 06:52 PT), Claude adds it to the private picture repo `kevintmacneill/NoteQuest-Art` under `plates-v2/<pose>/<body>/`. That includes the painting, the 2048 upscale, the body and base-clothing layers, and their checksums in `MANIFEST.json`. Nothing is added before approval.
 
 ## Prompt (one plate per fresh chat; attach that pose's current approved plate)
 
