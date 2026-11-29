@@ -21,10 +21,10 @@
     ]
   ],
   "portrait": {
-    "x": 128,
-    "y": 16,
-    "width": 256,
-    "height": 256
+    "x": 152,
+    "y": 48,
+    "width": 208,
+    "height": 208
   },
   "zones": {
     "figure": [

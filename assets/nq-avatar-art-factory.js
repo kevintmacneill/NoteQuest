@@ -7,6 +7,7 @@
 })(typeof window!=='undefined'?window:globalThis,function(){
  'use strict';
  const POSES=Object.freeze(['front','wave','walk']);
+ const FIGURE=Object.freeze({x:120,y:44,width:272,height:464});
  const PARTS=Object.freeze(['body','hair','skin','eyeColor','hairColor','outfit','accessory']);
  const safePath=p=>typeof p==='string'&&/^assets\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.webp$/i.test(p);
  const own=(o,k)=>o!=null&&Object.prototype.hasOwnProperty.call(o,k);
@@ -239,7 +240,10 @@
    }
    async function draw(target,look,pose='front'){
      const rev=(requests.get(target)||0)+1;requests.set(target,rev);
-     const actual=pose==='portrait'?'front':pose;
+     // 'figure': the front pose cropped to the painted figure (all bodies, poses and hair fit
+     // x 127-358, y 55-501), so a tall preview box shows the child large instead of a mostly
+     // empty 512 px square (Kevin 2026-11-28).
+     const actual=pose==='portrait'||pose==='figure'?'front':pose;
      let url;
      try{
        const blob=await composite({...look},actual);
@@ -247,7 +251,7 @@
        url=URL.createObjectURL(blob);
        const image=await decode(url);
        if(requests.get(target)!==rev||!target.isConnected)return;
-       const crop=pose==='portrait'?manifest.portrait:{x:0,y:0,width:512,height:512};
+       const crop=pose==='portrait'?manifest.portrait:pose==='figure'?(manifest.figure||FIGURE):{x:0,y:0,width:512,height:512};
        const c=canvas(crop.width,crop.height),ctx=c.getContext('2d');
        if(!ctx)throw Error('canvas unavailable');
        ctx.drawImage(image,crop.x,crop.y,crop.width,crop.height,0,0,crop.width,crop.height);
