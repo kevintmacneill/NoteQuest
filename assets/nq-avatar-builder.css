@@ -143,8 +143,10 @@
 /* ===== Approved Melody Harbor "Create Your Avatar" look (owner mockup, 2026-11-25) =====
    Bright scene, ornate parchment panel under a NoteQuest sign, icon tabs, glowing purple
    selection, sunburst centre card, round purple arrows with gold rims, framed tile strip and
-   big Back / Surprise Me / Done buttons. Background: the bright village layers until the
-   painted harbor boardwalk background (lighthouse, boats) is approved. */
+   big Back / Surprise Me / Done buttons. Background: Melody Harbor itself (Kevin 2026-11-28),
+   the painted village around the Practice Hall and its grand piano, with the town softened
+   like a camera's depth of field so it doesn't compete with the child; piano keys along the
+   bottom edge. */
 .nq-avatar-builder {
   --mh-purple: #7a2f9c;
   --mh-purple-deep: #571c78;
@@ -154,12 +156,11 @@
   --mh-parchment-2: #f2ddb4;
   --mh-ink: #5d1d6e;
   background:
-    linear-gradient(180deg, #ffffff00 55%, #ffe9b833),
-    url('nq-overlook-foreground-v2.webp') 30% 85% / cover,
-    url('nq-overlook-city-v2.webp') 30% 85% / cover,
-    url('nq-overlook-mountains-v2.webp') 30% 85% / cover,
-    url('nq-overlook-sky-v2.webp') 30% 85% / cover;
-  background-color: #8fc9f5;
+    url('nq-avatar-keys.svg') left bottom / auto 2.4rem repeat-x,
+    linear-gradient(#e0a93e, #e0a93e) left bottom 2.4rem / 100% .3rem no-repeat,
+    url('nq-avatar-harbor-backdrop.webp') 0 100% / cover;
+  background-color: #6fb3ec;
+  width: 100%; box-sizing: border-box;   /* never shrink to fit a tab's content */
   box-shadow: 0 .4rem 1.6rem #1d2b5a55;
   color: var(--mh-ink);
 }
@@ -260,6 +261,13 @@
 .nq-avatar-position::before, .nq-avatar-position::after {
   position: absolute; display: none;
 }
+/* Same size on every tab (Kevin 2026-11-28); long names end in an ellipsis. */
+.nq-avatar-position { justify-content: center; width: min(13rem, 92%); box-sizing: border-box; }
+.nq-avatar-position-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nq-avatar-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
 
 /* Framed strip of picture tiles with labels underneath. */
 .nq-avatar-choices {
@@ -274,6 +282,15 @@
   border: 1.5px solid #e1c793; border-radius: .7rem;
   background: linear-gradient(180deg, #fffdf7, #fbf0da);
   color: var(--mh-ink); font: 700 .82rem/1.1 Georgia, serif;
+}
+/* One tile size on every tab (Kevin 2026-11-28): the strip no longer grows or shrinks, so
+   the builder and its backdrop stay put when switching tabs. Room for a two-line name plus
+   "Coming soon"; the strip scrolls sideways when there are more tiles than fit. */
+.nq-avatar-choices { justify-content: safe center; }
+.nq-avatar-choices button,
+.nq-avatar-choices button.nq-avatar-soon {
+  flex: 0 0 5rem; height: 7rem; min-height: 0; box-sizing: border-box;
+  grid-template-rows: 3rem auto auto; align-content: start;
 }
 .nq-avatar-choices button[aria-pressed="true"] {
   border: 2.5px solid #b56ad8; box-shadow: 0 0 0 2px #f3dcff, 0 0 .5rem #b66ae288;
@@ -322,7 +339,7 @@
   .nq-avatar-builder nav .nq-avatar-icon { width: 1.05rem; height: 1.05rem; }
   .nq-avatar-builder .nq-avatar-arrow { width: 2.8rem; height: 2.8rem; min-height: 2.8rem; }
   .nq-avatar-choices { padding: .3rem; }
-  .nq-avatar-choices button { grid-template-rows: 2.2rem auto; min-height: 3.9rem; }
+  .nq-avatar-choices button, .nq-avatar-choices button.nq-avatar-soon { grid-template-rows: 2.2rem auto auto; height: 5.6rem; }
   .nq-avatar-position { padding-block: .15rem; margin-block: .15rem .3rem; }
   .nq-avatar-actions button { min-height: 2.8rem; font-size: 1.1rem; }
   .nq-avatar-preview { min-height: 11rem; }
@@ -335,3 +352,179 @@
 .nq-onboard-body{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .nq-onboard-body label{display:flex;flex:1;align-items:center;gap:8px;min-height:48px;padding:0 12px;border:1px solid #b99b67;border-radius:12px;cursor:pointer}
 .nq-onboard-body input{accent-color:#376b6b}
+
+/* ===== Tighter builder, bigger child (Kevin 2026-11-28 11:20) =====
+   "The avatar picture should be bigger on all displays. The different sections are too big."
+   The preview draws the 'figure' crop (the child, not a mostly empty 512 px square); tabs are
+   icon-beside-label and shorter; tiles give most of their height to the picture, with the
+   name on one or two tight lines and "Coming soon" as a small badge over the picture. */
+.nq-avatar-preview { padding-block: .6rem .2rem; box-sizing: border-box; }
+.nq-avatar-painting { max-height: 34rem; }
+.nq-avatar-builder nav { gap: .25rem; }
+.nq-avatar-builder nav button {
+  display: flex; align-items: center; justify-content: center; gap: .25rem;
+  min-height: 2.5rem; padding: .2rem .25rem; line-height: 1.05;
+  font-size: clamp(.74rem, 1.3vw, .92rem);
+}
+.nq-avatar-builder nav .nq-avatar-icon { flex: none; width: 1.25rem; height: 1.25rem; }
+.nq-avatar-builder h1 { margin-block: .1rem .45rem; }
+.nq-avatar-carousel { margin-block: .45rem .15rem; }
+.nq-avatar-position { margin-block: .2rem .4rem; }
+.nq-avatar-choices { padding: .35rem; gap: .35rem; }
+.nq-avatar-choices button,
+.nq-avatar-choices button.nq-avatar-soon {
+  position: relative;
+  flex: 0 0 4.9rem; height: 6.2rem; padding: .2rem .15rem .25rem;
+  grid-template-rows: minmax(0, 1fr) auto; gap: .1rem; align-content: stretch;
+  font-size: .76rem; line-height: 1.05;
+}
+.nq-avatar-choices button > :not(.nq-avatar-swatch):not(.nq-avatar-soon-label) {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.nq-avatar-choices .nq-avatar-soon-label {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%);
+  padding: .08rem .3rem; border-radius: .5rem;
+  background: #fffaf0e6; border: 1px solid #b5a593;
+  font-size: .5rem; letter-spacing: .02em; white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .nq-avatar-preview { min-height: clamp(10.5rem, 28vh, 17rem); max-height: 17rem; }
+  .nq-avatar-painting { max-height: clamp(10rem, 27vh, 16.5rem); }
+  .nq-avatar-builder nav button { min-height: 2.35rem; font-size: .74rem; gap: .2rem; padding-inline: .15rem; }
+  .nq-avatar-builder nav .nq-avatar-icon { width: 1.05rem; height: 1.05rem; }
+}
+@media (max-height: 460px) and (min-width: 601px) {
+  .nq-avatar-builder nav button { min-height: 2.2rem; font-size: clamp(.64rem, 1.4vw, .74rem); gap: .15rem; }
+  .nq-avatar-builder nav .nq-avatar-icon { width: .95rem; height: .95rem; }
+  .nq-avatar-choices button, .nq-avatar-choices button.nq-avatar-soon { height: 5rem; flex-basis: 4.4rem; }
+  .nq-avatar-preview { min-height: 0; max-height: 19rem; padding-block: .3rem 0; }
+  .nq-avatar-painting { max-height: 18.5rem; }
+}
+
+/* ===== Grounded child, harbor amphitheater, nameless skin tones (Kevin 2026-11-28 11:58) =====
+   "It looks like she is floating": the child stands at the bottom of the preview on a small
+   round stage riser (sand top, coral rim) with a contact shadow, so she is grounded on every
+   screen whatever part of the backdrop is behind her. */
+.nq-avatar-preview { place-items: end center; padding-block-end: 1rem; isolation: isolate; }
+.nq-avatar-painting { position: relative; z-index: 1; place-items: end center; }
+.nq-avatar-painting > canvas, .nq-avatar-painting > img { object-position: 50% 100%; }
+.nq-avatar-preview::before, .nq-avatar-preview::after {
+  content: ''; position: absolute; left: 50%; transform: translateX(-50%); border-radius: 50%; z-index: 0;
+}
+.nq-avatar-preview::before {
+  bottom: .15rem; width: min(80%, 15rem); height: 1.8rem;
+  background: radial-gradient(ellipse at 50% 38%, #fbf5ea 0 38%, #e2d4bb 70%, #c7b293 100%);
+  box-shadow: 0 .3rem 0 #d9a441, 0 .3rem 0 2px #a8742b, 0 .7rem .8rem #2a204060;
+}
+.nq-avatar-preview::after {
+  bottom: .75rem; width: min(42%, 7.5rem); height: .75rem;
+  background: radial-gradient(ellipse, #6b4a2e66 0, #6b4a2e33 45%, #0000 72%);
+}
+.nq-avatar-preview { filter: none; }
+.nq-avatar-painting > canvas { filter: drop-shadow(0 .3rem .35rem #1d3b5a40); }
+/* Skin tones show no name: blank pill keeps its place; tiles are picture only. */
+.nq-avatar-builder .nq-avatar-position.nq-avatar-position-blank { background: none; border-color: transparent; box-shadow: none; }
+/* Wider screens: tabs size to their labels, on one line ("Accessories" no longer overflows). */
+@media (min-width: 601px) {
+  .nq-avatar-builder nav { display: flex; }
+  .nq-avatar-builder nav button { flex: 1 1 auto; white-space: nowrap; padding-inline: .4rem; }
+}
+/* Phones: the child's frame shows the same painted harbor (Practice Hall behind her); the
+   builder keeps the keys along its bottom edge. */
+@media (max-width: 600px) {
+  .nq-avatar-builder { background-position: left bottom, left bottom 2.4rem, 0 100%; }
+  .nq-avatar-controls { z-index: 2; }
+  .nq-avatar-preview {
+    --pad: clamp(.55rem, 2vw, 1.3rem);
+    --h: clamp(13rem, calc(28vh + 2.6rem), 19.6rem);
+    margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) -1.8rem;
+    padding-block: calc(var(--pad) + .4rem) 2.8rem;
+    height: var(--h); min-height: 0; max-height: none;
+    border-radius: 1.2rem 1.2rem 0 0;
+    background: url('nq-avatar-harbor-backdrop.webp') 8% 80% / cover, #6fb3ec;
+  }
+  .nq-avatar-preview::before { bottom: 2.1rem; }
+  .nq-avatar-preview::after { bottom: 2.7rem; }
+}
+
+/* ===== Final polish (Kevin 2026-11-28 19:00: "give it a once over to make it perfect") ===== */
+/* Buttons sit above the piano keys instead of on top of them. */
+#app:has(.nq-avatar-builder) { padding-block-end: .75rem; }
+.nq-avatar-builder { --keys: 2.4rem; padding-block-end: calc(var(--keys) + .65rem); }
+/* Riser: a small round of plaza stone with a thin gold ring, sized to the child's stance. */
+.nq-avatar-preview::before {
+  width: min(64%, 11rem); height: 1.55rem;
+  background: radial-gradient(ellipse at 50% 35%, #fffaf0 0 26%, #eee3cf 50%, #d6c4a5 78%, #bca684 100%);
+  box-shadow: inset 0 0 0 2px #e9c66f, inset 0 -3px 0 2px #c9a24e, 0 .25rem 0 #b9945a, 0 .6rem .7rem #2a204055;
+}
+.nq-avatar-preview::after { width: min(36%, 6.2rem); }
+/* Tabs wrap to a second row before they would spill past the panel (tablets). */
+@media (min-width: 601px) {
+  .nq-avatar-builder nav { flex-wrap: wrap; }
+}
+/* Phones: four tabs on the first row, three wider ones on the second, every label on one line. */
+@media (max-width: 600px) {
+  .nq-avatar-builder nav { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: row; }
+  .nq-avatar-builder nav button { grid-column: span 3; white-space: nowrap; }
+  .nq-avatar-builder nav button:nth-child(n+5) { grid-column: span 4; }
+  .nq-avatar-preview::before { width: min(52%, 10rem); }
+}
+/* Short landscape phones: everything fits on one screen, no scrolling to Back / Done. */
+@media (max-height: 460px) and (min-width: 601px) {
+  #app:has(.nq-avatar-builder) { padding-block: .35rem; }
+  .nq-avatar-builder {
+    --keys: 1.15rem;
+    padding-block: .5rem calc(var(--keys) + .35rem);
+    background:
+      url('nq-avatar-keys.svg') left bottom / auto var(--keys) repeat-x,
+      linear-gradient(#e0a93e, #e0a93e) left bottom var(--keys) / 100% .22rem no-repeat,
+      url('nq-avatar-harbor-backdrop.webp') 0 100% / cover;
+    background-color: #6fb3ec;
+  }
+  .nq-avatar-controls { margin-block-start: .85rem; padding-block: .95rem .6rem; }
+  .nq-avatar-builder h1 { font-size: 1.3rem; margin-block: 0 .25rem; }
+  .nq-avatar-builder nav button { min-height: 2.1rem; }
+  .nq-avatar-carousel { margin-block: .25rem .1rem; }
+  .nq-avatar-card { height: 3.1rem; }
+  .nq-avatar-card[aria-pressed="true"] { height: 3.8rem; }
+  .nq-avatar-builder .nq-avatar-arrow { width: 2.5rem; height: 2.5rem; min-height: 2.5rem; }
+  .nq-avatar-position { margin-block: .1rem .25rem; }
+  .nq-avatar-choices { padding: .25rem; }
+  .nq-avatar-choices button, .nq-avatar-choices button.nq-avatar-soon { height: 4.4rem; flex-basis: 4rem; }
+  .nq-avatar-actions button { min-height: 2.5rem; font-size: 1.02rem; }
+  .nq-avatar-preview { max-height: 17rem; }
+  .nq-avatar-painting { max-height: 16.5rem; }
+  .nq-avatar-preview::before { width: min(60%, 8.5rem); height: 1.2rem; }
+}
+/* Tablets and other mid-size screens: the same balanced 4 + 3 tab rows as phones (instead of
+   "Accessories" wrapping onto a row by itself). Short landscape phones keep one row. */
+@media (min-width: 601px) and (max-width: 900px) and (min-height: 461px) {
+  .nq-avatar-builder nav { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: row; }
+  .nq-avatar-builder nav button { grid-column: span 3; }
+  .nq-avatar-builder nav button:nth-child(n+5) { grid-column: span 4; }
+}
+/* Short phones (iPhone SE class, under 740 px tall): the whole builder, Done included, fits
+   on one screen (ChatGPT review of #179). */
+@media (max-width: 600px) and (max-height: 740px) {
+  .nq-avatar-builder { --keys: 1.7rem; padding-block-end: calc(var(--keys) + .5rem); }
+  .nq-avatar-preview { --h: clamp(9.5rem, calc(22vh + 2.4rem), 15rem); }
+  .nq-avatar-controls { padding-block-start: 1.1rem; }
+  .nq-avatar-builder h1 { margin-block-end: .3rem; }
+  .nq-avatar-builder nav button { min-height: 2rem; }
+  .nq-avatar-carousel { margin-block: .3rem .1rem; }
+  .nq-avatar-card { height: 3.5rem; }
+  .nq-avatar-card[aria-pressed="true"] { height: 4.3rem; }
+  .nq-avatar-position { margin-block: .15rem .3rem; }
+  .nq-avatar-choices button, .nq-avatar-choices button.nq-avatar-soon { height: 5.3rem; }
+  .nq-avatar-actions button { min-height: 2.8rem; }
+}
+/* Phones: the child's picture never grows past her frame (it overlapped the panel on 375x667),
+   so her feet always land on the riser. */
+@media (max-width: 600px) {
+  .nq-avatar-painting { max-height: calc(var(--h) - 3.6rem - clamp(.55rem, 2vw, 1.3rem)); }
+}
+@media (max-width: 600px) {
+  /* Riser in proportion to the child: about 60% of her drawn height wide. */
+  .nq-avatar-preview::before { width: calc((var(--h) - 4.5rem) * .62); height: min(1.55rem, calc(var(--h) * .085)); }
+  .nq-avatar-preview::after { width: calc((var(--h) - 4.5rem) * .36); }
+}

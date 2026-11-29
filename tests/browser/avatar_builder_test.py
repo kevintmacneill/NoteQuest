@@ -92,7 +92,8 @@ async def run(browser, url, width, height):
     tabs = page.get_by_role('navigation', name='Avatar parts').get_by_role('button')
     assert [await t.inner_text() for t in await tabs.all()] == ['Body', 'Hair', 'Skin', 'Eyes', 'Hair Color', 'Outfit', 'Accessories']
     tab_rows = await tabs.evaluate_all('els => new Set(els.map(e => Math.round(e.getBoundingClientRect().top))).size')
-    assert tab_rows == (2 if width <= 600 else 1), tab_rows
+    # Phones and tablets: balanced 4 + 3 tab rows; wide screens and short landscape phones: one row.
+    assert tab_rows == (2 if width <= 900 and height > 460 else 1), (width, height, tab_rows)
     await category('Eyes').click()
     eyes = page.get_by_role('group', name='Eyes', exact=True).get_by_role('button')
     assert [await tile.get_attribute('aria-label') for tile in await eyes.all()] == [
@@ -100,6 +101,30 @@ async def run(browser, url, width, height):
     ]
     await expect(choice('Eyes', 'Brown')).to_have_attribute('aria-pressed', 'true')
     await expect(page.locator('.nq-avatar-position')).to_contain_text('Brown · 2 of 8 · Selected')
+    # Kevin 2026-11-28: the pill shows only the name; position and state are for screen readers.
+    await expect(page.locator('.nq-avatar-position-name')).to_have_text('Brown')
+    # Kevin 2026-11-28: the builder, the pill and the tiles keep one size on every tab, so the
+    # backdrop never re-zooms when switching tabs.
+    sizes = await page.evaluate('''async () => {
+      const out = [];
+      for (const tab of document.querySelectorAll('.nq-avatar-builder nav button')) {
+        tab.click(); await new Promise(r => setTimeout(r, 120));
+        const box = s => { const r = document.querySelector(s).getBoundingClientRect(); return Math.round(r.width) + 'x' + Math.round(r.height); };
+        const tiles = [...document.querySelectorAll('.nq-avatar-choices button')].map(t => { const r = t.getBoundingClientRect(); return Math.round(r.width) + 'x' + Math.round(r.height); });
+        out.push([box('.nq-avatar-builder'), box('.nq-avatar-position'), ...new Set(tiles)].join(' '));
+      }
+      return out;
+    }''')
+    assert len(set(sizes)) == 1, sizes
+    # Kevin 2026-11-28: skin tones have no names on screen (pill or tiles); screen readers
+    # still get "Skin tone N" from the labels.
+    await category('Skin').click()
+    assert (await page.locator('.nq-avatar-position-name').inner_text()).strip() == ''
+    skin_tiles = page.get_by_role('group', name='Skin', exact=True).get_by_role('button')
+    skin_text = [(await tile.inner_text()).lower().replace('coming soon', '').strip() for tile in await skin_tiles.all()]
+    assert not any(skin_text), skin_text
+    assert (await skin_tiles.first.get_attribute('aria-label')).startswith('Skin tone')
+    await category('Eyes').click()
     await choice('Eyes', 'Hazel').click()
     await expect(choice('Eyes', 'Hazel')).to_have_attribute('aria-pressed', 'true')
     assert (await page.evaluate('window.nqTestLook'))['eyeColor'] == 'ec-hazel'

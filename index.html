@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
 <title>NoteQuest — Your Musical Adventure</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -340,6 +340,7 @@ textarea.code{width:100%;height:110px;margin-top:10px;font-family:monospace;font
 <link rel="stylesheet" href="assets/notequest-theme-v0.1.css">
 <link rel="stylesheet" href="assets/notequest-care-studio-v0.1.css">
 <link rel="stylesheet" href="assets/nq-worlds-v0.1.css">
+<link rel="stylesheet" href="assets/nq-keyboard-safe.css">
 <link rel="icon" type="image/svg+xml" href="assets/notequest-logo-icon.svg">
 <link rel="stylesheet" href="assets/nq-launch-menu.css">
 <link rel="stylesheet" href="assets/nq-village-menu.css">
@@ -1864,6 +1865,7 @@ window.NQ={
 };
 })();
 </script>
+<script src="assets/nq-keyboard-safe.js"></script>
 <script src="assets/nq-worlds-data-v0.1.js"></script>
 <script src="assets/nq-lesson-route.js"></script>
 <script src="assets/nq-rhythm-v0.1.js"></script>
@@ -2295,7 +2297,7 @@ VIEWS.newProfile=({name:draftName='',body:draftBody=''}={})=>{let av=AVATARS[0];
   app.innerHTML=`<section class="nq-onboard" aria-labelledby="onboard-title">
     <form class="nq-onboard-card"><button class="nqh-btn" type="button" data-go="profiles">Back</button>
     <h1 id="onboard-title">What’s your name?</h1><label for="pname">Player name</label>
-    <input class="txt" id="pname" maxlength="16" autocomplete="off" required>
+    <input class="txt" id="pname" maxlength="16" autocomplete="off" enterkeyhint="next" required>
     ${art?`<fieldset><legend>Choose your character</legend><div class="nq-onboard-body">
       <label><input type="radio" name="avatarBody" value="boy" required> Boy</label>
       <label><input type="radio" name="avatarBody" value="girl"> Girl</label>
@@ -2333,7 +2335,7 @@ VIEWS.nameCompanion=()=>{
   app.innerHTML=`<section class="nq-onboard" aria-labelledby="onboard-title">
     <form class="nq-onboard-card"><button type="button" class="nqh-btn" data-go="profiles">Switch learner</button>
     <h1 id="onboard-title">Meet your kitten</h1><div class="nq-onboard-pet" aria-hidden="true">${petIcon(SPM.kitten)}</div><label for="companion-name">Kitten name</label>
-    <input class="txt" id="companion-name" maxlength="18" placeholder="Melody" autocomplete="off">
+    <input class="txt" id="companion-name" maxlength="18" placeholder="Melody" autocomplete="off" enterkeyhint="go">
     <div class="nq-onboard-actions"><button class="nqh-btn nqh-main" type="submit">Go to the village</button>
     <button class="nqh-btn" type="button" id="skip-companion-name">Keep Melody</button></div><p id="companion-recovery" role="status"></p></form></section>`;
   function finish(name){
