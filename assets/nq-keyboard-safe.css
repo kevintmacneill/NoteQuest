@@ -18,3 +18,27 @@ html.nq-kb-tight .nq-onboard-card .av-grid { grid-template-columns: repeat(6, mi
 html.nq-kb-tight .nq-onboard-card .avb { min-height: 0; height: 44px; font-size: 26px; }
 html.nq-kb-tight .nq-onboard-body label { min-height: 40px; }
 html.nq-kb-tight .nq-onboard-card [data-go="profiles"] { min-height: 36px; padding-block: 2px; }
+/* Short landscape phones with the keyboard up (about 200 px left): side-by-side card so the field
+   and its next button share a row. The heading and the Back / Switch learner button step aside
+   until the keyboard closes. */
+@media (orientation: landscape) and (max-height: 500px) {
+  html.nq-kb-tight .nq-onboard-card { width: min(100%, 46rem); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; column-gap: 14px; row-gap: 6px; padding-block: 10px; }
+  html.nq-kb-tight .nq-onboard-card > h1,
+  html.nq-kb-tight .nq-onboard-card > [data-go="profiles"],
+  html.nq-kb-tight .nq-onboard-card > [role="status"]:empty { display: none; }
+  html.nq-kb-tight .nq-onboard-card > label { grid-column: 1; grid-row: 1; }
+  html.nq-kb-tight .nq-onboard-card > .txt { grid-column: 1; grid-row: 2; padding-block: 8px; font-size: 22px; }
+  html.nq-kb-tight .nq-onboard-card > fieldset { grid-column: 2; grid-row: 1; }
+  html.nq-kb-tight .nq-onboard-card > [type="submit"],
+  html.nq-kb-tight .nq-onboard-card > .nq-onboard-actions { grid-column: 2; grid-row: 2; }
+  html.nq-kb-tight .nq-onboard-card > .nq-onboard-actions { display: flex; gap: 8px; }
+  html.nq-kb-tight .nq-onboard-card > .nq-onboard-actions > * { flex: 1; }
+  html.nq-kb-tight .nq-onboard-card legend { display: none; }
+  html.nq-kb-tight .nq-onboard-card .av-grid { margin: 0; }
+}
+/* Pop-ups while typing on a short visible area: compact heading, field and button row. */
+html.nq-kb-tight .ov { padding: 8px; }
+html.nq-kb-tight .ovc { padding: 10px 14px; border-width: 2px; }
+html.nq-kb-tight .ovc h2 { font-size: 20px; margin: 0 0 6px; }
+html.nq-kb-tight .ovc .txt { padding-block: 8px; font-size: 22px; }
+html.nq-kb-tight .ovc .row { margin-top: 8px !important; }

@@ -503,3 +503,18 @@
   .nq-avatar-builder nav button { grid-column: span 3; }
   .nq-avatar-builder nav button:nth-child(n+5) { grid-column: span 4; }
 }
+/* Short phones (iPhone SE class, under 740 px tall): the whole builder, Done included, fits
+   on one screen (ChatGPT review of #179). */
+@media (max-width: 600px) and (max-height: 740px) {
+  .nq-avatar-builder { --keys: 1.7rem; padding-block-end: calc(var(--keys) + .5rem); }
+  .nq-avatar-preview { --h: clamp(9.5rem, calc(22vh + 2.4rem), 15rem); }
+  .nq-avatar-controls { padding-block-start: 1.1rem; }
+  .nq-avatar-builder h1 { margin-block-end: .3rem; }
+  .nq-avatar-builder nav button { min-height: 2rem; }
+  .nq-avatar-carousel { margin-block: .3rem .1rem; }
+  .nq-avatar-card { height: 3.5rem; }
+  .nq-avatar-card[aria-pressed="true"] { height: 4.3rem; }
+  .nq-avatar-position { margin-block: .15rem .3rem; }
+  .nq-avatar-choices button, .nq-avatar-choices button.nq-avatar-soon { height: 5.3rem; }
+  .nq-avatar-actions button { min-height: 2.8rem; }
+}

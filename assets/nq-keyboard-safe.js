@@ -55,11 +55,21 @@
     if (hi > bottom) dy = hi - bottom;
     if (lo - dy < top) dy = lo - top;
     if (Math.abs(dy) < 2) return;
-    if (field.closest('.ov')) return;                       // pop-ups re-centre via CSS instead
-    window.scrollBy(0, dy);
+    // Pop-ups are fixed and sized to the visible area by CSS; when even that is too short, scroll
+    // inside the pop-up. Everything else scrolls the page.
+    var overlay = field.closest('.ov');
+    if (overlay) overlay.scrollTop += dy; else window.scrollBy(0, dy);
+  }
+  // A field can disappear without a focusout (a pop-up removed, a screen re-rendered with
+  // innerHTML): forget it as soon as it is detached or no longer the focused element, so the
+  // keyboard classes, padding and pop-up sizing never outlive it (ChatGPT review of #179).
+  function stillFocused() {
+    if (focused && (!focused.isConnected || doc.activeElement !== focused)) focused = null;
+    return focused;
   }
   function update() {
     pending = 0;
+    stillFocused();
     var kb = focused ? keyboardHeight() : 0, open = kb > 80, box = visibleBox();
     root.style.setProperty('--nq-kb', (open ? kb : 0) + 'px');
     root.style.setProperty('--nq-vv-top', (open ? box.top : 0) + 'px');
@@ -82,7 +92,11 @@
   doc.addEventListener('focusout', function (event) {
     if (event.target === focused) { focused = null; schedule(); }
   });
-  if (vv) vv.addEventListener('resize', schedule);
+  // iOS moves the visual viewport (offsetTop) as well as resizing it: follow both.
+  if (vv) { vv.addEventListener('resize', schedule); vv.addEventListener('scroll', schedule); }
+  // Removal of the focused field (or its pop-up) without focusout: re-check on DOM changes.
+  if (window.MutationObserver) new MutationObserver(function () { if (focused && !stillFocused()) schedule(); })
+    .observe(doc.documentElement, { childList: true, subtree: true });
   window.addEventListener('resize', schedule);
   window.NoteQuestKeyboardSafe = { update: update, nextButton: nextButton };
 })();
