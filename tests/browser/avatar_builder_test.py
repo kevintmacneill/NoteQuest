@@ -94,6 +94,9 @@ async def run(browser, url, width, height):
     tab_rows = await tabs.evaluate_all('els => new Set(els.map(e => Math.round(e.getBoundingClientRect().top))).size')
     # Phones and tablets: balanced 4 + 3 tab rows; wide screens and short landscape phones: one row.
     assert tab_rows == (2 if width <= 900 and height > 460 else 1), (width, height, tab_rows)
+    # Never a tab alone on its own row (seen live at 1024x768 with wider system fonts).
+    per_row = await tabs.evaluate_all('els => { const t = els.map(e => Math.round(e.getBoundingClientRect().top)); return [...new Set(t)].map(r => t.filter(x => x === r).length); }')
+    assert min(per_row) >= 3, (width, height, per_row)
     await category('Eyes').click()
     eyes = page.get_by_role('group', name='Eyes', exact=True).get_by_role('button')
     assert [await tile.get_attribute('aria-label') for tile in await eyes.all()] == [

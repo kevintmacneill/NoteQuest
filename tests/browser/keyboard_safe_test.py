@@ -111,6 +111,11 @@ async def flow(browser, mode, size, body, offset=0):
     await button('Done').click()
     # 3. Kitten name
     await page.locator('#companion-name').wait_for()
+    # A focused field on a short screen with no keyboard up keeps the normal layout (heading shown).
+    await page.locator('#companion-name').focus(); await page.wait_for_timeout(450)
+    assert await page.get_by_role('heading', name='Meet your kitten').is_visible(), f'{mode} {size}: heading hidden with no keyboard'
+    await kb.assert_reset('focused field, no keyboard')
+    await page.locator('#companion-name').blur()
     await kb.check('#companion-name', '.nq-onboard-card [type="submit"]', 'kitten name + Go to the village')
     await page.locator('.nq-onboard-card [type="submit"]').click()
     # 4. Grown-up area: hold the lock button for three seconds

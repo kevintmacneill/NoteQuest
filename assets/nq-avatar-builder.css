@@ -528,3 +528,16 @@
   .nq-avatar-preview::before { width: calc((var(--h) - 4.5rem) * .62); height: min(1.55rem, calc(var(--h) * .085)); }
   .nq-avatar-preview::after { width: calc((var(--h) - 4.5rem) * .36); }
 }
+/* Tabs follow the panel's own width, not the screen's (Kevin 2026-11-28, after #179 went live):
+   with real fonts one row of seven tabs needs about 650 px, so at 1024x768 the panel (596 px)
+   wrapped "Accessories" onto a row by itself. Whenever the panel is narrower than one row
+   needs (inner width under 690 px), use the balanced 4 + 3 rows. Short landscape phones keep their
+   compact single row. */
+.nq-avatar-controls { container: nq-avatar-controls / inline-size; }
+@media (min-height: 461px) {
+  @container nq-avatar-controls (max-width: 690px) {
+    .nq-avatar-builder nav { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: row; }
+    .nq-avatar-builder nav button { grid-column: span 3; white-space: nowrap; }
+    .nq-avatar-builder nav button:nth-child(n+5) { grid-column: span 4; }
+  }
+}

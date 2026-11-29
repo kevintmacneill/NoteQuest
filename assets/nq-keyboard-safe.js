@@ -18,6 +18,8 @@
   var TEXT = 'input:not([type]),input[type="text"],input[type="search"],input[type="email"],' +
     'input[type="number"],input[type="tel"],input[type="url"],input[type="password"],textarea,[contenteditable="true"]';
   var focused = null, pending = 0, settle = 0;
+  // The page height with no keyboard: Android's keyboard shows up as the page getting shorter than this.
+  var restingHeight = window.innerHeight;
 
   function keyboardHeight() {
     if (!vv) return 0;
@@ -70,13 +72,19 @@
   function update() {
     pending = 0;
     stillFocused();
+    if (!focused) restingHeight = window.innerHeight;
     var kb = focused ? keyboardHeight() : 0, open = kb > 80, box = visibleBox();
+    // A keyboard is really up: iPhone-style (the visible area shrank over the page) or
+    // Android-style (the page itself got shorter than it was before typing started).
+    var keyboardUp = !!focused && (open || restingHeight - window.innerHeight > 80);
     root.style.setProperty('--nq-kb', (open ? kb : 0) + 'px');
     root.style.setProperty('--nq-vv-top', (open ? box.top : 0) + 'px');
     root.style.setProperty('--nq-vv-h', (open ? box.height : window.innerHeight) + 'px');
     root.classList.toggle('nq-kb-open', open);
     // A short visible area while typing (keyboard up, or Android's shrunken page): drop decoration.
-    root.classList.toggle('nq-kb-tight', !!focused && box.height < 520);
+    // Only with a keyboard actually up: a short window with no on-screen keyboard keeps its
+    // headings and layout when a field is focused.
+    root.classList.toggle('nq-kb-tight', keyboardUp && box.height < 520);
     if (focused) reveal(focused);
   }
   function schedule() {
