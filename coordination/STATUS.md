@@ -1,5 +1,14 @@
 # Status
 
+- **2026-11-29 06:50 PT — New base plates decided (see DECISIONS):**
+  - tank + upper-thigh bike shorts, bare feet, medium heather grey, 2048 × 2048;
+  - the upscale test (Real-ESRGAN anime, ncnn) sharpens the neck/collar edge clearly;
+  - prompt in `messages/2026-11-29-0650-claude-to-chatgpt-base-plates-v2.md`, girl standing first;
+  - teal outfit approvals are paused until the new bases are approved.
+
+  **Done earlier today:**
+  - girl teal standing v2 cut as a candidate, against Kevin's front-girl skin mask;
+  - girl bodies' plate shoes moved to `starter-shoes` (NoteQuest-Art `9f04700`).
 - **2026-11-28 21:18 PT — Boy teal: zipper accepted; neckline paused for Kevin's hand-painted mask.** Kevin: "zipper = good". The neckline stays a work in progress; **Claude makes no further neckline changes**. Kevin is painting a mask by hand for the boy, and Claude will use it once he hands it over. The latest layers are in NoteQuest-Art at `4cbd402`.
 - **2026-11-28 22:15 PT — Third edge round on the boy teal layers (Kevin's 20:56 findings):**
   - zipper-pull window shown as painted;
