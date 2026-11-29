@@ -5,12 +5,7 @@
  "catalogVersion": 1,
  "width": 512,
  "height": 512,
- "portrait": {
-  "x": 128,
-  "y": 16,
-  "width": 256,
-  "height": 256
- },
+ "portrait": {"x": 152, "y": 48, "width": 208, "height": 208},
  "poses": {
   "front": {
    "bodies": {

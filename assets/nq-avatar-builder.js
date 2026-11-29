@@ -194,7 +194,7 @@
       painting.classList.add('pending');
       preview.querySelector('.pending')?.remove();
       preview.append(painting);
-      Promise.resolve().then(() => art.draw(painting, selected, 'front')).then(() => {
+      Promise.resolve().then(() => art.draw(painting, selected, 'figure')).then(() => {
         if (revision !== current || !page.isConnected) return;
         painting.classList.remove('pending');
         preview.replaceChildren(painting);
@@ -273,7 +273,7 @@
       swatch.setAttribute('aria-hidden', 'true');
       item.append(swatch);
       if (id === 'acc-none') swatch.append(icon('none', 'nq-avatar-none'));
-      if (!card) item.append(create('span', label));
+      if (!card && field !== 'skin') item.append(create('span', label));   // skin tones: picture only
       if (soon) item.append(create('span', 'Coming soon', 'nq-avatar-soon-label'));
       const category = field;
       const shown = accessory ? {...look, accessory: id, accessories: [id]} : sample || withChoice(catalog, look, field, id);
@@ -297,8 +297,16 @@
       const state = field !== 'accessory' ? 'Selected'
         : centre === 'acc-none' ? (worn(look).length ? 'Tap to take all off' : 'Selected')
         : worn(look).includes(centre) ? 'Wearing' : 'Tap to wear';
-      position.textContent = soon ? name(centre) + ' · ' + state + ' · ' + soon + ' more coming soon'
-        : name(centre) + ' · ' + (index + 1) + ' of ' + options.length + ' · ' + state;
+      // Kevin 2026-11-28: the pill shows only the name of what's picked ("Buns"). Position and
+      // state stay available to screen readers in a visually hidden span.
+      // Skin tones have no names to show (Kevin 2026-11-28): the pill stays, empty and hidden,
+      // so the layout doesn't move; screen readers still hear "Skin tone 2".
+      const nameless = field === 'skin';
+      position.classList.toggle('nq-avatar-position-blank', nameless);
+      const shown = create('span', nameless ? '\u00a0' : name(centre), 'nq-avatar-position-name');
+      const spoken = create('span', (nameless ? name(centre) : '') + (soon ? ' · ' + state + ' · ' + soon + ' more coming soon'
+        : ' · ' + (index + 1) + ' of ' + options.length + ' · ' + state), 'nq-avatar-sr');
+      position.replaceChildren(shown, spoken);
       prev.disabled = !neighbor(-1);
       next.disabled = !neighbor(1);
       stage.replaceChildren();
