@@ -518,3 +518,13 @@
   .nq-avatar-choices button, .nq-avatar-choices button.nq-avatar-soon { height: 5.3rem; }
   .nq-avatar-actions button { min-height: 2.8rem; }
 }
+/* Phones: the child's picture never grows past her frame (it overlapped the panel on 375x667),
+   so her feet always land on the riser. */
+@media (max-width: 600px) {
+  .nq-avatar-painting { max-height: calc(var(--h) - 3.6rem - clamp(.55rem, 2vw, 1.3rem)); }
+}
+@media (max-width: 600px) {
+  /* Riser in proportion to the child: about 60% of her drawn height wide. */
+  .nq-avatar-preview::before { width: calc((var(--h) - 4.5rem) * .62); height: min(1.55rem, calc(var(--h) * .085)); }
+  .nq-avatar-preview::after { width: calc((var(--h) - 4.5rem) * .36); }
+}
