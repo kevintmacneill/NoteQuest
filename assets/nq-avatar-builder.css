@@ -446,3 +446,60 @@
   .nq-avatar-preview::before { bottom: 2.1rem; }
   .nq-avatar-preview::after { bottom: 2.7rem; }
 }
+
+/* ===== Final polish (Kevin 2026-11-28 19:00: "give it a once over to make it perfect") ===== */
+/* Buttons sit above the piano keys instead of on top of them. */
+#app:has(.nq-avatar-builder) { padding-block-end: .75rem; }
+.nq-avatar-builder { --keys: 2.4rem; padding-block-end: calc(var(--keys) + .65rem); }
+/* Riser: a small round of plaza stone with a thin gold ring, sized to the child's stance. */
+.nq-avatar-preview::before {
+  width: min(64%, 11rem); height: 1.55rem;
+  background: radial-gradient(ellipse at 50% 35%, #fffaf0 0 26%, #eee3cf 50%, #d6c4a5 78%, #bca684 100%);
+  box-shadow: inset 0 0 0 2px #e9c66f, inset 0 -3px 0 2px #c9a24e, 0 .25rem 0 #b9945a, 0 .6rem .7rem #2a204055;
+}
+.nq-avatar-preview::after { width: min(36%, 6.2rem); }
+/* Tabs wrap to a second row before they would spill past the panel (tablets). */
+@media (min-width: 601px) {
+  .nq-avatar-builder nav { flex-wrap: wrap; }
+}
+/* Phones: four tabs on the first row, three wider ones on the second, every label on one line. */
+@media (max-width: 600px) {
+  .nq-avatar-builder nav { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: row; }
+  .nq-avatar-builder nav button { grid-column: span 3; white-space: nowrap; }
+  .nq-avatar-builder nav button:nth-child(n+5) { grid-column: span 4; }
+  .nq-avatar-preview::before { width: min(52%, 10rem); }
+}
+/* Short landscape phones: everything fits on one screen, no scrolling to Back / Done. */
+@media (max-height: 460px) and (min-width: 601px) {
+  #app:has(.nq-avatar-builder) { padding-block: .35rem; }
+  .nq-avatar-builder {
+    --keys: 1.15rem;
+    padding-block: .5rem calc(var(--keys) + .35rem);
+    background:
+      url('nq-avatar-keys.svg') left bottom / auto var(--keys) repeat-x,
+      linear-gradient(#e0a93e, #e0a93e) left bottom var(--keys) / 100% .22rem no-repeat,
+      url('nq-avatar-harbor-backdrop.webp') 0 100% / cover;
+    background-color: #6fb3ec;
+  }
+  .nq-avatar-controls { margin-block-start: .85rem; padding-block: .95rem .6rem; }
+  .nq-avatar-builder h1 { font-size: 1.3rem; margin-block: 0 .25rem; }
+  .nq-avatar-builder nav button { min-height: 2.1rem; }
+  .nq-avatar-carousel { margin-block: .25rem .1rem; }
+  .nq-avatar-card { height: 3.1rem; }
+  .nq-avatar-card[aria-pressed="true"] { height: 3.8rem; }
+  .nq-avatar-builder .nq-avatar-arrow { width: 2.5rem; height: 2.5rem; min-height: 2.5rem; }
+  .nq-avatar-position { margin-block: .1rem .25rem; }
+  .nq-avatar-choices { padding: .25rem; }
+  .nq-avatar-choices button, .nq-avatar-choices button.nq-avatar-soon { height: 4.4rem; flex-basis: 4rem; }
+  .nq-avatar-actions button { min-height: 2.5rem; font-size: 1.02rem; }
+  .nq-avatar-preview { max-height: 17rem; }
+  .nq-avatar-painting { max-height: 16.5rem; }
+  .nq-avatar-preview::before { width: min(60%, 8.5rem); height: 1.2rem; }
+}
+/* Tablets and other mid-size screens: the same balanced 4 + 3 tab rows as phones (instead of
+   "Accessories" wrapping onto a row by itself). Short landscape phones keep one row. */
+@media (min-width: 601px) and (max-width: 900px) and (min-height: 461px) {
+  .nq-avatar-builder nav { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: row; }
+  .nq-avatar-builder nav button { grid-column: span 3; }
+  .nq-avatar-builder nav button:nth-child(n+5) { grid-column: span 4; }
+}

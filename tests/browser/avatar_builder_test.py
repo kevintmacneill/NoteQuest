@@ -92,7 +92,8 @@ async def run(browser, url, width, height):
     tabs = page.get_by_role('navigation', name='Avatar parts').get_by_role('button')
     assert [await t.inner_text() for t in await tabs.all()] == ['Body', 'Hair', 'Skin', 'Eyes', 'Hair Color', 'Outfit', 'Accessories']
     tab_rows = await tabs.evaluate_all('els => new Set(els.map(e => Math.round(e.getBoundingClientRect().top))).size')
-    assert tab_rows == (2 if width <= 600 else 1), tab_rows
+    # Phones and tablets: balanced 4 + 3 tab rows; wide screens and short landscape phones: one row.
+    assert tab_rows == (2 if width <= 900 and height > 460 else 1), (width, height, tab_rows)
     await category('Eyes').click()
     eyes = page.get_by_role('group', name='Eyes', exact=True).get_by_role('button')
     assert [await tile.get_attribute('aria-label') for tile in await eyes.all()] == [
