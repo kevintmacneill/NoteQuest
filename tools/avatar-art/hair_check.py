@@ -8,7 +8,6 @@ sources:
     <candidate>/SRC/<pose>/<body>/scalp.png              approved scalp mask
     <candidate>/SRC/<pose>/<body>/hair/<style>/<color>.front.png
     <candidate>/SRC/<pose>/<body>/hair/<style>/<color>.back.png   (required where BACK_REQUIRED says)
-    <candidate>/SRC/overrides.json   optional "scalpExempt": {"<pose>/<body>/<style>": "why"}
     <candidate>/rig.candidate.json  (or rig.json, or --rig)  zones in canvas px + sourceSize
 
 The scope is explicit. By default it is the full catalog: 3 poses x 2 bodies x 6 styles x 8
@@ -20,9 +19,18 @@ can never pass.
 
 Scalp coverage is judged on what a viewer sees: the back plane is drawn behind the body, so it
 only counts where the skin plate is transparent. Scalp masks must be non-empty, the source size,
-and lie on the skin plate. Approved exceptions (scalpExempt) stay explicit: their bald-scalp
-result is reported as a warning naming the exception, never silently skipped, and every other
-check still runs.
+and lie on the skin plate.
+
+Exceptions fail closed. Nothing in the candidate can waive a check: a candidate's own
+SRC/overrides.json is ignored (and noted). An exception applies only when both trusted inputs
+are given from outside the candidate folder:
+  --exempt    {"scalpExempt"|"edgeExempt": {"<pose>/<body>/<style>": "non-empty reason"}}
+  --approved  {"<pose>/<body>/<path under SRC>": "sha256"} for the approved art
+              (e.g. coordination/design/AVATAR_PUBLISHED_SRC_MANIFEST_2026-11-28.json)
+and only for a combination whose front plane, back plane, scalp mask and skin plate all hash
+to the approved values. Then the bald-scalp or straight-edge FAIL becomes a warning that names
+the exception; the measured value and every other check stay. A listed exception whose art
+does not match keeps its FAIL and says why.
 
 It writes report.json, report.md and one review sheet per style (8 colors across, poses down,
 zoomed on the head, with flagged spots outlined) and exits 1 if anything FAILs.
@@ -37,7 +45,7 @@ WARN (look at the outlined spot): straight edge 30-39 px, overlap 0.80-0.88, bac
 
 Usage: python tools/avatar-art/hair_check.py <candidate> --out <dir> [--rig rig.json]
            [--poses front,...] [--bodies girl,...] [--styles girl-bob,...] [--colors hc-brown,...]
-           [--exempt overrides.json]
+           [--exempt exemptions.json --approved approved-src-sha256.json]
 
 --colors (and the other scope flags) limit the batch, for example to one color at a time. Every
 quality check still runs on what is in scope.
@@ -107,8 +115,10 @@ def components(mask, minimum):
 
 
 def check_combo(front, back, skin_a, scalp_a, head_zone, color, exempt=None):
-    """All per-combination checks. Arrays are RGBA uint8 at source size. `exempt` is the
-    approved scalpExempt key for this pose/body/style, or None. Returns a dict."""
+    """All per-combination checks. Arrays are RGBA uint8 at source size. `exempt` maps an
+    exception kind ('scalp', 'edge') to its verified exception key for this combination (run()
+    only passes exceptions whose art matched the approved hashes). Returns a dict."""
+    exempt = exempt or {}
     skin = skin_a[..., 3] >= 128
     fa = front[..., 3]
     ba = back[..., 3] if back is not None else np.zeros_like(fa)
@@ -127,14 +137,12 @@ def check_combo(front, back, skin_a, scalp_a, head_zone, color, exempt=None):
     if bald > SCALP_TOLERANCE:
         ys, xs = np.nonzero(bare)
         box = [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]
-        if exempt is None:
+        if 'scalp' not in exempt:
             r['fail'].append(f'bald scalp {bald:.1f}%')
             r['spots'].append(('fail', box))
         else:
-            r['warn'].append(f'bald scalp {bald:.1f}% (approved exception: {exempt})')
+            r['warn'].append(f'bald scalp {bald:.1f}% (approved exception: {exempt["scalp"]})')
             r['spots'].append(('warn', box))
-    if exempt is not None:
-        r['scalp_exempt'] = exempt
 
     segs = straight_edges(fa, ba, skin)
     r['longest_edge'] = segs[0][0] if segs else 0
@@ -142,7 +150,9 @@ def check_combo(front, back, skin_a, scalp_a, head_zone, color, exempt=None):
         level = 'fail' if length >= EDGE_FAIL else 'warn'
         box = [min(p0[0], p1[0]) - 6, min(p0[1], p1[1]) - 6, max(p0[0], p1[0]) + 6, max(p0[1], p1[1]) + 6]
         r['spots'].append((level, box))
-    if segs and segs[0][0] >= EDGE_FAIL:
+    if segs and segs[0][0] >= EDGE_FAIL and 'edge' in exempt:
+        r['warn'].append(f'straight cut edge {segs[0][0]} px at {segs[0][1]}-{segs[0][2]} (approved exception: {exempt["edge"]})')
+    elif segs and segs[0][0] >= EDGE_FAIL:
         r['fail'].append(f'straight cut edge {segs[0][0]} px at {segs[0][1]}-{segs[0][2]}')
     elif segs:
         r['warn'].append(f'straightish edge {segs[0][0]} px at {segs[0][1]}-{segs[0][2]}')
@@ -237,26 +247,82 @@ def expected_scope(poses=None, bodies=None, styles=None, colors=None):
     return scope, C
 
 
-def load_exempt(root, exempt_path=None):
-    p = Path(exempt_path) if exempt_path else root / 'SRC' / 'overrides.json'
-    if exempt_path and not p.exists():
-        raise SystemExit(f'no exemptions file at {p}')
-    return json.loads(p.read_text()).get('scalpExempt', {}) if p.exists() else {}
+EXEMPT_KINDS = {'scalpExempt': 'scalp', 'edgeExempt': 'edge'}
 
 
-def run(root, out, rig_path=None, colors=None, poses=None, bodies=None, styles=None, exempt_path=None):
+def trusted_input(root, path, flag):
+    """A trusted input must exist and live outside the candidate folder."""
+    p = Path(path).resolve()
+    if not p.is_file():
+        raise SystemExit(f'--{flag}: no file at {path}')
+    if p == root.resolve() or root.resolve() in p.parents:
+        raise SystemExit(f'--{flag}: {path} is inside the candidate; exceptions must come from outside it')
+    return p
+
+
+def load_exceptions(root, exempt_path=None, approved_path=None):
+    """({kind: {pose/body/style: reason}}, {SRC-relative path: sha256}). Fails closed: nothing is
+    read from the candidate, and --exempt without --approved is refused."""
+    if not exempt_path:
+        return {}, {}
+    if not approved_path:
+        raise SystemExit('--exempt needs --approved (the approved art hashes the exceptions are bound to)')
+    raw = json.loads(trusted_input(root, exempt_path, 'exempt').read_text())
+    approved = json.loads(trusted_input(root, approved_path, 'approved').read_text())
+    unknown = sorted(set(raw) - set(EXEMPT_KINDS))
+    if unknown:
+        raise SystemExit(f'--exempt: unknown sections {unknown}; use {sorted(EXEMPT_KINDS)}')
+    if not isinstance(approved, dict) or not approved or not all(
+            isinstance(v, str) and len(v) == 64 for v in approved.values()):
+        raise SystemExit('--approved: expected {"<pose>/<body>/<path>": "<sha256>"}')
+    return {EXEMPT_KINDS[k]: v for k, v in raw.items()}, approved
+
+
+def sha256(path):
+    import hashlib
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def run(root, out, rig_path=None, colors=None, poses=None, bodies=None, styles=None, exempt_path=None,
+        approved_path=None):
     root, out = Path(root), Path(out)
     scope, expected = expected_scope(poses, bodies, styles, colors)
     src = root / 'SRC'
     zones, size = load_rig(root, rig_path)
     head = zones['head']
-    exempt = load_exempt(root, exempt_path)
-    results, structural = {}, []
+    exceptions, approved = load_exceptions(root, exempt_path, approved_path)
+    results, structural, notes = {}, [], []
+    if (src / 'overrides.json').exists():
+        notes.append('SRC/overrides.json ignored: a candidate cannot grant its own exceptions (use --exempt/--approved)')
     known_pb = {(p, b) for p in POSES for b in BODIES}
-    for key in sorted(exempt):
-        pose, body, style = (key.split('/') + ['', '', ''])[:3]
-        if (pose, body) not in known_pb or style not in STYLES.get(body, ()) or key.count('/') != 2:
-            structural.append(f'overrides.json scalpExempt: unknown key {key!r}')
+    valid = {}
+    for kind, table in sorted(exceptions.items()):
+        valid[kind] = {}
+        for key, reason in sorted(table.items()):
+            pose, body, style = (key.split('/') + ['', '', ''])[:3]
+            if (pose, body) not in known_pb or style not in STYLES.get(body, ()) or key.count('/') != 2:
+                structural.append(f'--exempt {kind}: unknown key {key!r}')
+            elif not isinstance(reason, str) or not reason.strip():
+                structural.append(f'--exempt {kind}: {key} has no reason')
+            else:
+                valid[kind][key] = reason.strip()
+
+    def verified(pose, body, style, color, files):
+        """Exceptions for this combination whose art matches the approved hashes, plus refusals."""
+        key = f'{pose}/{body}/{style}'
+        kinds = [k for k in sorted(valid) if key in valid[k]]
+        if not kinds:
+            return {}, None
+        for f in files:
+            rel = f.relative_to(src).as_posix()
+            if rel not in approved:
+                return {}, f'exception {key} not applied: {rel} is not in the approved art'
+            if sha256(f) != approved[rel]:
+                return {}, f'exception {key} not applied: {rel} differs from the approved hash'
+        expect_back = f'{pose}/{body}/hair/{style}/{color}.back.png'
+        if expect_back in approved and not any(f.relative_to(src).as_posix() == expect_back for f in files):
+            return {}, f'exception {key} not applied: the approved back plane is missing'
+        return {k: key for k in kinds}, None
 
     # Unexpected IDs anywhere in SRC are file problems, in or out of scope.
     if src.is_dir():
@@ -318,7 +384,14 @@ def run(root, out, rig_path=None, colors=None, poses=None, bodies=None, styles=N
                 structural.append(f'{key}: front plane is empty'); continue
             if need_back and not (back[..., 3] >= 128).any():
                 structural.append(f'{key}: back plane is empty'); continue
-            results[key] = check_combo(front, back, skin_a, scalp_a, head, color, exempt.get(f'{pose}/{body}/{style}') and f'{pose}/{body}/{style}')
+            files = [fp, scalp_p, find_skin(body_dir)] + ([bp] if back is not None else [])
+            ok_ex, refused = verified(pose, body, style, color, files)
+            r = results[key] = check_combo(front, back, skin_a, scalp_a, head, color, ok_ex)
+            if ok_ex:
+                r['exceptions'] = ok_ex
+            if refused:
+                r['exception_refused'] = refused
+                r['fail'] = [f'{f} ({refused})' for f in r['fail']]
 
     if len(results) != len(scope):
         structural.append(f'checked {len(results)} of {len(scope)} combinations in scope')
@@ -362,7 +435,7 @@ def run(root, out, rig_path=None, colors=None, poses=None, bodies=None, styles=N
         s = summary.setdefault(f'{body}/{style}', {'fail': 0, 'warn': 0, 'combos': 0})
         s['combos'] += 1; s['fail'] += bool(r['fail']); s['warn'] += bool(r['warn'])
     report = {'schema': 2, 'colors': list(expected), 'scope': len(scope), 'checked': len(results),
-              'exempt': {k: v for k, v in sorted(exempt.items())}, 'structural': structural, 'summary': summary, 'results': results,
+              'exceptions': valid, 'approved_files': len(approved), 'notes': notes, 'structural': structural, 'summary': summary, 'results': results,
               'thresholds': {'scalp_pct': SCALP_TOLERANCE, 'edge_fail': EDGE_FAIL, 'edge_warn': EDGE_WARN,
                              'overlap_fail': IOU_FAIL, 'overlap_warn': IOU_WARN, 'drift_fail': DRIFT_FAIL, 'alike_fail': ALIKE_FAIL}}
     (out / 'report.json').write_text(json.dumps(report, indent=1))
@@ -373,6 +446,8 @@ def run(root, out, rig_path=None, colors=None, poses=None, bodies=None, styles=N
 
 def markdown(report, sheets):
     lines = ['# Hair candidate check', '']
+    if report['notes']:
+        lines += [f'Note: {n}' for n in report['notes']] + ['']
     if report['structural']:
         lines += ['## File problems (FAIL)', ''] + [f'- {s}' for s in report['structural']] + ['']
     lines += ['| Style | Combos | Fail | Warn |', '|---|---|---|---|']
@@ -448,10 +523,12 @@ def main(argv=None):
     ap.add_argument('--poses', help='comma-separated poses (default: front,wave,walk)')
     ap.add_argument('--bodies', help='comma-separated bodies (default: boy,girl)')
     ap.add_argument('--styles', help='comma-separated style IDs (default: all 6 per body)')
-    ap.add_argument('--exempt', help='overrides.json with "scalpExempt" (default: <candidate>/SRC/overrides.json)')
+    ap.add_argument('--exempt', help='trusted exceptions {"scalpExempt"|"edgeExempt": {"pose/body/style": "reason"}}, '
+                                     'outside the candidate; needs --approved')
+    ap.add_argument('--approved', help='trusted approved-art hashes {"pose/body/<path>": "sha256"} the exceptions are bound to')
     a = ap.parse_args(argv)
     sp = lambda v: v.split(',') if v else None
-    report, ok = run(a.candidate, a.out, a.rig, sp(a.colors), sp(a.poses), sp(a.bodies), sp(a.styles), a.exempt)
+    report, ok = run(a.candidate, a.out, a.rig, sp(a.colors), sp(a.poses), sp(a.bodies), sp(a.styles), a.exempt, a.approved)
     fails = sum(s['fail'] for s in report['summary'].values())
     warns = sum(s['warn'] for s in report['summary'].values())
     print(f"colors: {', '.join(report['colors'])}")

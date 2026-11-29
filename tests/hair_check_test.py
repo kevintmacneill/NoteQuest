@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Synthetic tests for tools/avatar-art/hair_check.py (no real art: it is private)."""
-import json, sys, tempfile
+import hashlib, json, sys, tempfile
 from pathlib import Path
 
 import numpy as np
@@ -288,18 +288,86 @@ for kind, needle in (('empty', 'wave/girl/scalp.png: scalp mask is empty'), ('si
     assert not good and rc == 1 and structural(report, needle) and report['checked'] == 16, (kind, report['structural'])
 ok('bad scalp masks rejected')
 
-# 18. Approved scalp exceptions stay explicit: a warning naming the exception, and other checks still fail.
-def exempted(r):
+# 18. Exceptions fail closed: a candidate cannot waive its own failures.
+def bald_bob(r):
     build(r, STY, mutate=lambda s, c, m, rgb: ((m & ~((np.abs(xx - CX) < 22) & (yy < CY - 32))) if s == 'girl-bob' else m,
                                                RGB['hc-brown'] if (s, c) == ('girl-bob', 'hc-auburn') else rgb))
-    (r / 'SRC/overrides.json').write_text(json.dumps({'scalpExempt': {f'{p}/girl/girl-bob': 'approved by eye' for p in hc.POSES}}))
-report, good, rc = run_tmp(exempted, **SCOPE)
-assert not fails(report, 'bald scalp'), fails(report, 'bald scalp')
-w = [k for k, r in report['results'].items() if any('approved exception: ' in x for x in r['warn'])]
-assert len(w) == 24 and all('/girl-bob/' in k for k in w) and all(report['results'][k]['scalp_exempt'] for k in w)
-assert report['exempt'] and not good and fails(report, 'looks too much like hc-brown'), 'exemption hid another failure'
-report, good, rc = run_tmp(lambda r: (exempted(r), (r / 'SRC/overrides.json').write_text(json.dumps({'scalpExempt': {'front/girl/girl-nope': 'x'}}))), **SCOPE)
-assert structural(report, "unknown key 'front/girl/girl-nope'") and fails(report, 'bald scalp')
-ok('scalp exceptions explicit')
+def self_waived(r):
+    bald_bob(r)
+    (r / 'SRC/overrides.json').write_text(json.dumps({'scalpExempt': {f'{p}/girl/girl-bob': 'approved by eye' for p in hc.POSES},
+                                                      'edgeExempt': {f'{p}/girl/girl-bob': 'fine' for p in hc.POSES}}))
+report, good, rc = run_tmp(self_waived, **SCOPE)
+assert not good and rc == 1 and len(fails(report, 'bald scalp')) == 24, fails(report, 'bald scalp')   # still FAIL
+assert any('SRC/overrides.json ignored' in n for n in report['notes'])
+ok('candidate-supplied overrides cannot turn a failure into a pass')
+
+
+def approved_hashes(root):
+    return {p.relative_to(root / 'SRC').as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in (root / 'SRC').rglob('*.png')}
+
+
+with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as trusted:
+    root, trusted = Path(t), Path(trusted)
+    bald_bob(root)
+    ex = trusted / 'exempt.json'
+    ex.write_text(json.dumps({'scalpExempt': {f'{p}/girl/girl-bob': 'approved by eye 2026-11-28' for p in hc.POSES}}))
+    ap = trusted / 'approved.json'
+    ap.write_text(json.dumps(approved_hashes(root)))
+    def again(**kw):
+        return hc.run(root, root / 'out', **SCOPE, **kw)
+    # trusted, hash-bound exception: FAIL -> warning naming it; bald % kept; other checks still fail
+    report, good = again(exempt_path=ex, approved_path=ap)
+    assert not fails(report, 'bald scalp'), fails(report, 'bald scalp')
+    w = [k for k, r in report['results'].items() if any('approved exception: ' in x for x in r['warn'])]
+    assert len(w) == 24 and all('/girl-bob/' in k for k in w)
+    assert all(report['results'][k]['bald_pct'] > hc.SCALP_TOLERANCE and report['results'][k]['exceptions'] == {'scalp': k.split('/')[2] + '/girl/girl-bob'} for k in w)
+    assert not good and fails(report, 'looks too much like hc-brown'), 'exception hid another failure'
+    # --exempt without --approved, or either file inside the candidate, is refused
+    for kw in (dict(exempt_path=ex), dict(exempt_path=root / 'SRC/x.json', approved_path=ap), dict(exempt_path=ex, approved_path=root / 'a.json')):
+        for k in kw.values():
+            if str(k).startswith(str(root)):
+                Path(k).write_text(ex.read_text() if 'x.json' in str(k) else ap.read_text())
+        try:
+            again(**kw); raise AssertionError(f'refusal expected: {kw}')
+        except SystemExit:
+            pass
+    (root / 'SRC/x.json').unlink(); (root / 'a.json').unlink()
+    # repainted art no longer matches the approved hash: the exception is not applied
+    p = root / 'SRC/wave/girl/hair/girl-bob/hc-ginger.front.png'
+    a = np.asarray(Image.open(p)).copy(); a[0, 0] = (1, 2, 3, 255); Image.fromarray(a).save(p)
+    report, good = again(exempt_path=ex, approved_path=ap)
+    f = report['results']['girl/girl-bob/wave/hc-ginger']
+    assert any('bald scalp' in x and 'differs from the approved hash' in x for x in f['fail']), f['fail']
+    assert fails(report, 'bald scalp') == ['girl/girl-bob/wave/hc-ginger']
+    # a changed scalp mask also breaks the binding (same geometry identity required)
+    m = root / 'SRC/front/girl/scalp.png'
+    a = np.asarray(Image.open(m)).copy(); a[CY - 40, CX] = (0, 0, 0, 255); Image.fromarray(a).save(m)
+    report, good = again(exempt_path=ex, approved_path=ap)
+    assert all('front/girl/scalp.png differs' in report['results'][f'girl/girl-bob/front/{c}']['exception_refused'] for c in RGB)
+    # empty reasons and unknown keys are file problems and grant nothing
+    ex.write_text(json.dumps({'scalpExempt': {'walk/girl/girl-bob': '  ', 'walk/girl/girl-nope': 'x'}}))
+    report, good = again(exempt_path=ex, approved_path=ap)
+    assert structural(report, 'walk/girl/girl-bob has no reason') and structural(report, "unknown key 'walk/girl/girl-nope'")
+    assert len([k for k in fails(report, 'bald scalp') if '/walk/' in k]) == 8
+    ex.write_text(json.dumps({'everythingExempt': {}}))
+    try:
+        again(exempt_path=ex, approved_path=ap); raise AssertionError('unknown section accepted')
+    except SystemExit:
+        pass
+    # an approved straight-edge exception, bound the same way, turns that FAIL into a warning
+    def cut(rt):
+        build(rt, STY, mutate=lambda s, c, m, rgb: (hair_mask(cut=True) if s == 'girl-curly' else m, rgb))
+with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as trusted:
+    root, trusted = Path(t), Path(trusted)
+    cut(root)
+    (trusted / 'e.json').write_text(json.dumps({'edgeExempt': {f'{p}/girl/girl-curly': 'natural contour, owner 2026-11-29' for p in hc.POSES}}))
+    (trusted / 'a.json').write_text(json.dumps(approved_hashes(root)))
+    report, good = hc.run(root, root / 'out', **SCOPE)
+    assert not good and len(fails(report, 'straight cut edge')) == 24
+    report, good = hc.run(root, root / 'out', exempt_path=trusted / 'e.json', approved_path=trusted / 'a.json', **SCOPE)
+    assert good and not fails(report, 'straight cut edge'), report['structural']
+    assert all(r['longest_edge'] >= hc.EDGE_FAIL for k, r in report['results'].items() if '/girl-curly/' in k)
+ok('exceptions are trusted, hash-bound and explicit')
 
 print(f'{passed} passed, 0 failed')
