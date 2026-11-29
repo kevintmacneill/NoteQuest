@@ -541,3 +541,40 @@
     .nq-avatar-builder nav button:nth-child(n+5) { grid-column: span 4; }
   }
 }
+/* Phones: "Create Your Avatar" stays on one line in real Georgia (it wrapped to two lines up to
+   390 px wide, pushing Done below the screen; the test browser's narrower fallback font hid it). */
+@media (max-width: 600px) {
+  .nq-avatar-builder h1 { white-space: nowrap; font-size: clamp(1.1rem, 5.6vw, 1.5rem); gap: .4rem; }
+  .nq-avatar-builder h1::before, .nq-avatar-builder h1::after { flex-basis: 2.2rem; min-width: .7rem; }
+}
+/* Short landscape phones: always one row of seven, icon above a small label, so real Georgia
+   widths can't wrap a tab onto a second row (6 + 1 with Georgia at 844x390). */
+@media (max-height: 460px) and (min-width: 601px) {
+  .nq-avatar-builder nav { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); gap: .2rem; }
+  .nq-avatar-builder nav button { grid-column: auto; flex-direction: column; gap: .05rem; min-height: 2.45rem; padding: .12rem .1rem; font-size: clamp(.56rem, 1.25vw, .66rem); white-space: nowrap; }
+  .nq-avatar-builder nav .nq-avatar-icon { width: .95rem; height: .95rem; }
+}
+@media (max-height: 460px) and (min-width: 601px) {
+  /* Fits screens down to 360 px tall with real Georgia widths. */
+  .nq-avatar-builder nav button { min-height: 2.2rem; }
+  .nq-avatar-controls { padding-block: .8rem .45rem; margin-block-start: .8rem; }
+  .nq-avatar-builder h1 { font-size: 1.2rem; }
+  .nq-avatar-card { height: 2.9rem; }
+  .nq-avatar-card[aria-pressed="true"] { height: 3.4rem; }
+  .nq-avatar-choices button, .nq-avatar-choices button.nq-avatar-soon { height: 4rem; }
+  .nq-avatar-actions button { min-height: 2.3rem; }
+  .nq-avatar-preview { max-height: min(17rem, calc(100dvh - 6.5rem)); }
+  .nq-avatar-painting { max-height: min(16.5rem, calc(100dvh - 7rem)); }
+}
+@media (max-height: 370px) and (min-width: 601px) {
+  .nq-avatar-builder { --keys: .9rem; }
+  .nq-avatar-controls { margin-block-start: .6rem; }
+  .nq-avatar-card[aria-pressed="true"] { height: 3rem; }
+  .nq-avatar-actions button { min-height: 2.1rem; }
+}
+/* Phones: Back / Surprise Me / Done each stay on one line in real Georgia ("Surprise Me" wrapped
+   to two lines at 390 px). The middle button takes the spare width. */
+@media (max-width: 600px) {
+  .nq-avatar-actions { grid-template-columns: auto minmax(0, 1fr) auto; gap: .4rem; }
+  .nq-avatar-actions button { white-space: nowrap; font-size: clamp(.9rem, 4.1vw, 1.1rem); padding-inline: .55rem; gap: .3rem; }
+}

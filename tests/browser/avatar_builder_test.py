@@ -17,6 +17,60 @@ class QuietServer(SimpleHTTPRequestHandler):
         pass
 
 ROOT = Path(__file__).resolve().parents[2]
+
+# Real players see the builder in Georgia (wider than the test browser's fallback serif: one row
+# of tabs measures 652 px live at 1280x800, 595 px with the fallback). Gelasio is metric-compatible
+# with Georgia (651 px), so the layout checks load it under the name "Georgia" (OFL: fonts/).
+FONTS = Path(__file__).resolve().parent / 'fonts'
+GEORGIA_METRICS = ("document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = `"
+    + ''.join(f"@font-face{{font-family:Georgia;font-weight:{w};src:url(data:font/woff2;base64,"
+              f"{base64.b64encode((FONTS / f'gelasio-latin-{w}-normal.woff2').read_bytes()).decode()}) format('woff2')}}"
+              for w in (400, 700))
+    + "`; document.head.appendChild(s); });")
+
+TAB_LAYOUT = """() => {
+  const nav = document.querySelector('.nq-avatar-builder nav'), tabs = [...nav.children];
+  const ctl = document.querySelector('.nq-avatar-controls'), cs = getComputedStyle(ctl);
+  const inner = ctl.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const tops = tabs.map(t => Math.round(t.getBoundingClientRect().top));
+  const rows = [...new Set(tops)].map(r => tops.filter(x => x === r).length);
+  const name = t => t.textContent.trim();
+  const clipped = tabs.filter(t => t.scrollWidth > t.clientWidth + 1 || t.scrollHeight > t.clientHeight + 1).map(name);
+  const boxes = tabs.map(t => t.getBoundingClientRect()), overlap = [];
+  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+    const a = boxes[i], b = boxes[j];
+    if (a.left < b.right - .5 && b.left < a.right - .5 && a.top < b.bottom - .5 && b.top < a.bottom - .5) overlap.push([name(tabs[i]), name(tabs[j])]);
+  }
+  const n = nav.getBoundingClientRect();
+  const outside = tabs.filter(t => { const r = t.getBoundingClientRect(); return r.left < n.left - .5 || r.right > n.right + .5; }).map(name);
+  // Bottom buttons (Back / Surprise Me / Done) keep their label on one line.
+  const wrapped = [...document.querySelectorAll('.nq-avatar-actions button')].filter(b => {
+    const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), tops = [];
+    for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+      if (!t.textContent.trim()) continue;
+      const r = document.createRange(); r.selectNodeContents(t);
+      for (const box of r.getClientRects()) if (box.width > 1) tops.push(box.top);
+    }
+    const line = parseFloat(getComputedStyle(b).fontSize) || 16;
+    return tops.length > 1 && Math.max(...tops) - Math.min(...tops) > line * .6;
+  }).map(name);
+  const georgia = [...document.fonts].some(f => f.family.replace(/"/g, '') === 'Georgia' && f.status === 'loaded');
+  return { inner: Math.round(inner), rows, clipped, overlap, outside, wrapped, georgia,
+           pageOverflow: document.documentElement.scrollHeight > innerHeight || document.documentElement.scrollWidth > innerWidth };
+}"""
+
+
+async def assert_tab_layout(page, width, height, label=''):
+    """Tabs: exactly one row of 7 when the panel's inner width is over 690 px (or on short
+    landscape screens), otherwise balanced 4 + 3 rows; no clipped, overlapping or escaping
+    labels; no page overflow. Keyed to the panel's width, not the screen's (ChatGPT #200)."""
+    await page.evaluate('document.fonts.ready')
+    r = await page.evaluate(TAB_LAYOUT)
+    expected = [7] if height <= 460 or r['inner'] > 690 else [4, 3]
+    assert r['georgia'], (width, height, label, 'Georgia-metric font not loaded')
+    assert r['rows'] == expected, (width, height, label, r)
+    assert not (r['clipped'] or r['overlap'] or r['outside'] or r['wrapped'] or r['pageOverflow']), (width, height, label, r)
+    return r
 NO_PAINT = """window.NoteQuestAvatarArt = {
     ready: () => true,
     draw: async (target, look) => {
@@ -56,6 +110,7 @@ async def run(browser, url, width, height):
     cdp = await page.context.new_cdp_session(page)
     await page.route('**/*', lambda route: route.continue_() if route.request.url.startswith(url) else route.abort())
     await page.add_init_script(NO_PAINT)
+    await page.add_init_script(GEORGIA_METRICS)
     errors = []
     missing = []
     page.on('response', lambda response: missing.append(response.url) if response.status == 404 else None)
@@ -91,12 +146,7 @@ async def run(browser, url, width, height):
     # Eye color has its own Eyes tab (owner 2026-11-27), after Skin; brown is the default.
     tabs = page.get_by_role('navigation', name='Avatar parts').get_by_role('button')
     assert [await t.inner_text() for t in await tabs.all()] == ['Body', 'Hair', 'Skin', 'Eyes', 'Hair Color', 'Outfit', 'Accessories']
-    tab_rows = await tabs.evaluate_all('els => new Set(els.map(e => Math.round(e.getBoundingClientRect().top))).size')
-    # Phones and tablets: balanced 4 + 3 tab rows; wide screens and short landscape phones: one row.
-    assert tab_rows == (2 if width <= 900 and height > 460 else 1), (width, height, tab_rows)
-    # Never a tab alone on its own row (seen live at 1024x768 with wider system fonts).
-    per_row = await tabs.evaluate_all('els => { const t = els.map(e => Math.round(e.getBoundingClientRect().top)); return [...new Set(t)].map(r => t.filter(x => x === r).length); }')
-    assert min(per_row) >= 3, (width, height, per_row)
+    await assert_tab_layout(page, width, height)
     await category('Eyes').click()
     eyes = page.get_by_role('group', name='Eyes', exact=True).get_by_role('button')
     assert [await tile.get_attribute('aria-label') for tile in await eyes.all()] == [
@@ -546,6 +596,30 @@ async def fetch_test_catalog(page, url):
     return catalog
 
 
+async def run_tab_layout(browser, url):
+    """The tab rows at the size where 'Accessories' was seen alone on a row (1024x768, live, with
+    Georgia), on both sides of the 690 px panel boundary, and on narrow phones and landscape,
+    on every tab, with the published art and Georgia metrics (ChatGPT #200)."""
+    sizes = [(1920, 1080), (1280, 800), (1180, 820), (1170, 820), (1150, 820), (1100, 800), (1024, 768), (960, 720),
+             (900, 700), (820, 1180), (768, 1024), (430, 932), (390, 844), (375, 667), (360, 740), (844, 390), (740, 360)]
+    for width, height in sizes:
+        page = await browser.new_page(viewport={'width': width, 'height': height}, reduced_motion='reduce')
+        await page.add_init_script(GEORGIA_METRICS)
+        await page.goto(url + 'index.html')
+        await page.get_by_role('button', name='Tap to Play', exact=True).click()
+        await page.get_by_role('button', name='New player', exact=True).click()
+        await page.get_by_label('Player name').fill('Kiki')
+        await page.get_by_role('radio', name='girl').check()
+        await page.locator('#mk').click()
+        await expect(page.get_by_role('button', name='Done', exact=True)).to_be_enabled(timeout=15000)
+        seen = None
+        for tab in ['Body', 'Hair', 'Skin', 'Eyes', 'Hair Color', 'Outfit', 'Accessories']:
+            await page.get_by_role('navigation', name='Avatar parts').get_by_role('button', name=tab, exact=True).click()
+            seen = await assert_tab_layout(page, width, height, tab)
+        print(f'PASS tabs {width}×{height}: panel {seen["inner"]} px → rows {seen["rows"]}', flush=True)
+        await page.close()
+
+
 async def main():
     handler = partial(QuietServer, directory=ROOT)
     with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
@@ -556,6 +630,7 @@ async def main():
             for width, height in [(390, 844), (844, 390), (820, 1180), (1180, 820), (1280, 800)]:
                 await run(browser, url, width, height)
                 print(f'PASS {width}×{height}: carousel touch, keyboard and avatar save flows', flush=True)
+            await run_tab_layout(browser, url)
             await run_manifest_loader(browser, url)
             print("PASS HTTP manifest gate, painted canvas, header portrait, preserved kitten and lesson results", flush=True)
             for width, height in [(390, 844), (844, 390), (820, 1180), (1180, 820)]:

@@ -18,8 +18,30 @@
   var TEXT = 'input:not([type]),input[type="text"],input[type="search"],input[type="email"],' +
     'input[type="number"],input[type="tel"],input[type="url"],input[type="password"],textarea,[contenteditable="true"]';
   var focused = null, pending = 0, settle = 0;
-  // The page height with no keyboard: Android's keyboard shows up as the page getting shorter than this.
-  var restingHeight = window.innerHeight;
+  // Android-style keyboards (interactive-widget=resizes-content) show up as the page getting
+  // shorter than its height with no keyboard. That baseline is remembered per page width (so a
+  // rotation while typing has one) and is never lowered while a keyboard may still be up: focus
+  // can leave a field (a screen change) before the keyboard has gone away (ChatGPT #201).
+  // Only touch devices count: resizing a desktop window is never a keyboard.
+  var touch = (navigator.maxTouchPoints || 0) > 0 ||
+    !!(window.matchMedia && window.matchMedia('(any-pointer: coarse)').matches);
+  var resting = {};               // page width -> page height with no keyboard
+  var awaitingRecovery = false;   // focus left while an Android-style keyboard was up
+  function restingHeight() {
+    var w = window.innerWidth;
+    if (resting[w]) return resting[w];
+    // Rotated while typing: the new width is the old height, so the new resting height is the old width.
+    for (var k in resting) if (Math.abs(resting[k] - w) <= Math.max(24, w * 0.04)) return Number(k);
+    return 0;                     // unknown: no Android-style evidence
+  }
+  function rememberResting() {
+    var w = window.innerWidth, h = window.innerHeight, known = resting[w];
+    if (awaitingRecovery) {
+      if (!known || h >= known - 80) awaitingRecovery = false; else return;   // still shrunk: keep the baseline
+    }
+    resting[w] = h;
+  }
+  rememberResting();
 
   function keyboardHeight() {
     if (!vv) return 0;
@@ -71,12 +93,17 @@
   }
   function update() {
     pending = 0;
+    var had = focused;
     stillFocused();
-    if (!focused) restingHeight = window.innerHeight;
-    var kb = focused ? keyboardHeight() : 0, open = kb > 80, box = visibleBox();
-    // A keyboard is really up: iPhone-style (the visible area shrank over the page) or
-    // Android-style (the page itself got shorter than it was before typing started).
-    var keyboardUp = !!focused && (open || restingHeight - window.innerHeight > 80);
+    var androidUp = touch && restingHeight() - window.innerHeight > 80;
+    // The field vanished without a focusout while an Android-style keyboard was up: same as leaving it.
+    if (had && !focused && androidUp) awaitingRecovery = true;
+    if (!focused) rememberResting();
+    var kb = focused ? keyboardHeight() : 0, box = visibleBox();
+    // iPhone-style: the visible area shrank over the page (ignoring pinch-zoom, which also shrinks it).
+    var open = kb > 80 && (!vv || !vv.scale || Math.abs(vv.scale - 1) < 0.05);
+    // A keyboard is really up: iPhone-style, or Android-style (page shorter than its resting height).
+    var keyboardUp = !!focused && (open || androidUp);
     root.style.setProperty('--nq-kb', (open ? kb : 0) + 'px');
     root.style.setProperty('--nq-vv-top', (open ? box.top : 0) + 'px');
     root.style.setProperty('--nq-vv-h', (open ? box.height : window.innerHeight) + 'px');
@@ -98,7 +125,12 @@
     if (target && target.matches && target.matches(TEXT)) { focused = target; schedule(); }
   });
   doc.addEventListener('focusout', function (event) {
-    if (event.target === focused) { focused = null; schedule(); }
+    if (event.target === focused) {
+      // Leaving a field with an Android-style keyboard still up: don't take the shrunken page as
+      // the new resting height until it has grown back.
+      if (touch && restingHeight() - window.innerHeight > 80) awaitingRecovery = true;
+      focused = null; schedule();
+    }
   });
   // iOS moves the visual viewport (offsetTop) as well as resizing it: follow both.
   if (vv) { vv.addEventListener('resize', schedule); vv.addEventListener('scroll', schedule); }
