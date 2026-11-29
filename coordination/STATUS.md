@@ -1,5 +1,6 @@
 # Status
 
+- **2026-11-28 21:18 PT — Boy teal: zipper accepted; neckline paused for Kevin's hand-painted mask.** Kevin: "zipper = good". The neckline stays a work in progress; **Claude makes no further neckline changes**. Kevin is painting a mask by hand for the boy, and Claude will use it once he hands it over. The latest layers are in NoteQuest-Art at `4cbd402`.
 - **2026-11-28 22:15 PT — Third edge round on the boy teal layers (Kevin's 20:56 findings):**
   - zipper-pull window shown as painted;
   - wave cuff drips cut;
