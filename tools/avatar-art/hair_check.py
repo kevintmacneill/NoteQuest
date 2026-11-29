@@ -19,14 +19,16 @@ can never pass.
 
 Scalp coverage is judged on what a viewer sees: the back plane is drawn behind the body, so it
 only counts where the skin plate is transparent. Scalp masks must be non-empty, the source size,
-and lie on the skin plate.
+and lie on the skin plate. A candidate also can't bring its own base: each pose/body's scalp mask
+and skin plate must hash to the trusted approved values (--approved, by default the committed
+AVATAR_PUBLISHED_SRC_MANIFEST), so a shrunken mask or a see-through head can't make bald hair pass.
 
 Exceptions fail closed. Nothing in the candidate can waive a check: a candidate's own
 SRC/overrides.json is ignored (and noted). An exception applies only when both trusted inputs
 are given from outside the candidate folder:
   --exempt    {"scalpExempt"|"edgeExempt": {"<pose>/<body>/<style>": "non-empty reason"}}
   --approved  {"<pose>/<body>/<path under SRC>": "sha256"} for the approved art
-              (e.g. coordination/design/AVATAR_PUBLISHED_SRC_MANIFEST_2026-11-28.json)
+              (default: coordination/design/AVATAR_PUBLISHED_SRC_MANIFEST_2026-11-28.json)
 and only for a combination whose front plane, back plane, scalp mask and skin plate all hash
 to the approved values. Then the bald-scalp or straight-edge FAIL becomes a warning that names
 the exception; the measured value and every other check stay. A listed exception whose art
@@ -248,6 +250,7 @@ def expected_scope(poses=None, bodies=None, styles=None, colors=None):
 
 
 EXEMPT_KINDS = {'scalpExempt': 'scalp', 'edgeExempt': 'edge'}
+DEFAULT_APPROVED = Path(__file__).resolve().parents[2] / 'coordination/design/AVATAR_PUBLISHED_SRC_MANIFEST_2026-11-28.json'
 
 
 def trusted_input(root, path, flag):
@@ -262,13 +265,10 @@ def trusted_input(root, path, flag):
 
 def load_exceptions(root, exempt_path=None, approved_path=None):
     """({kind: {pose/body/style: reason}}, {SRC-relative path: sha256}). Fails closed: nothing is
-    read from the candidate, and --exempt without --approved is refused."""
-    if not exempt_path:
-        return {}, {}
-    if not approved_path:
-        raise SystemExit('--exempt needs --approved (the approved art hashes the exceptions are bound to)')
-    raw = json.loads(trusted_input(root, exempt_path, 'exempt').read_text())
-    approved = json.loads(trusted_input(root, approved_path, 'approved').read_text())
+    read from the candidate. The approved hashes are always loaded (default: the committed
+    manifest); they pin the base each candidate is checked on, and bind any exception."""
+    approved = json.loads(trusted_input(root, approved_path or DEFAULT_APPROVED, 'approved').read_text())
+    raw = json.loads(trusted_input(root, exempt_path, 'exempt').read_text()) if exempt_path else {}
     unknown = sorted(set(raw) - set(EXEMPT_KINDS))
     if unknown:
         raise SystemExit(f'--exempt: unknown sections {unknown}; use {sorted(EXEMPT_KINDS)}')
@@ -367,6 +367,11 @@ def run(root, out, rig_path=None, colors=None, poses=None, bodies=None, styles=N
         off = 100.0 * (scalp & ~skin).sum() / scalp.sum()
         if off > SCALP_OFF_SKIN:
             structural.append(f'{pose}/{body}/scalp.png: {off:.1f}% of the mask is off the skin plate, so it is not a scalp mask'); continue
+        untrusted = [f.relative_to(src).as_posix() for f in (scalp_p, find_skin(body_dir))
+                     if approved.get(f.relative_to(src).as_posix()) != sha256(f)]
+        if untrusted:
+            structural.append(f'{pose}/{body}: {", ".join(untrusted)} not the approved base (hash mismatch or not in '
+                              f'--approved); {len(combos)} combinations unchecked'); continue
         for _, _, style, color in combos:
             key = f'{body}/{style}/{pose}/{color}'
             fp = body_dir / 'hair' / style / f'{color}.front.png'
@@ -524,11 +529,13 @@ def main(argv=None):
     ap.add_argument('--bodies', help='comma-separated bodies (default: boy,girl)')
     ap.add_argument('--styles', help='comma-separated style IDs (default: all 6 per body)')
     ap.add_argument('--exempt', help='trusted exceptions {"scalpExempt"|"edgeExempt": {"pose/body/style": "reason"}}, '
-                                     'outside the candidate; needs --approved')
-    ap.add_argument('--approved', help='trusted approved-art hashes {"pose/body/<path>": "sha256"} the exceptions are bound to')
+                                     'outside the candidate; bound to --approved')
+    ap.add_argument('--approved', help='trusted approved-art hashes {"pose/body/<path>": "sha256"} pinning the base '
+                                       '(scalp mask, skin plate) and binding exceptions; default: the committed manifest')
     a = ap.parse_args(argv)
     sp = lambda v: v.split(',') if v else None
-    report, ok = run(a.candidate, a.out, a.rig, sp(a.colors), sp(a.poses), sp(a.bodies), sp(a.styles), a.exempt, a.approved)
+    report, ok = run(a.candidate, a.out, rig_path=a.rig, colors=sp(a.colors), poses=sp(a.poses), bodies=sp(a.bodies),
+                     styles=sp(a.styles), exempt_path=a.exempt, approved_path=a.approved)
     fails = sum(s['fail'] for s in report['summary'].values())
     warns = sum(s['warn'] for s in report['summary'].values())
     print(f"colors: {', '.join(report['colors'])}")

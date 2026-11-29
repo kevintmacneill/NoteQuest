@@ -62,6 +62,24 @@ def build(root, styles, colors=RGB, mutate=None, poses=hc.POSES):
     (root / 'rig.json').write_text(json.dumps({'canvas': 128, 'sourceSize': N, 'zones': {'head': [30, 4, 100, 70]}}))
 
 
+def approve(root):
+    """Trusted approved hashes of everything the candidate holds now, kept outside it (as the
+    committed manifest is for real art). Tests that attack the base mutate after this."""
+    t = Path(tempfile.mkdtemp())
+    h = {p.relative_to(root / 'SRC').as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+         for p in (root / 'SRC').rglob('*.png')} if (root / 'SRC').is_dir() else {}
+    (t / 'approved.json').write_text(json.dumps(h or {'none/none/none.png': '0' * 64}))
+    return t / 'approved.json'
+
+
+_real_run = hc.run
+def _trusted_run(root, out, **kw):
+    if kw.get('approved_path') is None:
+        kw['approved_path'] = approve(Path(root))
+    return _real_run(root, out, **kw)
+hc.run = _trusted_run
+
+
 def check(mutate=None, styles=STY, colors=RGB):
     with tempfile.TemporaryDirectory() as t:
         root = Path(t)
@@ -323,8 +341,11 @@ with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as truste
     assert len(w) == 24 and all('/girl-bob/' in k for k in w)
     assert all(report['results'][k]['bald_pct'] > hc.SCALP_TOLERANCE and report['results'][k]['exceptions'] == {'scalp': k.split('/')[2] + '/girl/girl-bob'} for k in w)
     assert not good and fails(report, 'looks too much like hc-brown'), 'exception hid another failure'
-    # --exempt without --approved, or either file inside the candidate, is refused
-    for kw in (dict(exempt_path=ex), dict(exempt_path=root / 'SRC/x.json', approved_path=ap), dict(exempt_path=ex, approved_path=root / 'a.json')):
+    # either trusted file inside the candidate is refused
+    # --exempt alone binds to the committed manifest, which this synthetic art is not in: nothing waived
+    report, good = _real_run(root, root / 'o0', exempt_path=ex, **SCOPE)
+    assert not good and report['checked'] == 0 and structural(report, 'not the approved base')
+    for kw in (dict(exempt_path=root / 'SRC/x.json', approved_path=ap), dict(exempt_path=ex, approved_path=root / 'a.json')):
         for k in kw.values():
             if str(k).startswith(str(root)):
                 Path(k).write_text(ex.read_text() if 'x.json' in str(k) else ap.read_text())
@@ -340,11 +361,12 @@ with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as truste
     f = report['results']['girl/girl-bob/wave/hc-ginger']
     assert any('bald scalp' in x and 'differs from the approved hash' in x for x in f['fail']), f['fail']
     assert fails(report, 'bald scalp') == ['girl/girl-bob/wave/hc-ginger']
-    # a changed scalp mask also breaks the binding (same geometry identity required)
+    # a changed scalp mask is not the approved base: that pose/body is not checked at all
     m = root / 'SRC/front/girl/scalp.png'
     a = np.asarray(Image.open(m)).copy(); a[CY - 40, CX] = (0, 0, 0, 255); Image.fromarray(a).save(m)
     report, good = again(exempt_path=ex, approved_path=ap)
-    assert all('front/girl/scalp.png differs' in report['results'][f'girl/girl-bob/front/{c}']['exception_refused'] for c in RGB)
+    assert structural(report, 'front/girl: front/girl/scalp.png not the approved base') and not good
+    assert not any(k.split('/')[2] == 'front' for k in report['results'])   # nothing checked, nothing waived, on that base
     # empty reasons and unknown keys are file problems and grant nothing
     ex.write_text(json.dumps({'scalpExempt': {'walk/girl/girl-bob': '  ', 'walk/girl/girl-nope': 'x'}}))
     report, good = again(exempt_path=ex, approved_path=ap)
@@ -369,5 +391,39 @@ with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as truste
     assert good and not fails(report, 'straight cut edge'), report['structural']
     assert all(r['longest_edge'] >= hc.EDGE_FAIL for k, r in report['results'].items() if '/girl-curly/' in k)
 ok('exceptions are trusted, hash-bound and explicit')
+
+# 20. The base is pinned: a candidate's own tiny scalp mask or see-through head can't pass bald hair.
+def bald_all(r):
+    build(r, STY, mutate=lambda s, c, m, rgb: (m & ~((np.abs(xx - CX) < 22) & (yy < CY - 32)), rgb))
+with tempfile.TemporaryDirectory() as t:
+    root = Path(t)
+    bald_all(root)
+    trusted = approve(root)                                  # the real, approved base
+    report, good = _real_run(root, root / 'o1', approved_path=trusted, **SCOPE)
+    assert not good and len(fails(report, 'bald scalp')) == 72
+    one = np.zeros((N, N), bool); one[CY - 25, CX - 39] = True  # 1 px, on the skin, under the hair
+    for pose in hc.POSES:
+        save(root / 'SRC' / pose / 'girl/scalp.png', one, (0, 0, 0), 2)
+    report, good = _real_run(root, root / 'o2', approved_path=trusted, **SCOPE)
+    assert not good and report['checked'] == 0 and not fails(report, 'bald scalp')
+    assert len(structural(report, 'girl/scalp.png not the approved base')) == 3, report['structural']
+    report, good = _real_run(root, root / 'o3', approved_path=approve(root), **SCOPE)   # if it WERE approved...
+    assert not good and not structural(report, 'not the approved base')                 # ...it would be the owner's call
+with tempfile.TemporaryDirectory() as t:
+    root = Path(t)
+    bald_all(root)
+    trusted = approve(root)
+    for pose in hc.POSES:                                    # see-through head over the scalp: rejected outright
+        save(root / 'SRC' / pose / 'girl/skin/skin-2.png', disc(R) & (yy > CY - 20), (232, 170, 140), 1)
+    report, good = _real_run(root, root / 'o4', approved_path=trusted, **SCOPE)
+    assert not good and report['checked'] == 0 and len(structural(report, 'off the skin plate')) == 3, report['structural']
+    for pose in hc.POSES:                                    # any other change to the skin plate: not the approved base
+        save(root / 'SRC' / pose / 'girl/skin/skin-2.png', disc(R) | ((np.abs(xx - CX) < 45) & (yy > CY + 40)) | (yy > N - 3), (232, 170, 140), 1)
+    report, good = _real_run(root, root / 'o4b', approved_path=trusted, **SCOPE)
+    assert not good and report['checked'] == 0 and len(structural(report, 'skin/skin-2.png not the approved base')) == 3, report['structural']
+    # with no --approved the committed manifest is the trust root; synthetic art is not in it
+    report, good = _real_run(root, root / 'o5', **SCOPE)
+    assert not good and report['checked'] == 0 and len(structural(report, 'not the approved base')) == 3
+ok('base pinned to approved hashes')
 
 print(f'{passed} passed, 0 failed')

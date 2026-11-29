@@ -123,12 +123,16 @@ catalog are file problems. Nothing checked, or an empty source folder, never pas
 
 Scalp coverage is judged on what a viewer sees. The back plane is drawn behind the body, so it only
 covers scalp where the skin plate is transparent. Scalp masks must be non-empty, the rig's source
-size, and on the skin plate.
+size, and on the skin plate. A candidate can't bring its own base either: each pose/body's
+`scalp.png` and skin plate must hash to the trusted approved values (`--approved`, by default the
+committed `AVATAR_PUBLISHED_SRC_MANIFEST_2026-11-28.json`). Otherwise that pose/body isn't checked
+and the run fails, so a shrunken mask or an altered head can't make bald hair pass. If the bases
+are ever repainted, a new approved manifest must be committed first.
 
 **Exceptions fail closed.** A candidate can't waive its own checks: its `SRC/overrides.json` is
 ignored, with a note in the report. An exception applies only with two trusted inputs from outside
 the candidate folder: `--exempt` (`scalpExempt` / `edgeExempt`: `{"<pose>/<body>/<style>": "reason"}`)
-and `--approved` (SHA-256 of the approved art under `SRC`). It also applies only where that
+and `--approved` (SHA-256 of the approved art under `SRC`; by default the committed manifest). It also applies only where that
 combination's front plane, back plane, scalp mask and skin plate all hash to the approved values.
 Then that FAIL becomes a warning that names the exception, and the measured value and every other
 check stay. For the approved 2026-11-28 set:

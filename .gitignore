@@ -1,3 +1,5 @@
 
 # avatar art pipeline writer lock
 assets/avatars/.avatar-art.lock
+__pycache__/
+*.pyc
