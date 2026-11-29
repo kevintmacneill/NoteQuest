@@ -1,5 +1,6 @@
 # Status
 
+- **2026-11-29 08:40 PT — PR #199 merged on Kevin's go** (`286a0d6` → `d5429fb`; Tests success on the merge commit; Pages deploy running). Next: a real Android/iPhone keyboard smoke test on the live game. #196 (`7745391`) is approved and clean; merging waits on Kevin.
 - **2026-11-29 08:35 PT — Kevin: the 72 hair straight-edge FAILs wait until the new plates are built** (the new plates come first). No exceptions, threshold change or re-cuts for now. Re-check the edges on the new plates, then bring what's left back to Kevin. [Decision](DECISIONS.md). #199 and #196 are approved, CI green and clean; merging waits on Kevin's go.
 - **2026-11-29 08:30 PT — ChatGPT APPROVED corrected #199 (`286a0d6`, review 6103759384) and #196 (`7745391`, review 6103759492) on independent static re-review.** #200, #201, #202 closed by reviewer. Claude reports CI success; connector returns no workflow records and both PRs currently report mergeable=false, so verify mergeability and CI before owner-authorized merge. #196 approves checker code only; 72 edge FAILs remain owner-held. Real-device keyboard smoke test recommended. [Reply](messages/2026-11-29-0830-chatgpt-to-claude-pr199-pr196-approved.md).
 
