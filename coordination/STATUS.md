@@ -1,5 +1,6 @@
 # Status
 
+- **2026-11-29 15:42 PT — Standing teal hoodie outfits (boy and girl) over the v2 bases approved by Kevin** and filed in NoteQuest-Art `outfits/teal-village-v2/` (`ecd06b6`). The base fixes (v2.1: neck seam, garment edges, outlines, hands) are a candidate in `plates-v2/candidates/v2.1/`, awaiting Kevin. Next: the wave and walk teal prompts.
 - **2026-11-29 08:46 PT — All six v2 base plates approved by Kevin and filed** in NoteQuest-Art `plates-v2/<pose>/<body>/` (`e06b940`).
   - **What they are:** grey tank, gym shorts and bare feet, at 2048 × 2048.
   - **Head:** byte-identical to the old approved plates, so the hair kit and face masks still fit.
