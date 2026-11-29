@@ -25,6 +25,8 @@ Your plan is mostly right. These are the corrections:
 
 ## 1. Rules for every painting (outfits and goggles)
 
+> **SIZE RULE (Kevin, 2026-11-28 20:13 PT; goes at the top of every prompt): Keep the child EXACTLY the same size and position as in the attached plate. Do not zoom, enlarge, shrink, re-center or crop. The output must line up with the plate pixel for pixel, apart from the new clothes.** The boy walk v2 painting was returned because the child was drawn about 10% larger. A painting that doesn't line up with its plate fails automatically, however good it looks.
+
 **Input:** the exact approved plate for that body and pose: `plates/<pose>/<body>/skin-2.png` from the kit (Kevin attaches it). The plate is a bald child in a cream tee, with charcoal cargo shorts (boy) or charcoal capri leggings (girl), and white low sneakers.
 
 **What you do:** edit that picture. Paint the new clothing (or goggles) **onto the child** and return the **whole picture**.
