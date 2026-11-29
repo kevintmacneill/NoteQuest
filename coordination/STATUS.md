@@ -1,5 +1,12 @@
 # Status
 
+- **2026-11-28 22:15 PT — Third edge round on the boy teal layers (Kevin's 20:56 findings):**
+  - zipper-pull window shown as painted;
+  - wave cuff drips cut;
+  - necklines carry no skin colour;
+  - walk hood tip removed.
+
+  **Bodies:** the neck underpaint is sampled per column. **Recolor thread: use `plates-split/*/skin/body-skin-2.png` at NoteQuest-Art `7d32d4e`.** All three boy layers still wait on Kevin.
 - **2026-11-28 21:45 PT — Second edge round on the three boy teal layers (Kevin's 20:42 findings).** Fixed:
   - leg gap matches the painting;
   - collar outline kept and soft;
