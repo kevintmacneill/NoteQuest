@@ -1,5 +1,16 @@
 # Status
 
+- **2026-11-29 08:46 PT — All six v2 base plates approved by Kevin and filed** in NoteQuest-Art `plates-v2/<pose>/<body>/` (`e06b940`).
+  - **What they are:** grey tank, gym shorts and bare feet, at 2048 × 2048.
+  - **Head:** byte-identical to the old approved plates, so the hair kit and face masks still fit.
+  - **Edge:** clean 1 px.
+  - **Layers:** body and base-clothes, which recompose exactly.
+  - **Boy wave:** Claude slimmed the legs 10% (`tools/base/slim_legs.py`) after three ChatGPT tries came back too heavy; Kevin approved.
+
+  **Next:**
+  - point the Mask Painter at the new bases (only the skin below the neck needs repainting);
+  - re-cut the teal outfits over the new bodies;
+  - outfit approvals resume after that.
 - **2026-11-29 06:50 PT — New base plates decided (see DECISIONS):**
   - tank + upper-thigh bike shorts, bare feet, medium heather grey, 2048 × 2048;
   - the upscale test (Real-ESRGAN anime, ncnn) sharpens the neck/collar edge clearly;
