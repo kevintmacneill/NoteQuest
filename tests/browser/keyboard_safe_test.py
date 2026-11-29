@@ -89,7 +89,7 @@ class Keyboard:
 
 
 async def flow(browser, mode, size, body, offset=0):
-    ctx = await browser.new_context(viewport={'width': size[0], 'height': size[1]})
+    ctx = await browser.new_context(viewport={'width': size[0], 'height': size[1]}, has_touch=True)
     if mode == 'ios':
         await ctx.add_init_script(FAKE_VISUAL_VIEWPORT)
     page = await ctx.new_page(); errors = []
@@ -111,6 +111,11 @@ async def flow(browser, mode, size, body, offset=0):
     await button('Done').click()
     # 3. Kitten name
     await page.locator('#companion-name').wait_for()
+    # A focused field on a short screen with no keyboard up keeps the normal layout (heading shown).
+    await page.locator('#companion-name').focus(); await page.wait_for_timeout(450)
+    assert await page.get_by_role('heading', name='Meet your kitten').is_visible(), f'{mode} {size}: heading hidden with no keyboard'
+    await kb.assert_reset('focused field, no keyboard')
+    await page.locator('#companion-name').blur()
     await kb.check('#companion-name', '.nq-onboard-card [type="submit"]', 'kitten name + Go to the village')
     await page.locator('.nq-onboard-card [type="submit"]').click()
     # 4. Grown-up area: hold the lock button for three seconds
@@ -138,6 +143,63 @@ async def flow(browser, mode, size, body, offset=0):
     await ctx.close()
 
 
+TIGHT = "document.documentElement.classList.contains('nq-kb-tight')"
+
+
+async def new_player(page):
+    await page.goto(BASE + 'index.html')
+    await page.get_by_role('button', name='Tap to Play', exact=True).click()
+    await page.get_by_role('button', name='New player', exact=True).click()
+    await page.locator('#pname').wait_for()
+
+
+async def android_baseline(browser):
+    """ChatGPT #201: the Android no-keyboard baseline survives focus leaving (or the field
+    vanishing) while the keyboard is still up, follows a rotation while typing, recovers when
+    the keyboard goes away, and a desktop window resize is never taken for a keyboard."""
+    ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, has_touch=True)
+    page = await ctx.new_page(); errors = []
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    async def keyboard(width, height):
+        await page.set_viewport_size({'width': width, 'height': height}); await page.wait_for_timeout(450)
+    async def assert_up(label):
+        result = await page.evaluate(VISIBLE, ['#pname', '#mk', 0, 0])
+        assert await page.evaluate(TIGHT) and result['ok'], (label, result)
+        print(f'ok  android baseline  {label}')
+    await new_player(page)
+    # keyboard up, then focus leaves while it is still up (e.g. a screen change), then refocus
+    await page.locator('#pname').focus(); await keyboard(390, 490); await assert_up('keyboard up')
+    await page.locator('#pname').blur(); await page.wait_for_timeout(600)
+    await page.locator('#pname').focus(); await page.wait_for_timeout(450)
+    await assert_up('blur + refocus with the keyboard still up')
+    # the focused field vanishes without focusout, keyboard still up, a new field gets focus
+    await page.evaluate("document.querySelector('#pname').remove()"); await page.wait_for_timeout(600)
+    await page.evaluate("go('profiles')"); await page.get_by_role('button', name='New player', exact=True).click()
+    await page.locator('#pname').wait_for(); await page.locator('#pname').focus(); await page.wait_for_timeout(450)
+    await assert_up('focused field removed without focusout, then a new field')
+    # rotation while typing: portrait with keyboard -> landscape with keyboard
+    await keyboard(844, 195); await assert_up('rotated to landscape while typing')
+    # recovery: keyboard down in landscape, then focus with no keyboard keeps the normal layout
+    await page.locator('#pname').blur(); await keyboard(844, 390)
+    assert not await page.evaluate(TIGHT)
+    await page.locator('#pname').focus(); await page.wait_for_timeout(450)
+    assert not await page.evaluate(TIGHT), 'landscape, focused, no keyboard: must not be tight'
+    await page.locator('#pname').blur(); await keyboard(390, 844)
+    await page.locator('#pname').focus(); await page.wait_for_timeout(450)
+    assert not await page.evaluate(TIGHT), 'back to portrait, no keyboard: must not be tight'
+    print('ok  android baseline  recovery after the keyboard goes away (both orientations)')
+    assert not errors, errors
+    await ctx.close()
+    # a desktop window resized shorter while a field has focus is not a keyboard
+    ctx = await browser.new_context(viewport={'width': 1280, 'height': 800}, has_touch=False)
+    page = await ctx.new_page(); await new_player(page)
+    await page.locator('#pname').focus(); await page.set_viewport_size({'width': 1280, 'height': 430}); await page.wait_for_timeout(450)
+    state = await page.evaluate(RESET)
+    assert not state['open'] and not state['tight'], ('desktop resize taken for a keyboard', state)
+    print('ok  desktop          window resized shorter while focused: no keyboard state')
+    await ctx.close()
+
+
 async def run():
     async with async_playwright() as pw:
         browser = await pw.chromium.launch()
@@ -147,6 +209,7 @@ async def run():
                 await flow(browser, 'ios', size, 'boy')
                 await flow(browser, 'android', size, 'girl')
             await flow(browser, 'ios', (390, 844), 'girl', offset=60)    # visual viewport scrolled down
+            await android_baseline(browser)
         finally:
             await browser.close()
     print('PASS keyboard never hides the field being typed in or its next button')
