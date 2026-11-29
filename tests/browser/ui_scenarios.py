@@ -57,11 +57,28 @@ async def click_route(page, route):
     target=page.locator('[data-go="'+route+'"]:visible').first
     await target.click(timeout=7000)
 
+async def name_and_build(page,result,name,body,label):
+    """Real new-player flow on main (engine 1.10.1): name, required body choice, the live painted
+    avatar builder (real art served by the local game), Done. Lands on the kitten step."""
+    await page.locator("#pname").fill(name)
+    radio=page.get_by_role("radio",name=body,exact=True)
+    if await radio.count():
+        await radio.check()
+        await page.locator("#mk").click()
+        done=page.get_by_role("button",name="Done",exact=True)
+        await expect(done).to_be_enabled(timeout=30000)
+        await snapshot(page,result,label+"-builder")
+        await done.click()
+    else:
+        # Painted art unavailable: the game falls back to the emoji picker. Recorded, not hidden.
+        result["gaps"].append({"step":label,"gap":"no painted-avatar builder (art manifest missing)"})
+        await page.locator("#mk").click()
+    await expect(page.get_by_role("heading",name="Meet your kitten")).to_be_visible(timeout=15000)
+
 async def create_player(page,result):
     await click_route(page,"newProfile")
     await snapshot(page,result,"new-player")
-    await page.locator("#pname").fill("Learner A")
-    await page.locator("#mk").click()
+    await name_and_build(page,result,"Learner A","Girl","learner-a")
     s=await snapshot(page,result,"after-name")
     if s["view"]=="starter":
         # Deliberately follow the actual legacy entry point to establish the known failure.
@@ -78,12 +95,13 @@ async def create_player(page,result):
         s=await snapshot(page,result,"leave-legacy-home")
     assert s["view"]=="menu", f"new player did not reach village: {s}"
     assert await page.evaluate("NQ.profiles.list().length===1 && NQ.profiles.current()?.name==='Learner A'")
+    assert await page.evaluate("NQ.profiles.displayLook(NQ.profiles.current().id).body")=="girl"
     assert await page.evaluate("(NQ.profiles.current()?.pets||[]).length===1")
     return s
 
 async def run_view(browser,origin,viewport):
     name,w,h,touch=viewport
-    result={"viewport":name,"states":[],"errors":[],"controls":[],"unexplored":[]}
+    result={"viewport":name,"states":[],"errors":[],"controls":[],"unexplored":[],"gaps":[]}
     ctx=await browser.new_context(viewport={"width":w,"height":h},has_touch=touch,service_workers="block")
     async def local_only(route):
         if route.request.url.startswith(origin): await route.continue_()
@@ -144,8 +162,7 @@ async def run_view(browser,origin,viewport):
         await page.locator("#nq-village-player").click()
         assert (await snapshot(page,result,"switch-picker"))["view"]=="profiles"
         await click_route(page,"newProfile")
-        await page.locator("#pname").fill("Learner B")
-        await page.locator("#mk").click()
+        await name_and_build(page,result,"Learner B","Boy","learner-b")
         assert (await snapshot(page,result,"interrupted-kitten"))["view"]=="nameCompanion"
         await page.reload()
         await tap_play(page)
@@ -157,6 +174,7 @@ async def run_view(browser,origin,viewport):
         s=await snapshot(page,result,"second-village")
         assert s["view"]=="menu" and s["learner"]=="Learner B",s
         assert await page.evaluate("NQ.profiles.current().pets.length===1 && NQ.profiles.current().pets[0].name==='Melody'")
+        assert await page.evaluate("NQ.profiles.displayLook(NQ.profiles.current().id).body")=="boy"
         await page.locator("#nq-village-player").click()
         await page.get_by_role("button",name="Learner A",exact=True).click()
         s=await snapshot(page,result,"first-learner-restored")
@@ -204,8 +222,16 @@ async def run_view(browser,origin,viewport):
         assert not await page.get_by_role("button",name=re.compile(r"^Open ")).count()
         assert not await page.get_by_role("button",name=re.compile(r"^(Play|Start|Open|Continue) lesson",re.I)).count()
         await expect(page.locator(".nqw-notice",has_text="Lessons in this world are coming soon.")).to_be_visible()
-        await page.evaluate("go('menu')")   # the coming-soon map has no menu back control
-        assert (await state(page))["view"]=="menu"
+        # Leave the coming-soon map by its own controls (no direct go()): "All nine worlds" and the
+        # header back arrow both return to the journey map, whose back control returns to the village.
+        await page.get_by_role("button",name=re.compile(r"All nine worlds")).click()
+        assert (await snapshot(page,result,"amazon-all-worlds"))["view"]=="nqwHub"
+        await page.get_by_role("button",name=re.compile(r"Explore .*Amazon")).click()
+        assert (await state(page))["view"]=="nqwWorld"
+        await page.locator('#app [data-go="nqwHub"]:visible').first.click()
+        assert (await snapshot(page,result,"amazon-back-arrow"))["view"]=="nqwHub"
+        await page.locator('#app [data-go="menu"]:visible').first.click()
+        assert (await snapshot(page,result,"journey-map-back"))["view"]=="menu"
         for entry in result["controls"]:
             if entry["route"]=="nqwHub":
                 entry["disposition"]="exercised"
