@@ -40,7 +40,7 @@ jobs:
         with: { python-version: '3.12' }
       - name: Avatar art pipeline (synthetic sources)
         if: always()
-        run: pip install pillow numpy && timeout 300 python tests/avatar_art_pipeline_test.py
+        run: pip install pillow numpy && timeout 300 python tests/avatar_art_pipeline_test.py && timeout 120 python tests/avatar_rig_bases_test.py
       - name: Install Playwright
         if: always()
         run: pip install playwright && python -m playwright install --with-deps chromium
