@@ -78,7 +78,11 @@ python3 tools/avatar-art/avatar_art.py build --src SRC --partial --approved-by "
 - **`check`** mirrors `validate()` in the art factory and also opens every file: 512² layers, 256² swatches, alpha present.
 - **Warnings** flag art touching the canvas edge, or spilling outside its zone (`rig.json`), which usually means it was painted out of registration.
 - **Budgets:** 120 KB per layer and 60 KB per swatch.
-- `rig.json` zones are measured from the approved pose board. Re-measure them if the base bodies are repainted with different proportions.
+- `rig.json` zones are measured from the six approved base plates (2026-11-29; before that, from the pose board). `rig.json` → `zonesSource` records each plate's SHA-256. Re-measure whenever the bases change:
+
+      python3 tools/avatar-art/avatar_art.py bases --src SRC --write-rig --overlay private/rig-zones.png
+
+  This measures `SRC/<pose>/<body>/skin/skin-2.png` where the registered art actually is, with the same zone rules as the board. The outfit zone spans the whole figure's width, so a raised sleeve or a leading shoe fits inside it while stray pixels still warn. It changes only `zonesBy`, its `note` and `zonesSource`, so the portrait crop and every other key are kept. The overlay shows approved art, so it stays private.
 
 Test: `python3 tests/avatar_art_pipeline_test.py` (synthetic shapes; runs in CI).
 
@@ -86,7 +90,7 @@ Test: `python3 tests/avatar_art_pipeline_test.py` (synthetic shapes; runs in CI)
 `of-cream` is the cream T-shirt that is painted into the approved skin-2 bases. Its outfit layer (`SRC/<pose>/<body>/outfit/of-cream.png`) is that T-shirt cut out of each base plate, pixel for pixel: no new painting. It lets the avatar go live before the eight colored outfits exist on the new bases.
 
 ### Published hair (2026-11-28)
-All 288 owner-approved hair sets (12 styles × 3 poses × 8 colors) are published with `--partial`. Hair with no back plane simply has no `.back.png` in `SRC` (an empty file would be rejected as blank). Every fit was approved by eye; where the pose's scalp mask reaches below the approved hairline (forehead, temples, the far temple of a turned head, see-through stubble), the style is listed under `scalpExempt` in `SRC/overrides.json` with the measured share and the approval. The rig zones in `rig.json` still come from the old pose board, so the "spills outside the head zone" warnings are expected until the zones are re-measured from the new bases.
+All 288 owner-approved hair sets (12 styles × 3 poses × 8 colors) are published with `--partial`. Hair with no back plane simply has no `.back.png` in `SRC` (an empty file would be rejected as blank). Every fit was approved by eye; where the pose's scalp mask reaches below the approved hairline (forehead, temples, the far temple of a turned head, see-through stubble), the style is listed under `scalpExempt` in `SRC/overrides.json` with the measured share and the approval. With the zones measured from the new bases, the only "spills outside the head zone" warnings left are Long Hair and Braids, which hang below the head by design.
 
 ### Outfit-matched goggles (owner decision 2026-11-26)
 Goggle lenses match the selected outfit, and **each color is painted individually** (no recoloring). Source layout:

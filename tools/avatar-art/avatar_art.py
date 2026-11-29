@@ -802,6 +802,33 @@ def board_figures(path, grid=BOARD_GRID, threshold=50):
     return out
 
 
+def figure_zones(keep, box, cx, cv, canvas):
+    """Zones for one figure from its mask `keep` and box (x0, y0, x1, y1) in source px; cx/cv map
+    source px to canvas px. Shared by the board and the base-plate measurements."""
+    x0, y0, x1, y1 = box
+    h = y1 - y0
+    legs = keep[y0 + int(h * 0.6):y1 + 1]
+    axis = float(np.nonzero(legs)[1].mean())                 # body axis from the legs, not a waving arm
+    band = keep[:, max(0, int(axis - h * 0.18)):int(axis + h * 0.18)]
+    widths = band.sum(axis=1)
+    search = range(y0 + int(h * 0.18), y0 + int(h * 0.42))
+    neck = min(search, key=lambda y: widths[y])               # narrowest row between head and shoulders
+    head_w = h * 0.19
+    z = {
+        'figure': [cx(x0), cv(y0), cx(x1), cv(y1)],
+        'head': [cx(axis - head_w), cv(y0), cx(axis + head_w), cv(neck)],
+        'eyes': [cx(axis - head_w * 0.75), cv(y0 + (neck - y0) * 0.48), cx(axis + head_w * 0.75), cv(y0 + (neck - y0) * 0.72)],
+        'neck': [cx(axis - h * 0.08), cv(neck - h * 0.03), cx(axis + h * 0.08), cv(neck + h * 0.07)],
+        'chest': [cx(axis - h * 0.13), cv(neck + h * 0.05), cx(axis + h * 0.13), cv(neck + h * 0.22)],
+        # Clothes cover the arms and legs, so the outfit zone spans the whole figure's width
+        # (a walking stride, a raised sleeve or hands on hips reach past the torso).
+        'outfit': [cx(min(x0, axis - h * 0.24)), cv(neck), cx(max(x1, axis + h * 0.24)), cv(y1)],
+        'back': [cx(axis - h * 0.24), cv(neck - h * 0.05), cx(axis + h * 0.24), cv(neck + h * 0.42)],
+        'hairBack': [cx(axis - h * 0.25), cv(y0), cx(axis + h * 0.25), cv(neck + h * 0.42)],
+    }
+    return {n: [max(0, min(canvas, v)) for v in b] for n, b in z.items()}, axis
+
+
 def measure_board(path, canvas=512, top=20, ground=500):
     """One common scale for all six figures (bodies keep their relative heights), feet on one
     ground line, body axis centered. Returns {pose/body: zones} and registered RGBA underlays."""
@@ -812,33 +839,92 @@ def measure_board(path, canvas=512, top=20, ground=500):
     for (pose, body), (crop, keep, (x0, y0, x1, y1)) in figs.items():
         h = y1 - y0
         legs = keep[y0 + int(h * 0.6):y1 + 1]
-        axis = float(np.nonzero(legs)[1].mean())                 # body axis from the legs, not a waving arm
-        band = keep[:, max(0, int(axis - h * 0.18)):int(axis + h * 0.18)]
-        widths = band.sum(axis=1)
-        search = range(y0 + int(h * 0.18), y0 + int(h * 0.42))
-        neck = min(search, key=lambda y: widths[y])               # narrowest row between head and shoulders
+        axis = float(np.nonzero(legs)[1].mean())
         def cv(y):
             return round(ground - (y1 - y) * k)
         def cx(x):
             return round(canvas / 2 + (x - axis) * k)
-        head_w = h * 0.19
-        z = {
-            'figure': [cx(x0), cv(y0), cx(x1), cv(y1)],
-            'head': [cx(axis - head_w), cv(y0), cx(axis + head_w), cv(neck)],
-            'eyes': [cx(axis - head_w * 0.75), cv(y0 + (neck - y0) * 0.48), cx(axis + head_w * 0.75), cv(y0 + (neck - y0) * 0.72)],
-            'neck': [cx(axis - h * 0.08), cv(neck - h * 0.03), cx(axis + h * 0.08), cv(neck + h * 0.07)],
-            'chest': [cx(axis - h * 0.13), cv(neck + h * 0.05), cx(axis + h * 0.13), cv(neck + h * 0.22)],
-            'outfit': [cx(axis - h * 0.24), cv(neck), cx(axis + h * 0.24), cv(y1)],
-            'back': [cx(axis - h * 0.24), cv(neck - h * 0.05), cx(axis + h * 0.24), cv(neck + h * 0.42)],
-            'hairBack': [cx(axis - h * 0.25), cv(y0), cx(axis + h * 0.25), cv(neck + h * 0.42)],
-        }
-        zones[f'{pose}/{body}'] = {n: [max(0, min(canvas, v)) for v in box] for n, box in z.items()}
+        zones[f'{pose}/{body}'], _ = figure_zones(keep, (x0, y0, x1, y1), cx, cv, canvas)
         img = Image.fromarray(crop, 'RGBA')
         img = img.resize((round(img.width * k), round(img.height * k)), Image.LANCZOS)
         under = Image.new('RGBA', (canvas, canvas))
         under.alpha_composite(img, (round(canvas / 2 - axis * k), round(ground - y1 * k)))
         underlays[(pose, body)] = under
     return zones, underlays, k
+
+
+BASE_SKIN = 'skin-2'   # the approved base plate measured for the rig (any skin tone has the same outline)
+
+
+def measure_bases(src, canvas=None, size=None, skin=BASE_SKIN):
+    """Zones from the six approved base plates, SRC/<pose>/<body>/skin/<skin>.png, measured where
+    the art actually is (the plates are already registered; nothing is moved or scaled).
+    Returns ({pose/body: zones}, {pose/body: sha256 of the plate})."""
+    import hashlib
+    R = rig()
+    canvas, size = canvas or R['canvas'], size or R.get('sourceSize', R['canvas'])
+    k = canvas / size
+    zones, hashes = {}, {}
+    for pose in POSES:
+        for body in ('boy', 'girl'):
+            p = Path(src) / pose / body / 'skin' / f'{skin}.png'
+            if not p.exists():
+                raise SystemExit(f'missing approved base {p}')
+            img = Image.open(p).convert('RGBA')
+            if img.size != (size, size):
+                raise SystemExit(f'{p}: {img.width}x{img.height}, rig sourceSize is {size}x{size}')
+            keep = np.asarray(img)[..., 3] >= 128
+            ys, xs = np.nonzero(keep)
+            box = (int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max()))
+            zones[f'{pose}/{body}'], _ = figure_zones(keep, box, lambda x: round(x * k), lambda y: round(y * k), canvas)
+            hashes[f'{pose}/{body}'] = hashlib.sha256(p.read_bytes()).hexdigest()
+    return zones, hashes
+
+
+def zone_overlay(src, before, after, out, skin=BASE_SKIN, outfit=None):
+    """Private review sheet: each base (with `outfit` drawn over it, if given) and its zones
+    before (thin blue) and after (thick red). It shows approved art, so it never goes in the repo."""
+    from PIL import ImageDraw
+    R = rig()
+    canvas = R['canvas']
+    tiles = []
+    for pose in POSES:
+        for body in ('boy', 'girl'):
+            d = Path(src) / pose / body
+            im = Image.new('RGBA', (canvas, canvas), (246, 248, 250, 255))
+            im.alpha_composite(Image.open(d / 'skin' / f'{skin}.png').convert('RGBA').resize((canvas, canvas), Image.LANCZOS))
+            if outfit and (d / 'outfit' / f'{outfit}.png').exists():
+                im.alpha_composite(Image.open(d / 'outfit' / f'{outfit}.png').convert('RGBA').resize((canvas, canvas), Image.LANCZOS))
+            dr = ImageDraw.Draw(im)
+            for zones, colour, width in ((before, (40, 110, 220, 255), 1), (after, (220, 30, 30, 255), 3)):
+                for name, b in zones.get(f'{pose}/{body}', {}).items():
+                    dr.rectangle(b, outline=colour, width=width)
+            dr.text((8, 6), f'{pose}/{body}  blue = before, red = after', fill=(0, 0, 0, 255))
+            tiles.append(im)
+    sheet = Image.new('RGB', (canvas * 3, canvas * 2), 'white')
+    for i, t in enumerate(tiles):
+        sheet.paste(t.convert('RGB'), ((i // 2) * canvas, (i % 2) * canvas))
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(out)
+    return out
+
+
+def cmd_bases(args):
+    before = rig().get('zonesBy', {})
+    zones, hashes = measure_bases(args.src)
+    if args.overlay:
+        print('overlay:', zone_overlay(args.src, before, zones, args.overlay, outfit=args.outfit))
+    if args.write_rig:
+        R = rig()
+        R['zonesBy'] = zones       # only the zones, their note and their source change; portrait etc. stay
+        R['note'] = ('Zones measured from the six approved base plates (SRC/<pose>/<body>/skin/' + BASE_SKIN +
+                     '.png), where the registered art actually is. They drive the painting guides and the '
+                     'alignment warnings only; the tool never moves or scales art to fit them.')
+        R['zonesSource'] = {'measuredFrom': 'approved base plates', 'skin': BASE_SKIN, 'sha256': hashes}
+        (HERE / 'rig.json').write_text(json.dumps(R, indent=2) + '\n')
+        print('rig.json zonesBy re-measured from', len(hashes), 'base plates')
+    else:
+        print(json.dumps({'zonesBy': zones, 'sha256': hashes}, indent=1))
 
 
 def cmd_board(args):
@@ -982,6 +1068,10 @@ def main():
     p.add_argument('--underlay', help='folder from `board` (registered approved figures)')
     p = sub.add_parser('board'); p.add_argument('--image', required=True); p.add_argument('--out', required=True)
     p.add_argument('--write-rig', action='store_true')
+    p = sub.add_parser('bases', help='re-measure the rig zones from the six approved base plates')
+    p.add_argument('--src', required=True); p.add_argument('--write-rig', action='store_true')
+    p.add_argument('--overlay', help='write a private before/after zone sheet here (shows approved art)')
+    p.add_argument('--outfit', default='of-cream', help='outfit drawn over each base in the overlay')
     p = sub.add_parser('build'); p.add_argument('--src', required=True); p.add_argument('--allow-missing', action='store_true')
     p.add_argument('--approved-by', default='')
     p.add_argument('--partial', action='store_true',
@@ -1002,7 +1092,7 @@ def main():
         print(json.dumps(load_catalog(Path(a.repo)), indent=1))
     else:
         {'plan': cmd_plan, 'guides': guides, 'build': build, 'check': check, 'sheet': sheet,
-         'board': cmd_board, 'prune': prune}[a.cmd](a)
+         'board': cmd_board, 'bases': cmd_bases, 'prune': prune}[a.cmd](a)
 
 
 if __name__ == '__main__':
