@@ -7,8 +7,22 @@ sources:
     <candidate>/SRC/<pose>/<body>/skin/<skin>.png        approved base (any one skin tone)
     <candidate>/SRC/<pose>/<body>/scalp.png              approved scalp mask
     <candidate>/SRC/<pose>/<body>/hair/<style>/<color>.front.png
-    <candidate>/SRC/<pose>/<body>/hair/<style>/<color>.back.png   (optional)
+    <candidate>/SRC/<pose>/<body>/hair/<style>/<color>.back.png   (required where BACK_REQUIRED says)
+    <candidate>/SRC/overrides.json   optional "scalpExempt": {"<pose>/<body>/<style>": "why"}
     <candidate>/rig.candidate.json  (or rig.json, or --rig)  zones in canvas px + sourceSize
+
+The scope is explicit. By default it is the full catalog: 3 poses x 2 bodies x 6 styles x 8
+colors = 288 combinations, and every one must be present (a front plane always, and a back plane
+where BACK_REQUIRED lists it). --poses/--bodies/--styles/--colors narrow the scope; whatever is
+in scope must be covered exactly. A file or folder with an ID outside the catalog is a file
+problem; known IDs outside the scope are ignored. An empty scope or zero checked combinations
+can never pass.
+
+Scalp coverage is judged on what a viewer sees: the back plane is drawn behind the body, so it
+only counts where the skin plate is transparent. Scalp masks must be non-empty, the source size,
+and lie on the skin plate. Approved exceptions (scalpExempt) stay explicit: their bald-scalp
+result is reported as a warning naming the exception, never silently skipped, and every other
+check still runs.
 
 It writes report.json, report.md and one review sheet per style (8 colors across, poses down,
 zoomed on the head, with flagged spots outlined) and exits 1 if anything FAILs.
@@ -21,10 +35,12 @@ FAIL (reliable):  missing/mismatched files, bald scalp > 1%, a straight visible 
 WARN (look at the outlined spot): straight edge 30-39 px, overlap 0.80-0.88, background gap
                   between hair and head, flat painted patch, grey patch.
 
-Usage: python tools/avatar-art/hair_check.py <candidate> --out <dir> [--rig rig.json] [--colors hc-brown,...]
+Usage: python tools/avatar-art/hair_check.py <candidate> --out <dir> [--rig rig.json]
+           [--poses front,...] [--bodies girl,...] [--styles girl-bob,...] [--colors hc-brown,...]
+           [--exempt overrides.json]
 
---colors limits the batch to those colors (for example one color at a time). Every quality check
-still runs; "missing colors" only counts the listed ones, and colors outside the list are ignored.
+--colors (and the other scope flags) limit the batch, for example to one color at a time. Every
+quality check still runs on what is in scope.
 Needs: pillow numpy scipy scikit-image
 """
 import argparse, json, sys
@@ -37,6 +53,14 @@ from skimage.color import rgb2hsv, rgb2lab
 from skimage.transform import probabilistic_hough_line
 
 POSES = ('front', 'wave', 'walk')
+BODIES = ('boy', 'girl')
+STYLES = {'boy': ('boy-buzz', 'boy-curly', 'boy-short', 'boy-side', 'boy-spiky', 'boy-wavy'),
+          'girl': ('girl-bob', 'girl-braids', 'girl-buns', 'girl-curly', 'girl-long', 'girl-ponytail')}
+# Styles whose approved art (2026-11-28) has a back plane in that pose; a back is required there
+# for every color. A back plane anywhere else is optional and checked when present.
+BACK_REQUIRED = {('front', 'girl', 'girl-ponytail'), ('front', 'girl', 'girl-buns'),
+                 ('wave', 'girl', 'girl-ponytail'), ('walk', 'girl', 'girl-buns')}
+SCALP_OFF_SKIN = 0.5           # % of a scalp mask allowed off the opaque skin plate
 COLORS = ('hc-black', 'hc-darkbrown', 'hc-brown', 'hc-lightbrown', 'hc-auburn', 'hc-ginger', 'hc-blonde', 'hc-platinum')
 SCALP_TOLERANCE = 1.0          # % of the scalp mask that may show
 EDGE_FAIL, EDGE_WARN = 40, 30  # straight visible edge length, source px (1024 canvas)
@@ -82,21 +106,35 @@ def components(mask, minimum):
     return sorted(out, reverse=True)
 
 
-def check_combo(front, back, skin_a, scalp_a, head_zone, color):
-    """All per-combination checks. Arrays are RGBA uint8 at source size. Returns a dict."""
+def check_combo(front, back, skin_a, scalp_a, head_zone, color, exempt=None):
+    """All per-combination checks. Arrays are RGBA uint8 at source size. `exempt` is the
+    approved scalpExempt key for this pose/body/style, or None. Returns a dict."""
     skin = skin_a[..., 3] >= 128
     fa = front[..., 3]
     ba = back[..., 3] if back is not None else np.zeros_like(fa)
     hair = (fa >= 128) | (ba >= 128)
     r = {'fail': [], 'warn': [], 'spots': []}
 
+    # What a viewer sees: back plane, then the body, then the front plane (write_sheets order).
+    # The back plane is hidden wherever the skin plate is opaque, so it can't cover scalp there.
+    visible = (fa >= 128) | ((ba >= 128) & ~skin)
     scalp = scalp_a[..., 3] >= 128
-    bald = 100.0 * (scalp & ~hair).sum() / max(scalp.sum(), 1)
+    if not scalp.any():
+        raise ValueError('empty scalp mask')   # run() rejects these before any combo is checked
+    bare = scalp & ~visible
+    bald = 100.0 * bare.sum() / scalp.sum()
     r['bald_pct'] = round(float(bald), 2)
     if bald > SCALP_TOLERANCE:
-        ys, xs = np.nonzero(scalp & ~hair)
-        r['fail'].append(f'bald scalp {bald:.1f}%')
-        r['spots'].append(('fail', [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]))
+        ys, xs = np.nonzero(bare)
+        box = [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]
+        if exempt is None:
+            r['fail'].append(f'bald scalp {bald:.1f}%')
+            r['spots'].append(('fail', box))
+        else:
+            r['warn'].append(f'bald scalp {bald:.1f}% (approved exception: {exempt})')
+            r['spots'].append(('warn', box))
+    if exempt is not None:
+        r['scalp_exempt'] = exempt
 
     segs = straight_edges(fa, ba, skin)
     r['longest_edge'] = segs[0][0] if segs else 0
@@ -163,8 +201,9 @@ def load_rig(root, rig_path=None):
     for p in ([Path(rig_path)] if rig_path else [root / 'rig.candidate.json', root / 'rig.json']):
         if p.exists():
             rig = json.loads(p.read_text())
-            k = rig.get('sourceSize', rig['canvas']) / rig['canvas']
-            return {n: [int(round(v * k)) for v in z] for n, z in rig['zones'].items()}
+            size = int(rig.get('sourceSize', rig['canvas']))
+            k = size / rig['canvas']
+            return {n: [int(round(v * k)) for v in z] for n, z in rig['zones'].items()}, size
     raise SystemExit('no rig: pass --rig or include rig.candidate.json / rig.json')
 
 
@@ -176,37 +215,113 @@ def find_skin(body_dir):
     return (pref or skins)[0]
 
 
-def run(root, out, rig_path=None, colors=None):
+def pick(flag, given, allowed):
+    """Validate one scope flag against the catalog (None = all)."""
+    if given is None:
+        return tuple(allowed)
+    unknown = sorted(set(given) - set(allowed))
+    chosen = tuple(x for x in allowed if x in given)
+    if unknown or not chosen:
+        raise SystemExit(f'unknown --{flag} {unknown or list(given)}; use IDs from {list(allowed)}')
+    return chosen
+
+
+def expected_scope(poses=None, bodies=None, styles=None, colors=None):
+    """The exact (pose, body, style, color) set that must be present, from the catalog."""
+    all_styles = [st for b in BODIES for st in STYLES[b]]
+    P, B = pick('poses', poses, POSES), pick('bodies', bodies, BODIES)
+    S, C = pick('styles', styles, all_styles), pick('colors', colors, COLORS)
+    scope = {(p, b, st, c) for p in P for b in B for st in STYLES[b] if st in S for c in C}
+    if not scope:
+        raise SystemExit(f'empty scope: --styles {list(S)} has no style for --bodies {list(B)}')
+    return scope, C
+
+
+def load_exempt(root, exempt_path=None):
+    p = Path(exempt_path) if exempt_path else root / 'SRC' / 'overrides.json'
+    if exempt_path and not p.exists():
+        raise SystemExit(f'no exemptions file at {p}')
+    return json.loads(p.read_text()).get('scalpExempt', {}) if p.exists() else {}
+
+
+def run(root, out, rig_path=None, colors=None, poses=None, bodies=None, styles=None, exempt_path=None):
     root, out = Path(root), Path(out)
-    expected = tuple(c for c in COLORS if colors is None or c in colors)
-    unknown = sorted(set(colors or ()) - set(COLORS))
-    if unknown or not expected:
-        raise SystemExit(f'unknown --colors {unknown or colors}; use IDs from {list(COLORS)}')
+    scope, expected = expected_scope(poses, bodies, styles, colors)
     src = root / 'SRC'
-    zones = load_rig(root, rig_path)
+    zones, size = load_rig(root, rig_path)
     head = zones['head']
+    exempt = load_exempt(root, exempt_path)
     results, structural = {}, []
-    for pose in POSES:
-        for body_dir in sorted(p for p in (src / pose).glob('*') if p.is_dir()) if (src / pose).exists() else []:
-            body = body_dir.name
-            skin_a = rgba(find_skin(body_dir))
-            scalp_p = body_dir / 'scalp.png'
-            if not scalp_p.exists():
-                structural.append(f'{pose}/{body}: missing scalp.png'); continue
-            scalp_a = rgba(scalp_p)
-            for sd in sorted(p for p in (body_dir / 'hair').glob('*') if p.is_dir()):
-                for fp in sorted(sd.glob('*.front.png')):
-                    color = fp.name.split('.')[0]
-                    if color not in expected:
-                        continue
-                    key = f'{body}/{sd.name}/{pose}/{color}'
-                    front = rgba(fp)
-                    bp = fp.with_name(color + '.back.png')
-                    back = rgba(bp) if bp.exists() else None
-                    shapes = {front.shape, skin_a.shape, scalp_a.shape} | ({back.shape} if back is not None else set())
-                    if len(shapes) != 1:
-                        structural.append(f'{key}: size mismatch {sorted(shapes)}'); continue
-                    results[key] = check_combo(front, back, skin_a, scalp_a, head, color)
+    known_pb = {(p, b) for p in POSES for b in BODIES}
+    for key in sorted(exempt):
+        pose, body, style = (key.split('/') + ['', '', ''])[:3]
+        if (pose, body) not in known_pb or style not in STYLES.get(body, ()) or key.count('/') != 2:
+            structural.append(f'overrides.json scalpExempt: unknown key {key!r}')
+
+    # Unexpected IDs anywhere in SRC are file problems, in or out of scope.
+    if src.is_dir():
+        for pd in sorted(src.iterdir()):
+            if pd.is_dir() and pd.name not in POSES and pd.name != 'swatches':
+                structural.append(f'unexpected pose folder SRC/{pd.name}')
+        for pose in POSES:
+            for bd in sorted(p for p in (src / pose).glob('*') if p.is_dir()):
+                if bd.name not in BODIES:
+                    structural.append(f'unexpected body folder SRC/{pose}/{bd.name}'); continue
+                for sd in sorted((bd / 'hair').glob('*')):
+                    if not sd.is_dir() or sd.name not in STYLES[bd.name]:
+                        structural.append(f'unexpected hair style SRC/{pose}/{bd.name}/hair/{sd.name}'); continue
+                    for f in sorted(sd.iterdir()):
+                        parts = f.name.split('.')
+                        if len(parts) != 3 or parts[0] not in COLORS or parts[1] not in ('front', 'back') or parts[2] != 'png':
+                            structural.append(f'unexpected hair file SRC/{pose}/{bd.name}/hair/{sd.name}/{f.name}')
+    else:
+        structural.append(f'no SRC folder under {root}')
+
+    def sized(img, label):
+        if img.shape[:2] != (size, size):
+            structural.append(f'{label}: {img.shape[1]}x{img.shape[0]}, rig sourceSize is {size}x{size}')
+            return False
+        return True
+
+    for pose, body in sorted({(p, b) for p, b, _, _ in scope}):
+        body_dir = src / pose / body
+        combos = sorted(k for k in scope if k[:2] == (pose, body))
+        skins = sorted((body_dir / 'skin').glob('*.png'))
+        scalp_p = body_dir / 'scalp.png'
+        if not skins:
+            structural.append(f'{pose}/{body}: no approved base under skin/ ({len(combos)} combinations unchecked)'); continue
+        if not scalp_p.exists():
+            structural.append(f'{pose}/{body}: missing scalp.png ({len(combos)} combinations unchecked)'); continue
+        skin_a, scalp_a = rgba(find_skin(body_dir)), rgba(scalp_p)
+        if not (sized(skin_a, f'{pose}/{body} skin') & sized(scalp_a, f'{pose}/{body}/scalp.png')):
+            continue
+        scalp, skin = scalp_a[..., 3] >= 128, skin_a[..., 3] >= 128
+        if not scalp.any():
+            structural.append(f'{pose}/{body}/scalp.png: scalp mask is empty ({len(combos)} combinations unchecked)'); continue
+        off = 100.0 * (scalp & ~skin).sum() / scalp.sum()
+        if off > SCALP_OFF_SKIN:
+            structural.append(f'{pose}/{body}/scalp.png: {off:.1f}% of the mask is off the skin plate, so it is not a scalp mask'); continue
+        for _, _, style, color in combos:
+            key = f'{body}/{style}/{pose}/{color}'
+            fp = body_dir / 'hair' / style / f'{color}.front.png'
+            bp = fp.with_name(color + '.back.png')
+            need_back = (pose, body, style) in BACK_REQUIRED
+            if not fp.exists():
+                structural.append(f'{key}: missing front plane' + (' (back alone can\'t be checked)' if bp.exists() else '')); continue
+            if need_back and not bp.exists():
+                structural.append(f'{key}: missing back plane (required for {pose}/{body}/{style})'); continue
+            front = rgba(fp)
+            back = rgba(bp) if bp.exists() else None
+            if not sized(front, f'{key} front') or (back is not None and not sized(back, f'{key} back')):
+                continue
+            if not (front[..., 3] >= 128).any():
+                structural.append(f'{key}: front plane is empty'); continue
+            if need_back and not (back[..., 3] >= 128).any():
+                structural.append(f'{key}: back plane is empty'); continue
+            results[key] = check_combo(front, back, skin_a, scalp_a, head, color, exempt.get(f'{pose}/{body}/{style}') and f'{pose}/{body}/{style}')
+
+    if len(results) != len(scope):
+        structural.append(f'checked {len(results)} of {len(scope)} combinations in scope')
 
     # Size consistency per body/style/pose, and color checks.
     groups = {}
@@ -221,9 +336,6 @@ def run(root, out, rig_path=None, colors=None):
                 cols[c]['fail'].append(f'different size/shape from {ref} (overlap {v:.2f})')
             elif v < IOU_WARN:
                 cols[c]['warn'].append(f'size/shape differs a little from {ref} (overlap {v:.2f})')
-        styles_missing = sorted(set(expected) - set(cols))
-        if styles_missing:
-            structural.append(f'{body}/{style}/{pose}: missing colors {styles_missing}')
         for i, a in enumerate(COLORS):
             for b in COLORS[i + 1:]:
                 if a in cols and b in cols and cols[a]['lab'] and cols[b]['lab']:
@@ -249,12 +361,13 @@ def run(root, out, rig_path=None, colors=None):
         body, style, _, _ = key.split('/')
         s = summary.setdefault(f'{body}/{style}', {'fail': 0, 'warn': 0, 'combos': 0})
         s['combos'] += 1; s['fail'] += bool(r['fail']); s['warn'] += bool(r['warn'])
-    report = {'schema': 1, 'colors': list(expected), 'structural': structural, 'summary': summary, 'results': results,
+    report = {'schema': 2, 'colors': list(expected), 'scope': len(scope), 'checked': len(results),
+              'exempt': {k: v for k, v in sorted(exempt.items())}, 'structural': structural, 'summary': summary, 'results': results,
               'thresholds': {'scalp_pct': SCALP_TOLERANCE, 'edge_fail': EDGE_FAIL, 'edge_warn': EDGE_WARN,
                              'overlap_fail': IOU_FAIL, 'overlap_warn': IOU_WARN, 'drift_fail': DRIFT_FAIL, 'alike_fail': ALIKE_FAIL}}
     (out / 'report.json').write_text(json.dumps(report, indent=1))
     (out / 'report.md').write_text(markdown(report, sheets))
-    ok = not structural and not any(r['fail'] for r in results.values())
+    ok = bool(results) and len(results) == len(scope) and not structural and not any(r['fail'] for r in results.values())
     return report, ok
 
 
@@ -332,12 +445,17 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('candidate'); ap.add_argument('--out', required=True); ap.add_argument('--rig')
     ap.add_argument('--colors', help='comma-separated color IDs to check (default: all 8)')
+    ap.add_argument('--poses', help='comma-separated poses (default: front,wave,walk)')
+    ap.add_argument('--bodies', help='comma-separated bodies (default: boy,girl)')
+    ap.add_argument('--styles', help='comma-separated style IDs (default: all 6 per body)')
+    ap.add_argument('--exempt', help='overrides.json with "scalpExempt" (default: <candidate>/SRC/overrides.json)')
     a = ap.parse_args(argv)
-    report, ok = run(a.candidate, a.out, a.rig, a.colors.split(',') if a.colors else None)
+    sp = lambda v: v.split(',') if v else None
+    report, ok = run(a.candidate, a.out, a.rig, sp(a.colors), sp(a.poses), sp(a.bodies), sp(a.styles), a.exempt)
     fails = sum(s['fail'] for s in report['summary'].values())
     warns = sum(s['warn'] for s in report['summary'].values())
     print(f"colors: {', '.join(report['colors'])}")
-    print(f"{len(report['results'])} combinations: {fails} FAIL, {warns} warn, {len(report['structural'])} file problems")
+    print(f"{report['checked']} of {report['scope']} combinations in scope checked: {fails} FAIL, {warns} warn, {len(report['structural'])} file problems")
     print(f"report: {Path(a.out) / 'report.md'}")
     return 0 if ok else 1
 

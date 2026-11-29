@@ -114,9 +114,23 @@ plus `rig.candidate.json` or `rig.json` (or `--rig`). It writes `report.md`, `re
 sheet per style in `sheets/` (8 colors across, front/wave/walk down, framed on the head, with
 flagged spots outlined: red = FAIL, orange = warn). It exits 1 if anything fails.
 
+The scope is explicit. By default it is the full catalog: 3 poses × 2 bodies × 6 styles × 8 colors
+= 288 combinations, and every one must be there. Each needs a front plane, plus a back plane
+where the approved art has one (`BACK_REQUIRED`: girl ponytail front and wave, girl buns front and
+walk). `--poses`, `--bodies`, `--styles` and `--colors` narrow the scope (for example, one color at a
+time), and whatever is in scope must be covered exactly. Folders or files with IDs outside the
+catalog are file problems. Nothing checked, or an empty source folder, never passes.
+
+Scalp coverage is judged on what a viewer sees. The back plane is drawn behind the body, so it only
+covers scalp where the skin plate is transparent. Scalp masks must be non-empty, the rig's source
+size, and on the skin plate. Approved exceptions come from `scalpExempt` in `SRC/overrides.json`
+(or `--exempt`): their bald-scalp result shows as a warning that names the exception, every other
+check still runs, and an exception key outside the catalog is a file problem.
+
 **FAIL** (reliable):
-- a missing color or mismatched image size;
-- bald scalp over 1%;
+- a missing or empty plane, an unexpected ID, an image that isn't the rig's source size, or a bad
+  scalp mask;
+- visible bald scalp over 1%, unless approved as an exception;
 - a straight visible edge of 40 px or more (a ruler-straight cut across the forehead or at a temple);
 - a color drawn a different size or shape from the rest of its style (overlap under 0.80);
 - a color that drifts from the same color in the other styles (delta E over 12);
