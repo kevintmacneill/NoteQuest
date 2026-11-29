@@ -1,0 +1,88 @@
+/* Keyboard-safe typing (Kevin 2026-11-28): when a phone or tablet's on-screen keyboard opens,
+   it must not hide what the player needs: the box they are typing in and the button they press
+   next (Continue, Go to the village, Done, Save, Load this save).
+
+   - Android / Chrome: the viewport meta asks for `interactive-widget=resizes-content`, so the
+     page itself shrinks above the keyboard and centred layouts stay centred in what's visible.
+   - iPhone / iPad Safari: the keyboard slides over the page instead. This script watches the
+     visual viewport and, while a text field has focus,
+       * publishes the keyboard's height and the visible area as CSS variables
+         (--nq-kb, --nq-vv-top, --nq-vv-h) and the classes `nq-kb-open` / `nq-kb-tight` on <html>,
+         so pop-ups re-centre above the keyboard and the page gets room to scroll;
+       * scrolls the page so the field and its next button are both in view (or, if they can't
+         both fit, at least the field).
+   No-ops where there is no on-screen keyboard. */
+(function () {
+  'use strict';
+  var doc = document, root = doc.documentElement, vv = window.visualViewport;
+  var TEXT = 'input:not([type]),input[type="text"],input[type="search"],input[type="email"],' +
+    'input[type="number"],input[type="tel"],input[type="url"],input[type="password"],textarea,[contenteditable="true"]';
+  var focused = null, pending = 0, settle = 0;
+
+  function keyboardHeight() {
+    if (!vv) return 0;
+    return Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+  }
+  function visibleBox() {
+    return vv ? { top: vv.offsetTop, bottom: vv.offsetTop + vv.height, height: vv.height }
+      : { top: 0, bottom: window.innerHeight, height: window.innerHeight };
+  }
+  // The button the player presses after typing: the first button after the field in its form or pop-up.
+  function nextButton(field) {
+    var scope = field.closest('.ovc, form, .nq-onboard-card, #codeArea') || field.parentElement;
+    if (!scope) return null;
+    // In a form, the button that matters is the one that submits it (Continue, Go to the village);
+    // picture or option buttons between the field and it are kept in view along the way when they fit.
+    var form = field.form || field.closest('form');
+    var submit = form && form.querySelector('[type="submit"]');
+    if (submit && (field.compareDocumentPosition(submit) & Node.DOCUMENT_POSITION_FOLLOWING)) return submit;
+    var buttons = scope.querySelectorAll('button, [type="submit"]');
+    for (var i = 0; i < buttons.length; i++) {
+      if (field.compareDocumentPosition(buttons[i]) & Node.DOCUMENT_POSITION_FOLLOWING) return buttons[i];
+    }
+    return null;
+  }
+  function reveal(field) {
+    if (!field.isConnected) return;
+    var box = visibleBox(), margin = 10;
+    var top = box.top + margin, bottom = box.bottom - margin;
+    var a = field.getBoundingClientRect();
+    var next = nextButton(field), b = next ? next.getBoundingClientRect() : a;
+    // getBoundingClientRect is relative to the layout viewport; the visual viewport may be offset.
+    var lo = Math.min(a.top, b.top), hi = Math.max(a.bottom, b.bottom);
+    if (hi - lo > bottom - top) { lo = a.top; hi = a.bottom; }   // both can't fit: keep the field itself
+    var dy = 0;
+    if (hi > bottom) dy = hi - bottom;
+    if (lo - dy < top) dy = lo - top;
+    if (Math.abs(dy) < 2) return;
+    if (field.closest('.ov')) return;                       // pop-ups re-centre via CSS instead
+    window.scrollBy(0, dy);
+  }
+  function update() {
+    pending = 0;
+    var kb = focused ? keyboardHeight() : 0, open = kb > 80, box = visibleBox();
+    root.style.setProperty('--nq-kb', (open ? kb : 0) + 'px');
+    root.style.setProperty('--nq-vv-top', (open ? box.top : 0) + 'px');
+    root.style.setProperty('--nq-vv-h', (open ? box.height : window.innerHeight) + 'px');
+    root.classList.toggle('nq-kb-open', open);
+    // A short visible area while typing (keyboard up, or Android's shrunken page): drop decoration.
+    root.classList.toggle('nq-kb-tight', !!focused && box.height < 520);
+    if (focused) reveal(focused);
+  }
+  function schedule() {
+    if (!pending) pending = requestAnimationFrame(update);
+    // Keyboards animate in; check again once they have settled.
+    clearTimeout(settle);
+    settle = setTimeout(update, 350);
+  }
+  doc.addEventListener('focusin', function (event) {
+    var target = event.target;
+    if (target && target.matches && target.matches(TEXT)) { focused = target; schedule(); }
+  });
+  doc.addEventListener('focusout', function (event) {
+    if (event.target === focused) { focused = null; schedule(); }
+  });
+  if (vv) vv.addEventListener('resize', schedule);
+  window.addEventListener('resize', schedule);
+  window.NoteQuestKeyboardSafe = { update: update, nextButton: nextButton };
+})();
