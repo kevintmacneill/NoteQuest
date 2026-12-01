@@ -49,3 +49,7 @@ Music Tree Time to Begin (Alfred),https://www.alfred.com/products/the-music-tree
 Music Tree Part 1 (retailer),https://blog.musicroom.com/en/product/the-music-tree-part-1-1588536.html
 ABRSM Piano syllabus 2025–2026 (copy),https://caswells-strings.co.uk/wp-content/uploads/2025/07/ABRSM-Piano-syllabus-2025-2026.pdf
 ABRSM theory Grades 1–5 summary (My Music Theory),https://mymusictheory.com/?p=29475
+"Current NoteQuest curriculum (added Nov 30, evening)",
+"The NoteQuest curriculum tab lists all 239 skills in the current curriculum: World 1 is the canonical Melody Harbor spec (Prep A, 47 skills, not built yet); Worlds 2–9 are the approved v3.2 plan (Nov 21). World 2 Amazon's v3.2 skills are Prep A and are being replaced (Amazon is to become Prep B); Worlds 3–5 shift once that's decided. v3.2's old World 1 (NQ-00) is superseded by the Harbor spec and left out.",curriculum/HARBOR_PREP_A_CURRICULUM_SPEC.md; curriculum/curriculum-v3-h02-candidate-v3.2.json
+"Each NoteQuest skill was matched by hand to concepts in Compiled skills, using its title. Compiled skills columns D–E now show where each concept sits in the current curriculum (column D is the earliest world; change it as you plan). 17 concepts that are only in the NoteQuest curriculum were added at the bottom of Compiled skills.",
+"A blank column D means the current curriculum doesn't teach that concept by its skill titles (for example crescendo and diminuendo, tempo marks, fermata, chromatic scale). That's a list of possible gaps to check, not proof: some may sit inside a skill's content.",
