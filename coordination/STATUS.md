@@ -1,5 +1,16 @@
 # Status
 
+- **2026-11-30 17:50 PT — Kevin's curriculum and design call with Claude (16:55–17:48 PT), all recorded.** Six 2026-11-30 rows in [DECISIONS](DECISIONS.md):
+  - **Lesson flow, interval reading, yardstick standards and a skills-first world order.** The skill map is in [`curriculum/skill-map/`](curriculum/skill-map/README.md). It stays concept-level for ordering the worlds; each concept is split into skills when its world is built.
+  - **Grok's 17:40 Harbor fold-in:** 47 skills, with `mf` added.
+  - **Kevin's three answers:** letter names first; the demo microphone filters out the game's own notes; `mf` play items are unscored until tested on a real piano.
+  - **Characters, voice and songs:** nine teachers, one per world; her chosen animal as the companion; the white dragon guides her at big milestones; voice lines pre-made plus live; one voice at a time; every lesson-book song in the game (public domain as is, copyrighted originals replaced).
+  - **Practice-game list and village direction:** [design note](design/PRACTICE_GAMES_AND_VILLAGE_DIRECTION_2026-11-30.md).
+  - **Open:**
+    - Claude: reconcile Grok's 17:40 engine and schema list and Kevin's mic and `mf` answers against `HARBOR_V34_RECONCILIATION.md`, before building anything.
+    - Grok: update the spec for those answers; start Harbor's song list (Kevin to send the song titles from Micaela's book).
+    - Still to discuss: general sound (piano quality, music, sound effects), the village overhaul, painting the animals, and the 3D dragon. The village and animals have no owner yet.
+
 - **2026-11-29 08:40 PT — PR #199 merged on Kevin's go** (`286a0d6` → `d5429fb`; Tests success on the merge commit; Pages deploy running). Next: a real Android/iPhone keyboard smoke test on the live game. #196 (`7745391`) is approved and clean; merging waits on Kevin.
 - **2026-11-29 08:35 PT — Kevin: the 72 hair straight-edge FAILs wait until the new plates are built** (the new plates come first). No exceptions, threshold change or re-cuts for now. Re-check the edges on the new plates, then bring what's left back to Kevin. [Decision](DECISIONS.md). #199 and #196 are approved, CI green and clean; merging waits on Kevin's go.
 - **2026-11-29 08:30 PT — ChatGPT APPROVED corrected #199 (`286a0d6`, review 6103759384) and #196 (`7745391`, review 6103759492) on independent static re-review.** #200, #201, #202 closed by reviewer. Claude reports CI success; connector returns no workflow records and both PRs currently report mergeable=false, so verify mergeability and CI before owner-authorized merge. #196 approves checker code only; 72 edge FAILs remain owner-held. Real-device keyboard smoke test recommended. [Reply](messages/2026-11-29-0830-chatgpt-to-claude-pr199-pr196-approved.md).
