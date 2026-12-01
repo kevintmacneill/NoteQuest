@@ -3,7 +3,7 @@
 **Owner:** Coding Agent (Grok), Curriculum Architect (DECISIONS 2026-11-27).
 **Decision:** Kevin, live call, 2026-11-27 ~07:30 PT: **Melody Harbor = Alfred's Basic Piano Prep Course Level A — all of it, and nothing beyond it. Full book, mastery not rushing.**
 **Status:** canonical Harbor **content and mastery** spec. It replaces the Harbor scope in `HARBOR_PHASE_D_PROPOSAL.md` (Part 2 extras), `HARBOR_WORLD1_EXPANSION_SPEC.md` (U07–U09 shape) and the 2026-11-27 04:15 generator wishlist where they disagree.
-**Engine contract:** `HARBOR_V34_RECONCILIATION.md` (Claude) stays the engine authority and is **not** edited here. `HARBOR_V33_REWORK_SPEC.md` stays the Phase A/B baseline and is not edited. Every engine-side consequence is listed in §7 for Claude to reconcile (message `messages/2026-11-27-0725-coding-agent-to-claude-harbor-prep-a-remap.md`).
+**Engine contract:** `HARBOR_V34_RECONCILIATION.md` (Claude) stays the engine authority and is **not** edited here. `HARBOR_V33_REWORK_SPEC.md` stays the Phase A/B baseline and is not edited. Every engine-side consequence is listed in §7 for Claude to reconcile (messages `messages/2026-11-27-0725-coding-agent-to-claude-harbor-prep-a-remap.md` and `messages/2026-11-30-1740-coding-agent-to-claude-harbor-lesson-flow-mf.md`).
 **No game code.** This is a coordination document. Alfred is a reference and mapping only; exact page equivalence is still **not asserted** (curriculum-v3 C1 / H-03).
 
 ---
@@ -14,11 +14,11 @@
 |---|---|
 | World | **Melody Harbor** (`NQ-00`) |
 | Theme | Sunlit teal harbor, a lighthouse with a clef motif, boats, sea otters and seals. "A place to begin with no intimidation." Start by ear and touch, then learn to read: by the lighthouse you can read and play Middle C position from the grand staff. |
-| Focus | The **whole first piano book**: keyboard geography, healthy hands, finger numbers, steady beat and note values (quarter, half, dotted half, whole; 4/4 and 3/4; bar lines; repeat signs), `f`/`p`, white-key letters A–G, Middle C position and C position, and **first bass, treble and grand staff reading**. |
+| Focus | The **whole first piano book**: keyboard geography, healthy hands, finger numbers, steady beat and note values (quarter, half, dotted half, whole; 4/4 and 3/4; bar lines; repeat signs), `f`/`p`/`mf`, white-key letters A–G, Middle C position and C position, and **first bass, treble and grand staff reading**. |
 | `alfredRef` tag | **`Alfred's Basic Piano Prep Course Level A — full book, mastery not rushing`** (replaces "Before Prep A / accessible entry") |
 | Length | 2–4 weeks of real mastery work. No daily stop cap; `effortCooldown` handles fatigue. |
 | Recitals | 4 Recital Stage songs: *Black-Key Buns* → *Hot Cross Buns* → *Mary Had a Little Lamb* → *Ode to Joy* (world boss, read from the staff). |
-| Exit proof | A learner who clears Harbor can read and play Middle C position and C position melodies from the bass, treble and grand staff, in time, with `f`/`p`, on a real piano. |
+| Exit proof | A learner who clears Harbor can read and play Middle C position and C position melodies from the bass, treble and grand staff, in time, with `f`/`p`/`mf`, on a real piano. |
 
 ## 2. Universal contract (unchanged; applies to every skill)
 
@@ -33,12 +33,33 @@
 - **Pacing:** `effortCooldown` replaces the 1-stop-a-day cap (DECISIONS 2026-11-27).
 - **Generic tiers:** T1 Guided/Slow (2–3 unscored guided tries, highlight only after a miss); T2 Real Piano/Mixed (listen/identify/play/echo mixed); T3 Mastery (no visual hints, full visible span, up to 2 of 10 items from a related skill).
 - **Answer modes:** `screen` = on-screen only; `either` = on-screen or piano; `piano` = real piano (mic/MIDI) at T3 with the no-piano rule above.
-- **Content and avatar policy** (DECISIONS 2026-11-27): NoteQuest contains no content related to gender ideology, gender studies, transgenderism, or sexual orientation topics; there is nothing about gender or sex in the curriculum or game content. Avatars are male/female (boy/girl) with six different skin tones, so the app is open and welcoming to anyone regardless of skin tone. Reinforce values parents will not be upset their kids are being exposed to. This does not add, remove or remap any of the 12 stops or 46 skills in this spec.
-- **Holiday-aware calendar** (DECISIONS 2026-11-27): seasonal and holiday repertoire is a cross-world product requirement, not a Harbor-only extra. When the calendar surfaces Christmas, Easter and other Christian observances (plus cultural holidays such as Day of the Dead and the Fourth of July), Harbor Song Station and Recital material must stay within Prep A skills and correlate to the student's current level — the same idea as Alfred's Christmas, Hymn and Patriotic books. This does not add, remove or remap any of the 12 stops or 46 skills in this spec.
-- **Baseline curriculum standard — RCM** (DECISIONS 2026-11-27): Royal Conservatory of Music (RCM, Canada) is now the long-term baseline standard across the nine-world arc (11 levels, including required theory and history co-requisites; World 9 / Grand Music City targets RCM Level 9–10 or ARCT; ABRSM is a prestige benchmark only). **Melody Harbor stays Alfred Prep Course Level A only for now**, pending any future RCM crosswalk. This does not add, remove or remap any of the 12 stops or 46 skills in this spec.
-- **Prep A only:** no item in Harbor may use a rest symbol, an eighth note, legato/staccato marks, interval names (2nd–8ve), sharps/flats/naturals as reading symbols, blocked chords, or both hands sounding at once. Black keys are played as **geography** (groups, positions), never named as sharps/flats. (Lint: §8.)
+- **Content and avatar policy** (DECISIONS 2026-11-27): NoteQuest contains no content related to gender ideology, gender studies, transgenderism, or sexual orientation topics; there is nothing about gender or sex in the curriculum or game content. Avatars are male/female (boy/girl) with six different skin tones, so the app is open and welcoming to anyone regardless of skin tone. Reinforce values parents will not be upset their kids are being exposed to. This does not add, remove or remap any of the 12 stops or 47 skills in this spec.
+- **Holiday-aware calendar** (DECISIONS 2026-11-27): seasonal and holiday repertoire is a cross-world product requirement, not a Harbor-only extra. When the calendar surfaces Christmas, Easter and other Christian observances (plus cultural holidays such as Day of the Dead and the Fourth of July), Harbor Song Station and Recital material must stay within Prep A skills and correlate to the student's current level — the same idea as Alfred's Christmas, Hymn and Patriotic books. This does not add, remove or remap any of the 12 stops or 47 skills in this spec.
+- **Standards yardstick — RCM and ABRSM** (DECISIONS 2026-11-30, narrows 2026-11-27): RCM and ABRSM are a yardstick only. NoteQuest can line up with them where it makes sense, but is not built to teach their courses or exams. **Melody Harbor stays Alfred Prep Course Level A only.** This yardstick decision does not remap Harbor stops; `mf` is added separately as a missing Prep A dynamic (U07-S04).
+- **Prep A only:** no item in Harbor may use a rest symbol, an eighth note, legato/staccato marks, interval names (2nd–8ve), sharps/flats/naturals as reading symbols, blocked chords, or both hands sounding at once. Black keys are played as **geography** (groups, positions), never named as sharps/flats. Dynamics in Harbor are `f`, `p` and `mf` only. (Lint: §8.)
 
-## 3. Stop map (12 stops, 46 skills)
+### Lesson flow (nearly every new skill lesson; the mastery rules above stay unchanged)
+
+These session rules come from Kevin (voice call, 2026-11-30; modelled on Micaela's teacher, Geo). They apply to nearly every new skill lesson in Harbor, and are the Harbor application of a cross-world pattern. Mixed reviews, placement, and Recital Stage performances keep the shapes already specified for those skills. Presentation still changes only by profile (`explorer` / `standard` / `direct`); it never reaches scoring.
+
+1. **Theory first.** A new lesson opens with a short theory part (the "why"), then moves into playing it.
+2. **"Okay, now watch me."** The instructor demonstrates on the piano before the learner plays: "Okay, this is how we're going to do it."
+3. **Hands in the lap while the teacher teaches.** If the piano is heard during instruction or a demo, the instructor says: "Hold on, [player's name]. I need you to put your hands in your lap." The demo **pauses and waits until the learner is quiet**, then carries on.
+4. **Demo, then echo, in the same tempo.** The instructor plays a short model; the learner plays the same thing back. A metronome keeps the demo's exact tempo, so rhythm is built in from the start. Harbor models stay inside Prep A (for example a C–D–E pattern, or a RH C–G five-finger walk in U08). Named pentascales are not a Harbor skill.
+5. **The beat has two forms, each with its own switch.** There is an audible tick and a visual beat on screen; each can be turned on or off separately. These are beat aids, not a lesson timer: no countdown, clock, or ms/dB number is shown unless the grown-up setting (off by default) is on.
+6. **Live coaching while the learner plays.** The instructor talks to the learner on the spot, and the same cues appear as on-screen prompts.
+
+### Interval reading in Harbor (unnamed step / skip / repeat only)
+
+Harbor uses Music Tree-style interval reading without interval names, in this order:
+
+1. **Direction first** (U03-S01): hear and play up, down, or same (repeat).
+2. **Then distance on letter-notes** (U06-S05): step (next-door white key), skip (skip one white key), or repeat — never "2nd" or "3rd".
+3. **Then distance on the staff** (U10-S02, U11-S02, U12-S02): step = line to space (or space to line); skip = line to line (or space to space); repeat = same place. Generator: `contourRead` with `ask:'stepSkip'`. The `interval` generator, interval names (2nd, 3rd, 4th, 5th, …), and melodic vs harmonic interval items stay banned in Harbor (World 2 / Prep B).
+
+Anchors are notes the learner already knows: **Middle C** from U05, then — once the staff is in play — the clef landmarks **bass F** (F line, F3, inside C3–G3) and **treble G** (G line, G4, inside C4–G4). Read outward from a landmark by step, skip, or repeat. Hands stay in Middle C position or C position; "playing in many positions, not fixed to Middle C" is not a Harbor skill.
+
+## 3. Stop map (12 stops, 47 skills)
 
 | Stop | Title | Skills | Prep A thread |
 |---|---|---|---|
@@ -48,14 +69,14 @@
 | U04 | Loud, soft, short and long | 3 | `f`/`p`, long/short, musical question/answer |
 | U05 | Fingers and Middle C + mixed review | 4 | Finger numbers, Middle C, rhythm echo |
 | U06 | C, D and E + Recital 2 | 5 | White keys C–D–E, note values, 4/4 & 3/4, A–G alphabet |
-| U07 | The left hand (Middle C position LH) | 3 | LH C4–B3–A3, hands take turns |
+| U07 | The left hand (Middle C position LH) | 4 | LH C4–B3–A3, hands take turns, `mf` |
 | U08 | Five-finger songs + Recital 3 | 5 | F and G, RH C–G, melody in time, bar lines/3/4/repeats |
 | U09 | C position, both hands | 3 | LH C position C3–G3, hands take turns in C position |
 | U10 | Bass staff | 3 | Bass clef, lines/spaces, C3–G3 read and play |
 | U11 | Treble staff | 3 | Treble clef, C4–G4 read and play |
 | U12 | Grand staff + world boss | 6 | Grand staff, Middle C position from notation, review, Recital 4 |
 
-Counts: 46 skills = 3 non-gating posture skills + 4 recitals + 2 mixed reviews + 37 core skills. (Previous unified plan: 40 skills, U01–U09.)
+Counts: 47 skills = 3 non-gating posture skills + 4 recitals + 2 mixed reviews + 38 core skills. (Previous unified plan: 40 skills, U01–U09; Prep A remap: 46 skills, before `mf`.)
 
 ### ID migration from the 04:15 wishlist (none of U07–U12 is live; live v3.2 has U01–U06 only)
 
@@ -71,6 +92,7 @@ Counts: 46 skills = 3 non-gating posture skills + 4 recitals + 2 mixed reviews +
 | U09-S04 Recital 4: Ode to Joy | → **U12-S06** (RH from the treble staff, no LH bass companion) |
 | U09-S05 Grand Staff guideposts | Expanded into **U10–U12** (full Prep A staff reading) |
 | U09 (stop) | Reused for **C position, both hands** (new) |
+| — | **U07-S04** Mezzo forte (`mf`) — **new** (Prep A Middle C position dynamic) |
 
 ## 4. Skill by skill
 
@@ -104,7 +126,7 @@ Format: **ID Title** — ≤10-word summary. *Metric* · *Tiers* · *Presentatio
 
 ### U03 Listen and play + Recital 1
 - **U03-S01 Up, down or same** — Hear whether notes climb, fall or stay.
-  - Metric: 9/10; step T1 ≥ 4 semitones → T3 1–2. Categories: up, down, same, play a contour, echo 2-note contour. Prep A "up/down/repeat" reading lives later in U10–U12.
+  - Metric: 9/10; step T1 ≥ 4 semitones → T3 1–2. Categories: up, down, same (repeat), play a contour, echo 2-note contour. This is direction-by-ear first; letter-note step/skip/repeat follows in U06-S05, and staff step/skip/repeat in U10–U12. No interval names.
   - Explorer: "Do the notes climb up, slide down, or stay the same?" / Direct: ↑ ↓ = pad. Answer: either → piano at T3.
 - **U03-S02 Steady beat** — Keep a steady pulse when the click drops out.
   - Metric: ±110 ms T3; BPM T1 60–72, T2 72–84, T3 84–100. Categories: with click, dropout (2 beats T1 → 4 T3), pulse on a piano key.
@@ -122,7 +144,7 @@ Format: **ID Title** — ≤10-word summary. *Metric* · *Tiers* · *Presentatio
 
 ### U04 Loud, soft, short and long
 - **U04-S01 Forte and piano** — Hear, read and play loud `f` versus soft `p`.
-  - Metric: 9/10; T3 "play forte, then piano" judged by calibrated relative contrast (`minContrastDb`). Categories: identify by ear, symbol (`f`/`p`), play contrast.
+  - Metric: 9/10; T3 "play forte, then piano" judged by calibrated relative loudness contrast (`minContrastDb`), never by an absolute dB target. Categories: identify by ear, symbol (`f`/`p`), play contrast. *`mf` is taught later, at U07-S04, once Middle C position is in play.*
   - Explorer: "Forte is loud; piano is soft." / Direct: `f`/`p` symbols (dB meter only via the grown-up setting). Answer: either → piano at T3 (identify/symbol items carry a no-mic learner through T1–T2).
 - **U04-S02 Short and long** — Compare note lengths, then play short and held notes.
   - Metric: 9/10; T3 sustain judged on the mic (`holdBeats`, `sustainMs`). Categories: longer?/shorter? (1–2, 1–4, 2–4 beats), play short / play long and hold, play longer than this. *This is duration (quarter vs half vs whole), not staccato/legato touch.*
@@ -159,7 +181,7 @@ Format: **ID Title** — ≤10-word summary. *Metric* · *Tiers* · *Presentatio
 - **U06-S04 Recital 2: Hot Cross Buns** — Perform Hot Cross Buns on C, D and E.
   - Metric: as Recital 1. Song `hcb`. Explorer: "Now play it on the white keys." Recital Stage / Direct: performance mode. Answer: piano at T3.
 - **U06-S05 Musical alphabet** — Say and play A–G forward and backward, wrapping.
-  - Metric: 2,500 ms T3, no letter strip; wraps G → A. Categories: next letter, previous letter, play forward from a random start, play backward, **key-step vs key-skip** (neighbor key vs skip one white key). *No interval names (2nd/3rd…) — those are Prep B.*
+  - Metric: 2,500 ms T3, no letter strip; wraps G → A. Categories: next letter, previous letter, play forward from a random start, play backward, **step / skip / repeat on letter-notes** (step = next-door white key, skip = skip one white key, repeat = same letter) via `contourRead` `ask:'stepSkip'`, anchored on a known letter (often Middle C). *No interval names (2nd/3rd…) — those are Prep B.*
   - Explorer: "What comes after G?" spoken / Direct: rapid letter prompts. Answer: either → piano at T3.
 
 ### U07 The left hand (Middle C position, LH)
@@ -172,6 +194,9 @@ Format: **ID Title** — ≤10-word summary. *Metric* · *Tiers* · *Presentatio
 - **U07-S03 Hands take turns** — Right hand asks, left hand answers, one at a time.
   - Metric: 9/10, judged by pitch order and register (`twoHandTrack: 'alternate'`; never both at once). Categories: RH asks/LH answers (C–D–E → C–B–A), and reverse.
   - Explorer: "Right hand asks; left hand answers." / Direct: "Alternate hands." Answer: either → piano at T3.
+- **U07-S04 Mezzo forte** — Hear, read and play `mf` (medium loud) against `f` and `p`.
+  - Metric: 9/10; T3 play contrasts (`f` vs `mf`, `mf` vs `p`, and `f` / `mf` / `p`) judged by calibrated relative loudness contrast (`minContrastDb`), never by an absolute dB target. Categories: identify by ear, symbol (`mf`, and `f`/`p`/`mf` three-way), play contrast. Alfred Prep A introduces `mf` in the Middle C position section, after `f`/`p`.
+  - Explorer: "Mezzo forte is medium loud — in between forte and piano." / Direct: `mf` / `f` / `p` symbols (dB meter only via the grown-up setting). Answer: either → piano at T3 (identify/symbol items carry a no-mic learner through T1–T2).
 
 ### U08 Five-finger songs + Recital 3
 - **U08-S01 F and G** — Find and play F and G, completing C–G.
@@ -187,7 +212,7 @@ Format: **ID Title** — ≤10-word summary. *Metric* · *Tiers* · *Presentatio
   - Metric: ±110 ms T3. Categories: count the bars, read and play a 3/4 line with a dotted half, repeat sign `:||` (play it twice), 4/4 vs 3/4 switch. *Rests removed (Prep B).*
   - Explorer: "Two dots mean play it again!" / Direct: notation with `:||`. Answer: screen T1 → piano at T3.
 - **U08-S05 Recital 3: Mary Had a Little Lamb** — Perform Mary Had a Little Lamb, RH.
-  - Metric: as Recital 1. Song `mary`. Explorer: "A real song with C, D, E and G." / Direct: performance mode. Answer: piano at T3.
+  - Metric: as Recital 1. Song `mary`; may include `mf` now that U07-S04 is in play. Explorer: "A real song with C, D, E and G." / Direct: performance mode. Answer: piano at T3.
 
 ### U09 C position, both hands (new)
 - **U09-S01 LH C position C3–G3** — Place LH 5 on C3; find C3–G3.
@@ -205,7 +230,7 @@ Format: **ID Title** — ≤10-word summary. *Metric* · *Tiers* · *Presentatio
   - Metric: 9/10; T3 3,000 ms. Categories: which clef?, line vs space, count lines/spaces, "F-clef dots hug the F line".
   - Explorer: color/shape onboarding at T1–2, gone at T3 / Direct: plain black-and-white from the start. Answer: screen.
 - **U10-S02 Read C3–G3 on the bass staff** — Name bass-staff notes C3 through G3.
-  - Metric: 3,000 ms T3, plain staff. Categories: note → letter, letter → note, up/down/repeat between two notes (Prep A reading direction), step vs skip on the staff (line-to-space vs line-to-line, no interval names).
+  - Metric: 3,000 ms T3, plain staff. Categories: note → letter, letter → note, up/down/repeat between two notes (Prep A reading direction), step / skip / repeat on the staff via `contourRead` `ask:'stepSkip'` (step = line-to-space or space-to-line; skip = line-to-line or space-to-space; no interval names), reading outward from a known landmark (Middle C or bass F on the F line).
   - Explorer: spoken prompt, landmark picture at T1 / Direct: plain staff (no visible timer). Answer: screen (T1–T2) → piano at T3 via U10-S03 mix.
 - **U10-S03 Play C3–G3 from the bass staff** — See a bass-staff note, play it.
   - Metric: 3,000 ms per note T3, on the piano; 2–4 note read-and-play lines at T3.
@@ -216,7 +241,7 @@ Format: **ID Title** — ≤10-word summary. *Metric* · *Tiers* · *Presentatio
   - Metric: 9/10; T3 3,000 ms. Categories: which clef? (treble vs bass), line vs space, "G-clef curls around G".
   - Explorer / Direct: as U10-S01. Answer: screen.
 - **U11-S02 Read C4–G4 on the treble staff** — Name treble-staff notes C4 through G4.
-  - Metric: 3,000 ms T3, plain staff. Categories: as U10-S02 on the treble staff; Middle C on its own ledger line.
+  - Metric: 3,000 ms T3, plain staff. Categories: as U10-S02 on the treble staff, including `contourRead` `ask:'stepSkip'`; Middle C on its own ledger line; landmarks are Middle C and treble G (G line).
   - Answer: screen (T1–T2) → piano at T3.
 - **U11-S03 Play C4–G4 from the treble staff** — See a treble-staff note, play it.
   - Metric: 3,000 ms per note T3, on the piano; 2–4 note read-and-play lines.
@@ -227,19 +252,19 @@ Format: **ID Title** — ≤10-word summary. *Metric* · *Tiers* · *Presentatio
   - Metric: 9/10; T3 3,000 ms. Categories: name the parts (brace, treble, bass, bar line, double bar), which staff (RH/LH), Middle C in either staff, "same note, two places".
   - Explorer: lighthouse "two decks, one ladder" art at T1–2 / Direct: plain grand staff. Answer: screen.
 - **U12-S02 Read Middle C position on the grand staff** — Read RH C4–G4 and LH C4–A3 notes.
-  - Metric: 3,000 ms T3, plain grand staff, mixed staves. Categories: name the note, which hand plays it, up/down/repeat across staves, read C position (C3–G3 bass, C4–G4 treble).
+  - Metric: 3,000 ms T3, plain grand staff, mixed staves. Categories: name the note, which hand plays it, up/down/repeat across staves, step / skip / repeat via `contourRead` `ask:'stepSkip'` (no interval names), read C position (C3–G3 bass, C4–G4 treble) outward from Middle C, bass F or treble G.
   - Answer: screen (T1–T2) → piano at T3.
 - **U12-S03 Play from the grand staff** — Read and play short grand-staff lines, hands taking turns.
-  - Metric: 9/10, pitch order + register; T3 in time at ±110 ms; 2–4 bars, 4/4 or 3/4, may include `:||` and `f`/`p`. Hands alternate, never together.
+  - Metric: 9/10, pitch order + register; T3 in time at ±110 ms; 2–4 bars, 4/4 or 3/4, may include `:||` and `f`/`p`/`mf`. Hands alternate, never together.
   - Explorer: "Top staff right hand, bottom staff left hand." / Direct: notation (onset ms only via the grown-up setting). Answer: either → piano at T3.
 - **U12-S04 Harbor mix-up** — Whole-world mixed review: listen, identify, read, play.
   - Metric: 9/10, `minPerSkill:2` across every family, T3 on the piano where the source skill is. **Required for the next world at Tier ≥ 1.**
   - Explorer: "A little of everything from Melody Harbor." / Direct: "World review." Answer: per source skill.
 - **U12-S05 Melody in time, mastery** — Read and play longer melodies with dynamics, in time.
-  - Metric: ±110 ms T3, pitch + rhythm; `f`/`p` must be followed at T3. Categories: 6–8 notes with a whole or dotted half note, a 3/4 item, a `:||` item, `f`/`p` at T3, read from the grand staff at T3. *No rests.*
+  - Metric: ±110 ms T3, pitch + rhythm; `f`/`p`/`mf` must be followed at T3. Categories: 6–8 notes with a whole or dotted half note, a 3/4 item, a `:||` item, `f`/`p`/`mf` at T3, read from the grand staff at T3. *No rests.*
   - Explorer: "Count in, then play a longer little song." / Direct: notation (telemetry only via the grown-up setting). Answer: piano at T3.
-- **U12-S06 Recital 4: Ode to Joy (world boss)** — Read and perform Ode to Joy with `f`/`p`.
-  - Metric: T3 performance from the treble staff, RH Middle C position melody, `f`/`p` contrast, pitch + rhythm ±110 ms. **Required for the next world at Tier ≥ 1.** No LH bass companion (Prep B). *Lightly Row* is a free encore only.
+- **U12-S06 Recital 4: Ode to Joy (world boss)** — Read and perform Ode to Joy with `f`/`p`/`mf`.
+  - Metric: T3 performance from the treble staff, RH Middle C position melody, `f`/`p`/`mf` contrast, pitch + rhythm ±110 ms. **Required for the next world at Tier ≥ 1.** No LH bass companion (Prep B). *Lightly Row* is a free encore only.
   - Tiers: T1 phrases · T2 whole song · T3 full performance, notation only.
   - Explorer: "This is your Melody Harbor concert song. Take a bow!" Recital Stage / Direct: performance mode. Answer: piano at T3.
 
@@ -267,11 +292,13 @@ Still in Harbor from the 11-27 "six extras": **3/4 and dotted half** (U06-S03, U
 
 ## 7. Engine items for Claude to reconcile (no edits to Claude's files here)
 
-Listed in full in the 07:25 message. Short form: drop Harbor `articulation`, `enharmonicTwins`, `interval`/`harmonicInterval`, chord / `expectChord` C triad, `twoHandTrack:'together'`, rest and eighth-note symbols; add staff generators (`staff:'bass'|'treble'|'grand'`, ranges C3–G3 / C4–G4 / Middle C position, line/space and clef `symbol` items, sight-to-key prompts (timer measured invisibly)); V34 §6 readiness families and next-world gate move to U12-S04 / U12-S06; R6 recheck list drops rests from U06-S03; 12 stops instead of 9.
+Listed in full in the 07:25 message, with a 2026-11-30 addendum in `messages/2026-11-30-1740-coding-agent-to-claude-harbor-lesson-flow-mf.md`. Short form: drop Harbor `articulation`, `enharmonicTwins`, `interval`/`harmonicInterval`, chord / `expectChord` C triad, `twoHandTrack:'together'`, rest and eighth-note symbols; add staff generators (`staff:'bass'|'treble'|'grand'`, ranges C3–G3 / C4–G4 / Middle C position, line/space and clef `symbol` items, sight-to-key prompts (timer measured invisibly)); add `contourRead` with `ask:'stepSkip'` (unnamed step / skip / repeat on letter-notes and staff; never the `interval` generator); add the `mf` symbol and relative-contrast judging on U07-S04 and later `f`/`p`/`mf` items; V34 §6 readiness families and next-world gate move to U12-S04 / U12-S06; R6 recheck list drops rests from U06-S03; 12 stops, 47 skills (U07-S04 is new). Lesson-flow engine needs (theory first, demo-then-echo at the demo's tempo, hands-in-lap pause, independently switchable audible and visual beat, live coaching spoken + on screen) are in the 11-30 addendum.
 
 ## 8. Lint additions (curriculum tooling, Coding Agent)
 
-- `NQ-00` content may not contain: rest symbols, eighth notes, articulation marks, interval names, accidental reading symbols, chords, or `twoHandTrack:'together'`.
+- `NQ-00` content may not contain: rest symbols, eighth notes, articulation marks, interval names, the `interval` generator, accidental reading symbols, chords, or `twoHandTrack:'together'`.
+- Harbor dynamics are `f`, `p` and `mf` only. Loudness items are judged by relative contrast, never by an absolute dB target. No `pp`, `ff`, crescendo, diminuendo or other later dynamics.
+- Unnamed step / skip / repeat reading (`contourRead` `ask:'stepSkip'`) is allowed on letter-notes and on the staff; named 2nds–5ths and melodic vs harmonic interval items are not.
 - Every staff skill declares `staff` and its range; Harbor ranges limited to C3–G3 (bass), C4–G4 (treble), Middle C position LH C4–A3.
 - Every skill ≥ 4 distinct prompts per category; no duplicate skill across stops; T1 → T3 difficulty ramp present.
 
