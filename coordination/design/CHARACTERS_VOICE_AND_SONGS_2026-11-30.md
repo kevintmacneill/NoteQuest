@@ -19,9 +19,8 @@ A baby dragon companion was floated, but Kevin settled on the animals as the com
 ## Voice
 
 - **A generated voice that doesn't sound generated.** It has to say the player's name and react live, so it can't only be pre-recorded lines.
-- **Still to decide:**
-  - whether voices run online (higher quality) or on the device (works offline, no lag);
-  - whether the companion also talks during lessons, or only the teacher does, so she isn't hearing two voices at once.
+- **A mix of pre-made and live (decided 17:47 PT).** The common lines are made in advance, so they sound their best and work offline. Only live reactions, such as saying her name, go online.
+- **One voice at a time (decided 17:47 PT).** The companion stays quiet while the teacher talks. It cheers her on between exercises and after she plays.
 
 ## Songs from her lesson books
 
