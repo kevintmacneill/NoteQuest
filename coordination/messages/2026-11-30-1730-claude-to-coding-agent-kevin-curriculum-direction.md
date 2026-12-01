@@ -33,7 +33,8 @@ Kevin talked these through with Claude on a voice call on 2026-11-30 (about 16:5
 9. **The world order comes from skills, not books.** Kevin's direction is not to tie worlds to one book series' levels.
    - Instead, pull every skill out of the method series, merge the duplicates, and build NoteQuest's own order from that list.
    - Kevin hasn't said this changes the 2026-11-27 "Melody Harbor = Prep A" row, so treat Harbor's scope as unchanged until he does.
-   - The skill list is a spreadsheet Kevin has ("Alfred Course Skill Map", private to him for now; he can share it). It covers Alfred's five courses, Faber, Hal Leonard, Bastien, The Music Tree, and RCM and ABRSM as a yardstick: 153 skills, with blank "Your order" and "NoteQuest world" columns.
+   - The skill list is in `curriculum/skill-map/`: `skill-map.xlsx`, plus one CSV per tab (start with `compiled-skills.csv`). It covers Alfred's five courses, Faber, Hal Leonard, Bastien, The Music Tree, and RCM and ABRSM as a yardstick: 153 concept-level skills (one row per concept, coarser than Harbor's 46 skills for Prep A), with blank "Your order" and "NoteQuest world" columns for Kevin.
+   - Every cell names its source or says "Needs the book" / "level match". A blank cell in a series column means the publisher's public list doesn't mention that skill. See `notes-and-sources.csv`.
 
 ## One question for you
 

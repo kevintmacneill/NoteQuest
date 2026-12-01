@@ -1,0 +1,32 @@
+Standard,Level,Area,What it asks for
+RCM (Canada),Prep A,Technique,"Legato and staccato pentascales hands separate, ending on a blocked triad (C, G, D, A minor); broken and blocked triads, one octave"
+RCM (Canada),Prep B,Technique,"Pentascales; one-octave natural minor; contrary-motion scales hands together; tonic triads with inversions (C, G, D, A, F, Am, Em, Dm)"
+RCM (Canada),Level 1,Technique,"Two-octave scales; contrary motion; one-octave chromatic; tonic triads broken and blocked with inversions (C, G, F, Am, Em, Dm)"
+RCM (Canada),Level 2,Technique,"Two-octave harmonic and melodic minor; formula pattern; chromatic; tonic triads (C, G, F, B♭, Em, Dm, Gm)"
+RCM (Canada),Level 3,Technique,"Minor scales hands together; formula pattern; chromatic; tonic triads, two octaves (D, F, B♭, Bm, Dm, Gm)"
+RCM (Canada),Level 4,Technique,"Scales and triads hands together; first arpeggios, two octaves (D, A, B♭, E♭, Bm, Gm, Cm)"
+RCM (Canada),Level 5,Technique,"Chromatic hands together; I–V–I triads; dominant 7th chords with inversions; arpeggios (A, E, F, A♭, Am, Em, Fm)"
+RCM (Canada),Level 6,Technique,All in 16ths; dominant 7th and leading-tone diminished 7th chords and arpeggios
+RCM (Canada),Level 7,Technique,Four-note chords I–IV–V–I; arpeggios with inversions hands together
+RCM (Canada),Level 8,Technique,Four-octave scales and arpeggios; cadence with inversions
+RCM (Canada),Level 9,Technique,Scales in octaves; I–VI–IV–V–V7–I chord progression
+RCM (Canada),Level 10,Technique,Scales a third and a sixth apart; chromatic in octaves; arpeggios from any inversion
+RCM (Canada),Prep,Theory,"Staff, clefs, grand staff, notes to one ledger line; whole to eighth notes and rests; time signatures; C major and A natural minor; tonic triads; accent, cresc., decresc., f, p, mf, mp, legato, staccato, slur"
+RCM (Canada),Level 1,Theory,"Two ledger lines; sharps, flats, naturals; half and whole steps; dotted half, ties; G and F major; intervals by number; tonic triads; tempo terms (allegro, andante, moderato, lento, a tempo, rit.), fermata; writing a short melody; history listening"
+RCM (Canada),Level 2,Theory,"Three ledger lines; repeat signs; dotted quarter; minor scales (natural, harmonic); relative keys; pp, ff, D.C. al Fine, pedal marks; Mozart"
+RCM (Canada),Level 3,Theory,"Transposing by octave; enharmonics; anacrusis; sixteenths, dotted eighths; melodic minor; perfect and major intervals; 8va, D.S.; Bach"
+RCM (Canada),Level 4,Theory,"Transposing with clef change; triplets; keys to three sharps or flats; all interval qualities; I, IV, V triads; orchestral instruments"
+ABRSM (UK),Initial,"Technique (exam also has 3 pieces, sight-reading and aural tests)",C major and D minor scales hands separate; C contrary motion; C and Dm arpeggios
+ABRSM (UK),Grade 1,"Technique (exam also has 3 pieces, sight-reading and aural tests)","C major hands together; G, F, Am, Dm scales; G and Am arpeggios"
+ABRSM (UK),Grade 2,"Technique (exam also has 3 pieces, sight-reading and aural tests)","D, A, Em, Gm scales; C contrary motion two octaves; chromatic from D; arpeggios"
+ABRSM (UK),Grade 3,"Technique (exam also has 3 pieces, sight-reading and aural tests)","B♭, E♭, Bm, Cm scales; E contrary motion; chromatic contrary motion; arpeggios hands together"
+ABRSM (UK),Grade 4,"Technique (exam also has 3 pieces, sight-reading and aural tests)","B, F♯, A♭, F♯m, Fm scales; chromatic similar motion two octaves"
+ABRSM (UK),Grade 5,"Technique (exam also has 3 pieces, sight-reading and aural tests)",Most remaining keys; staccato scales; chromatic contrary motion a third apart; diminished 7th arpeggio
+ABRSM (UK),Grade 6,"Technique (exam also has 3 pieces, sight-reading and aural tests)",Four-octave scales and arpeggios; dominant and diminished 7ths
+ABRSM (UK),Grade 7,"Technique (exam also has 3 pieces, sight-reading and aural tests)",Scales a third apart; scales in thirds (one hand); first-inversion arpeggios
+ABRSM (UK),Grade 8,"Technique (exam also has 3 pieces, sight-reading and aural tests)",Scales a sixth apart; scale in sixths; whole-tone scale; second-inversion arpeggios
+ABRSM (UK),Grade 1,"Theory (online exam, Grades 1–5)","Note values to semiquavers; 2/4, 3/4, 4/4; treble and bass clefs; C, G, D, F major; intervals by number; tonic triads; accidentals; tones and semitones; ties, dotted notes, triplets"
+ABRSM (UK),Grade 2,"Theory (online exam, Grades 1–5)","2/2, 3/2, 4/2, 3/8; A, B♭, E♭ major; A, E, D minor; harmonic minor"
+ABRSM (UK),Grade 3,"Theory (online exam, Grades 1–5)","Demisemiquavers; 6/8, 9/8, 12/8; more keys; melodic minor; intervals by number and type; transposing between clefs; double sharps and flats; enharmonics; ornaments"
+ABRSM (UK),Grade 4,"Theory (online exam, Grades 1–5)",Breve; more time signatures; alto clef; chromatic scale; intervals above any note; dominant and subdominant triads; orchestral instruments
+ABRSM (UK),Grade 5,"Theory (online exam, Grades 1–5)","Tenor clef; 5/4, 7/4, 5/8, 7/8; all keys; compound intervals; chord inversions; cadences; transposing instruments"
