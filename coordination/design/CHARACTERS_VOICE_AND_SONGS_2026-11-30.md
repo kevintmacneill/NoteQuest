@@ -12,7 +12,7 @@ Kevin wants to work first on whatever will "ultimately make her the best pianist
 |---|---|---|
 | **Instructor** | **A different teacher in each of the nine worlds** | Does the teaching: theory first, the "watch me" demo, hands in the lap, demo then echo, live coaching. It should be engaging without pulling attention away from the music. The first teacher (Melody Harbor) is relatively simple; Kevin agreed with "something like" a kind village musician (an owl was one example). |
 | **Companion** | **Her chosen animal**, the one active companion already decided (2026-11-21, C-B1) | Comes alongside her and talks to her. Each animal has its own personality, and the friendship grows in levels as she does. |
-| **White dragon** | The canonical milestone dragon (`MILESTONE_DRAGON_CHARACTER_CANON_v1.0.md`) | Mythical; what she aspires to; draws her into the recital at the end of each world. **New from Kevin:** it's "who is ultimately guiding her from world to world." |
+| **White dragon** | The canonical milestone dragon (`MILESTONE_DRAGON_CHARACTER_CANON_v1.0.md`) | Mythical; what she aspires to; draws her into the recital at the end of each world. **New from Kevin:** it's "who is ultimately guiding her from world to world." The guiding happens at the big milestones (world transitions, recitals): "big milestones and guiding can kind of be the same thing." That fits the canon's appearance limits, and it still doesn't appear for everyday play. |
 
 A baby dragon companion was floated, but Kevin settled on the animals as the companion. The adoptable `babydragon` in the Magic Meadow is unchanged.
 
