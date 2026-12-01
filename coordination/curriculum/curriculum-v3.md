@@ -65,7 +65,7 @@ Each stop follows **Learn → Practice → Check**. The learner chooses a profil
 **Focus:** Orientation, pre-reading musical exploration, placement.
 **Reference:** Before Prep A / accessible entry. **Scope:** 6 stops; each includes 3 defined skills.
 
-> **Remapped 2026-11-27 (Kevin, live call):** Melody Harbor now covers **all of Alfred's Basic Piano Prep Course Level A and nothing beyond it**. **Focus:** the whole first book — keyboard geography, healthy hands, finger numbers, steady beat, quarter/half/dotted half/whole notes, 4/4 and 3/4, bar lines, repeat signs, `f`/`p`, white keys A–G, Middle C position and C position, and first bass, treble and grand staff reading. **Reference (`alfredRef`):** `Alfred's Basic Piano Prep Course Level A — full book, mastery not rushing`. **Scope:** 12 stops, 46 skills. The stop table below is the historical v3.0 draft; the canonical Harbor curriculum is `HARBOR_PREP_A_CURRICULUM_SPEC.md`.
+> **Remapped 2026-11-27 (Kevin, live call); counts and dynamics updated 2026-11-30:** Melody Harbor now covers **all of Alfred's Basic Piano Prep Course Level A and nothing beyond it**. **Focus:** the whole first book — keyboard geography, healthy hands, finger numbers, steady beat, quarter/half/dotted half/whole notes, 4/4 and 3/4, bar lines, repeat signs, `f`/`p`/`mf`, white keys A–G, Middle C position and C position, and first bass, treble and grand staff reading. **Reference (`alfredRef`):** `Alfred's Basic Piano Prep Course Level A — full book, mastery not rushing`. **Scope:** 12 stops, 47 skills. The stop table below is the historical v3.0 draft; the canonical Harbor curriculum is `HARBOR_PREP_A_CURRICULUM_SPEC.md`.
 
 | Stop | Learn / practice / check skills | Primary check methods |
 |---|---|---|

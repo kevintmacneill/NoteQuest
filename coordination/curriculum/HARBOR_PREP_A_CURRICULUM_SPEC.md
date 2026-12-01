@@ -3,7 +3,7 @@
 **Owner:** Coding Agent (Grok), Curriculum Architect (DECISIONS 2026-11-27).
 **Decision:** Kevin, live call, 2026-11-27 ~07:30 PT: **Melody Harbor = Alfred's Basic Piano Prep Course Level A — all of it, and nothing beyond it. Full book, mastery not rushing.**
 **Status:** canonical Harbor **content and mastery** spec. It replaces the Harbor scope in `HARBOR_PHASE_D_PROPOSAL.md` (Part 2 extras), `HARBOR_WORLD1_EXPANSION_SPEC.md` (U07–U09 shape) and the 2026-11-27 04:15 generator wishlist where they disagree.
-**Engine contract:** `HARBOR_V34_RECONCILIATION.md` (Claude) stays the engine authority and is **not** edited here. `HARBOR_V33_REWORK_SPEC.md` stays the Phase A/B baseline and is not edited. Every engine-side consequence is listed in §7 for Claude to reconcile (messages `messages/2026-11-27-0725-coding-agent-to-claude-harbor-prep-a-remap.md` and `messages/2026-11-30-1740-coding-agent-to-claude-harbor-lesson-flow-mf.md`).
+**Engine contract:** `HARBOR_V34_RECONCILIATION.md` (Claude) stays the engine authority and is **not** edited here. `HARBOR_V33_REWORK_SPEC.md` stays the Phase A/B baseline and is not edited. Every engine-side consequence is listed in §7 for Claude to reconcile (messages `messages/2026-11-27-0725-coding-agent-to-claude-harbor-prep-a-remap.md`, `messages/2026-11-30-1740-coding-agent-to-claude-harbor-lesson-flow-mf.md`, and `messages/2026-11-30-1850-coding-agent-to-claude-mic-mf-games.md`).
 **No game code.** This is a coordination document. Alfred is a reference and mapping only; exact page equivalence is still **not asserted** (curriculum-v3 C1 / H-03).
 
 ---
@@ -44,10 +44,14 @@ These session rules come from Kevin (voice call, 2026-11-30; modelled on Micaela
 
 1. **Theory first.** A new lesson opens with a short theory part (the "why"), then moves into playing it.
 2. **"Okay, now watch me."** The instructor demonstrates on the piano before the learner plays: "Okay, this is how we're going to do it."
-3. **Hands in the lap while the teacher teaches.** If the piano is heard during instruction or a demo, the instructor says: "Hold on, [player's name]. I need you to put your hands in your lap." The demo **pauses and waits until the learner is quiet**, then carries on.
+3. **Hands in the lap while the teacher teaches** (real acoustic piano, no MIDI; DECISIONS 2026-11-30). The microphone stays on during demos and instruction. The tablet's own output is removed first with the browser's built-in mic echo cancellation, and then the notes the game knows it is playing are filtered out by pitch and timing.
+   - **Rare but firm:** it pauses only on a clear, confident piano note that isn't the game's own — a distinct new onset with enough confidence, ignoring voices, pets, TV and other non-piano sound. It should not fire all the time, but it is always enforced, so the learner learns she can't cheat it. Every confident non-demo piano note triggers it.
+   - Prompt (warm; wording changes by presentation / age band): "Hold on, [player's name]. I need you to put your hands in your lap." The demo pauses until she's quiet, then resumes. A pause never counts against mastery, accuracy, or streaks.
+   - Same-note case (she plays the same pitch the demo is playing): use onset timing (her onset where no demo onset is) and an energy jump beyond what the demo alone produces. Engine details and edge cases are Claude's, in `HARBOR_V34_RECONCILIATION.md`; this spec only states the desired behavior.
+   - With headphones there is no bleed. A grown-up setting can turn the prompt off if it misfires on their piano.
 4. **Demo, then echo, in the same tempo.** The instructor plays a short model; the learner plays the same thing back. A metronome keeps the demo's exact tempo, so rhythm is built in from the start. Harbor models stay inside Prep A (for example a C–D–E pattern, or a RH C–G five-finger walk in U08). Named pentascales are not a Harbor skill.
 5. **The beat has two forms, each with its own switch.** There is an audible tick and a visual beat on screen; each can be turned on or off separately. These are beat aids, not a lesson timer: no countdown, clock, or ms/dB number is shown unless the grown-up setting (off by default) is on.
-6. **Live coaching while the learner plays.** The instructor talks to the learner on the spot, and the same cues appear as on-screen prompts.
+6. **Live coaching while the learner plays.** The instructor talks to the learner on the spot, and the same cues appear as on-screen prompts. Dynamics coaching — relative "a little softer" / "a little louder" cues, never dB, never scored — is specified under U04-S01 and U07-S04.
 
 ### Interval reading in Harbor (unnamed step / skip / repeat only)
 
@@ -144,7 +148,8 @@ Format: **ID Title** — ≤10-word summary. *Metric* · *Tiers* · *Presentatio
 
 ### U04 Loud, soft, short and long
 - **U04-S01 Forte and piano** — Hear, read and play loud `f` versus soft `p`.
-  - Metric: 9/10; T3 "play forte, then piano" judged by calibrated relative loudness contrast (`minContrastDb`), never by an absolute dB target. Categories: identify by ear, symbol (`f`/`p`), play contrast. *`mf` is taught later, at U07-S04, once Middle C position is in play.*
+  - Metric: 9/10; T3 "play forte, then piano" judged by calibrated relative loudness contrast (`minContrastDb`), never by an absolute dB target. Categories: identify by ear, symbol (`f`/`p`), play contrast. Graded play items stay `f` vs `p` only. *`mf` is taught later, at U07-S04, once Middle C position is in play.*
+  - **Live dynamics coaching (encouragement, never scored):** while she practices soft (`p`) playing, the game listens and gives relative cues such as "a little softer" or "a little louder", judged against her own `f` / `p` calibrated earlier in that session. Never show dB.
   - Explorer: "Forte is loud; piano is soft." / Direct: `f`/`p` symbols (dB meter only via the grown-up setting). Answer: either → piano at T3 (identify/symbol items carry a no-mic learner through T1–T2).
 - **U04-S02 Short and long** — Compare note lengths, then play short and held notes.
   - Metric: 9/10; T3 sustain judged on the mic (`holdBeats`, `sustainMs`). Categories: longer?/shorter? (1–2, 1–4, 2–4 beats), play short / play long and hold, play longer than this. *This is duration (quarter vs half vs whole), not staccato/legato touch.*
@@ -195,8 +200,13 @@ Format: **ID Title** — ≤10-word summary. *Metric* · *Tiers* · *Presentatio
   - Metric: 9/10, judged by pitch order and register (`twoHandTrack: 'alternate'`; never both at once). Categories: RH asks/LH answers (C–D–E → C–B–A), and reverse.
   - Explorer: "Right hand asks; left hand answers." / Direct: "Alternate hands." Answer: either → piano at T3.
 - **U07-S04 Mezzo forte** — Hear, read and play `mf` (medium loud) against `f` and `p`.
-  - Metric: 9/10; T3 play contrasts (`f` vs `mf`, `mf` vs `p`, and `f` / `mf` / `p`) judged by calibrated relative loudness contrast (`minContrastDb`), never by an absolute dB target. Categories: identify by ear, symbol (`mf`, and `f`/`p`/`mf` three-way), play contrast. Alfred Prep A introduces `mf` in the Middle C position section, after `f`/`p`.
-  - Explorer: "Mezzo forte is medium loud — in between forte and piano." / Direct: `mf` / `f` / `p` symbols (dB meter only via the grown-up setting). Answer: either → piano at T3 (identify/symbol items carry a no-mic learner through T1–T2).
+  - Teaching stays complete: hear it, read the symbol, and play it. Alfred Prep A introduces `mf` in the Middle C position section, after `f`/`p`. This is about what the microphone can measure, not a lowered mastery bar.
+  - **Scored set** (while `mfPlayScoring` is false): `mf` ear-ID items + `mf` symbol read/match items + one `f` vs `p` play item at Tier 3, with the usual 9/10 first-try and Day 1 → 3 → 6 `secure` bar. Ear-ID and symbol `mf` items stay scored because they do not depend on the microphone judging loudness.
+  - **Unscored practice** until the turn-on test passes: every `mf`-contrast play item (`f` vs `mf`, `mf` vs `p`, and three-way `f` / `mf` / `p`). She still practices playing `mf`; those items just don't score.
+  - **Live dynamics coaching (encouragement, never scored):** while she practices soft or `mf` playing, the game listens and gives relative cues such as "a little softer" or "a little louder", judged against her own `f` / `p` calibrated earlier in that session. Never show dB.
+  - Switch: `mfPlayScoring: false` until the turn-on test below passes. Engine details are Claude's, in V34.
+  - **Turn-on test (proposal for Kevin, not yet decided):** on the family's real piano, per-session calibration of the player's `f` and `p`, then `mf` must land between them with a clear margin in almost every trial, over a few dozen trials each from a child and an adult. Suggested bar: **≥ 95% over 30 trials per player**. Only after that test passes may `mf`-contrast play items become scored.
+  - Explorer: "Mezzo forte is medium loud — in between forte and piano." / Direct: `mf` / `f` / `p` symbols (dB meter only via the grown-up setting). Answer: either → piano at T3 (identify/symbol items carry a no-mic learner through T1–T2; `mf` play contrast stays unscored practice while `mfPlayScoring` is false).
 
 ### U08 Five-finger songs + Recital 3
 - **U08-S01 F and G** — Find and play F and G, completing C–G.
@@ -212,7 +222,7 @@ Format: **ID Title** — ≤10-word summary. *Metric* · *Tiers* · *Presentatio
   - Metric: ±110 ms T3. Categories: count the bars, read and play a 3/4 line with a dotted half, repeat sign `:||` (play it twice), 4/4 vs 3/4 switch. *Rests removed (Prep B).*
   - Explorer: "Two dots mean play it again!" / Direct: notation with `:||`. Answer: screen T1 → piano at T3.
 - **U08-S05 Recital 3: Mary Had a Little Lamb** — Perform Mary Had a Little Lamb, RH.
-  - Metric: as Recital 1. Song `mary`; may include `mf` now that U07-S04 is in play. Explorer: "A real song with C, D, E and G." / Direct: performance mode. Answer: piano at T3.
+  - Metric: as Recital 1. Song `mary`; may include `mf` now that U07-S04 is in play. Graded dynamics on play items stay `f` vs `p` only while `mfPlayScoring` is false; any `mf`-contrast play is unscored practice with live softer/louder coaching (never dB, never scored). Explorer: "A real song with C, D, E and G." / Direct: performance mode. Answer: piano at T3.
 
 ### U09 C position, both hands (new)
 - **U09-S01 LH C position C3–G3** — Place LH 5 on C3; find C3–G3.
@@ -255,16 +265,16 @@ Format: **ID Title** — ≤10-word summary. *Metric* · *Tiers* · *Presentatio
   - Metric: 3,000 ms T3, plain grand staff, mixed staves. Categories: name the note, which hand plays it, up/down/repeat across staves, step / skip / repeat via `contourRead` `ask:'stepSkip'` (no interval names), read C position (C3–G3 bass, C4–G4 treble) outward from Middle C, bass F or treble G.
   - Answer: screen (T1–T2) → piano at T3.
 - **U12-S03 Play from the grand staff** — Read and play short grand-staff lines, hands taking turns.
-  - Metric: 9/10, pitch order + register; T3 in time at ±110 ms; 2–4 bars, 4/4 or 3/4, may include `:||` and `f`/`p`/`mf`. Hands alternate, never together.
+  - Metric: 9/10, pitch order + register; T3 in time at ±110 ms; 2–4 bars, 4/4 or 3/4, may include `:||` and `f`/`p`/`mf`. Hands alternate, never together. Graded dynamics on play items stay `f` vs `p` only while `mfPlayScoring` is false; any `mf`-contrast play is unscored practice with live softer/louder coaching (never dB, never scored).
   - Explorer: "Top staff right hand, bottom staff left hand." / Direct: notation (onset ms only via the grown-up setting). Answer: either → piano at T3.
 - **U12-S04 Harbor mix-up** — Whole-world mixed review: listen, identify, read, play.
   - Metric: 9/10, `minPerSkill:2` across every family, T3 on the piano where the source skill is. **Required for the next world at Tier ≥ 1.**
   - Explorer: "A little of everything from Melody Harbor." / Direct: "World review." Answer: per source skill.
 - **U12-S05 Melody in time, mastery** — Read and play longer melodies with dynamics, in time.
-  - Metric: ±110 ms T3, pitch + rhythm; `f`/`p`/`mf` must be followed at T3. Categories: 6–8 notes with a whole or dotted half note, a 3/4 item, a `:||` item, `f`/`p`/`mf` at T3, read from the grand staff at T3. *No rests.*
+  - Metric: ±110 ms T3, pitch + rhythm; scored dynamics at T3 are `f`/`p` (must be followed) while `mfPlayScoring` is false. Categories: 6–8 notes with a whole or dotted half note, a 3/4 item, a `:||` item, `f`/`p` at T3 (scored), `mf` markings allowed as unscored practice with live softer/louder coaching (never dB, never scored), read from the grand staff at T3. *No rests.*
   - Explorer: "Count in, then play a longer little song." / Direct: notation (telemetry only via the grown-up setting). Answer: piano at T3.
-- **U12-S06 Recital 4: Ode to Joy (world boss)** — Read and perform Ode to Joy with `f`/`p`/`mf`.
-  - Metric: T3 performance from the treble staff, RH Middle C position melody, `f`/`p`/`mf` contrast, pitch + rhythm ±110 ms. **Required for the next world at Tier ≥ 1.** No LH bass companion (Prep B). *Lightly Row* is a free encore only.
+- **U12-S06 Recital 4: Ode to Joy (world boss)** — Read and perform Ode to Joy with `f`/`p`, and with `mf` as coached practice.
+  - Metric: T3 performance from the treble staff, RH Middle C position melody, scored `f`/`p` contrast, pitch + rhythm ±110 ms. `mf` markings may appear; while `mfPlayScoring` is false they are unscored practice with live softer/louder coaching (never dB, never scored). **Required for the next world at Tier ≥ 1.** No LH bass companion (Prep B). *Lightly Row* is a free encore only.
   - Tiers: T1 phrases · T2 whole song · T3 full performance, notation only.
   - Explorer: "This is your Melody Harbor concert song. Take a bow!" Recital Stage / Direct: performance mode. Answer: piano at T3.
 
@@ -292,14 +302,19 @@ Still in Harbor from the 11-27 "six extras": **3/4 and dotted half** (U06-S03, U
 
 ## 7. Engine items for Claude to reconcile (no edits to Claude's files here)
 
-Listed in full in the 07:25 message, with a 2026-11-30 addendum in `messages/2026-11-30-1740-coding-agent-to-claude-harbor-lesson-flow-mf.md`. Short form: drop Harbor `articulation`, `enharmonicTwins`, `interval`/`harmonicInterval`, chord / `expectChord` C triad, `twoHandTrack:'together'`, rest and eighth-note symbols; add staff generators (`staff:'bass'|'treble'|'grand'`, ranges C3–G3 / C4–G4 / Middle C position, line/space and clef `symbol` items, sight-to-key prompts (timer measured invisibly)); add `contourRead` with `ask:'stepSkip'` (unnamed step / skip / repeat on letter-notes and staff; never the `interval` generator); add the `mf` symbol and relative-contrast judging on U07-S04 and later `f`/`p`/`mf` items; V34 §6 readiness families and next-world gate move to U12-S04 / U12-S06; R6 recheck list drops rests from U06-S03; 12 stops, 47 skills (U07-S04 is new). Lesson-flow engine needs (theory first, demo-then-echo at the demo's tempo, hands-in-lap pause, independently switchable audible and visual beat, live coaching spoken + on screen) are in the 11-30 addendum.
+Listed in full in the 07:25 message, with 2026-11-30 addenda in `messages/2026-11-30-1740-coding-agent-to-claude-harbor-lesson-flow-mf.md` and `messages/2026-11-30-1850-coding-agent-to-claude-mic-mf-games.md`. Short form: drop Harbor `articulation`, `enharmonicTwins`, `interval`/`harmonicInterval`, chord / `expectChord` C triad, `twoHandTrack:'together'`, rest and eighth-note symbols; add staff generators (`staff:'bass'|'treble'|'grand'`, ranges C3–G3 / C4–G4 / Middle C position, line/space and clef `symbol` items, sight-to-key prompts (timer measured invisibly)); add `contourRead` with `ask:'stepSkip'` (unnamed step / skip / repeat on letter-notes and staff; never the `interval` generator); add the `mf` symbol (U07-S04 teaches hear / read / play; graded play stays `f` vs `p` while `mfPlayScoring` is false; `mf`-contrast play is unscored practice with live softer/louder coaching); V34 §6 readiness families and next-world gate move to U12-S04 / U12-S06; R6 recheck list drops rests from U06-S03; 12 stops, 47 skills (U07-S04 is new). Lesson-flow engine needs (theory first, demo-then-echo at the demo's tempo, hands-in-lap pause on a confident non-demo piano onset after echo-cancellation and demo-note filtering, independently switchable audible and visual beat, live coaching spoken + on screen) are in the 11-30 addenda. Hands-in-lap edge cases, including the same-note case, belong in V34.
 
 ## 8. Lint additions (curriculum tooling, Coding Agent)
 
 - `NQ-00` content may not contain: rest symbols, eighth notes, articulation marks, interval names, the `interval` generator, accidental reading symbols, chords, or `twoHandTrack:'together'`.
-- Harbor dynamics are `f`, `p` and `mf` only. Loudness items are judged by relative contrast, never by an absolute dB target. No `pp`, `ff`, crescendo, diminuendo or other later dynamics.
+- Harbor dynamics are `f`, `p` and `mf` only. Loudness items are judged by relative contrast, never by an absolute dB target. No `pp`, `ff`, crescendo, diminuendo or other later dynamics. Never show dB to the learner.
+- While `mfPlayScoring` is false (the default): graded play items are `f` vs `p` only; every `mf`-contrast play item (`f` vs `mf`, `mf` vs `p`, three-way) in U07-S04, U08-S05, U12-S03, U12-S05 and U12-S06 must be marked unscored practice; `mf` ear-ID and symbol items stay scored. Live dynamics coaching cues ("a little softer" / "a little louder") never score.
 - Unnamed step / skip / repeat reading (`contourRead` `ask:'stepSkip'`) is allowed on letter-notes and on the staff; named 2nds–5ths and melodic vs harmonic interval items are not.
 - Every staff skill declares `staff` and its range; Harbor ranges limited to C3–G3 (bass), C4–G4 (treble), Middle C position LH C4–A3.
 - Every skill ≥ 4 distinct prompts per category; no duplicate skill across stops; T1 → T3 difficulty ramp present.
+
+## 9. Practice games map (planning proposal only)
+
+A Harbor-scoped map of the 2026-11-30 practice-game list — which skills and stops each game can use, and which wait for later worlds — is in `HARBOR_PRACTICE_GAMES_MAP.md`. Nothing in that map is approved to build. Practice games may earn avatar or streak rewards but never lesson credit (DECISIONS 2026-11-25). The mastery bar is unchanged.
 
 Posted by Coding Agent (Grok) for Kevin.
