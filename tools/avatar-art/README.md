@@ -100,3 +100,61 @@ SRC/<pose>/<body>/accessory/acc-goggles/<outfit>.front.png   (and .back.png if n
 
 ### Several accessories (engine 1.9.0)
 A look can wear one accessory per spot: face (glasses or goggles), head (hat or headphones), back (backpack), neck (scarf) and chest (pin). Paint each accessory as its own layer, so they combine. They stack back to front: backpack, pin, scarf, glasses or goggles, then the hat or headphones on top. Check combinations on the review sheet, for example glasses under the hat brim and backpack straps over the hoodie.
+
+## Hair candidate checker
+
+`hair_check.py` checks a private hair candidate (the zip ChatGPT sends, unpacked) before anyone
+reviews it by eye. It never needs the art in the repo.
+
+    pip install pillow numpy scipy scikit-image
+    python tools/avatar-art/hair_check.py <unpacked-candidate> --out <report-dir>
+
+It expects `SRC/<pose>/<body>/{skin/<skin>.png, scalp.png, hair/<style>/<color>.front.png[, .back.png]}`
+plus `rig.candidate.json` or `rig.json` (or `--rig`). It writes `report.md`, `report.json` and one
+sheet per style in `sheets/` (8 colors across, front/wave/walk down, framed on the head, with
+flagged spots outlined: red = FAIL, orange = warn). It exits 1 if anything fails.
+
+The scope is explicit. By default it is the full catalog: 3 poses × 2 bodies × 6 styles × 8 colors
+= 288 combinations, and every one must be there. Each needs a front plane, plus a back plane
+where the approved art has one (`BACK_REQUIRED`: girl ponytail front and wave, girl buns front and
+walk). `--poses`, `--bodies`, `--styles` and `--colors` narrow the scope (for example, one color at a
+time), and whatever is in scope must be covered exactly. Folders or files with IDs outside the
+catalog are file problems. Nothing checked, or an empty source folder, never passes.
+
+Scalp coverage is judged on what a viewer sees. The back plane is drawn behind the body, so it only
+covers scalp where the skin plate is transparent. Scalp masks must be non-empty, the rig's source
+size, and on the skin plate. A candidate can't bring its own base either: each pose/body's
+`scalp.png` and skin plate must hash to the trusted approved values (`--approved`, by default the
+committed `AVATAR_PUBLISHED_SRC_MANIFEST_2026-11-28.json`). Otherwise that pose/body isn't checked
+and the run fails, so a shrunken mask or an altered head can't make bald hair pass. If the bases
+are ever repainted, a new approved manifest must be committed first.
+
+**Exceptions fail closed.** A candidate can't waive its own checks: its `SRC/overrides.json` is
+ignored, with a note in the report. An exception applies only with two trusted inputs from outside
+the candidate folder: `--exempt` (`scalpExempt` / `edgeExempt`: `{"<pose>/<body>/<style>": "reason"}`)
+and `--approved` (SHA-256 of the approved art under `SRC`; by default the committed manifest). It also applies only where that
+combination's front plane, back plane, scalp mask and skin plate all hash to the approved values.
+Then that FAIL becomes a warning that names the exception, and the measured value and every other
+check stay. For the approved 2026-11-28 set:
+
+    python tools/avatar-art/hair_check.py <candidate> --out <report-dir> \
+      --exempt coordination/design/AVATAR_HAIR_SCALP_EXEMPTIONS_2026-11-28.json \
+      --approved coordination/design/AVATAR_PUBLISHED_SRC_MANIFEST_2026-11-28.json
+
+**FAIL** (reliable):
+- a missing or empty plane, an unexpected ID, an image that isn't the rig's source size, or a bad
+  scalp mask;
+- visible bald scalp over 1%, unless approved as an exception;
+- a straight visible edge of 40 px or more (a ruler-straight cut across the forehead or at a temple);
+- a color drawn a different size or shape from the rest of its style (overlap under 0.80);
+- a color that drifts from the same color in the other styles (delta E over 12);
+- two colors in one style that look alike (delta E under 6).
+
+**warn** (look at the outlined spot; natural edges can trip these):
+- straight edges of 30–39 px;
+- overlap of 0.80–0.88;
+- background gaps between hair and head;
+- flat painted patches;
+- grey patches.
+
+`tests/hair_check_test.py` pins this behaviour with synthetic art.
