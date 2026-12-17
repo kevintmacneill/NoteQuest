@@ -42,13 +42,13 @@ async function main(){
  await assert.rejects(memo.get('bad',()=>Promise.reject(Error('decode'))));n++;
  eq(await memo.get('bad',build),5);memo.clear();eq(memo.size(),0);
  // Mock the browser canvas and decoder while using real Blob/object URL support in Node.
- const decoded=[],draws=[],urlCreates=[],urlRevokes=[];
+ const decoded=[],draws=[],urlCreates=[],urlRevokes=[],encodeTypes=[];
  const originalCreate=URL.createObjectURL,originalRevoke=URL.revokeObjectURL;
  URL.createObjectURL=blob=>{const u=originalCreate.call(URL,blob);urlCreates.push(u);return u};
  URL.revokeObjectURL=u=>{urlRevokes.push(u);originalRevoke.call(URL,u)};
  const document={baseURI:'https://example.test/NoteQuest/index.html',createElement(tag){
    assert.equal(tag,'canvas');
-   return {getContext:()=>({drawImage:(...a)=>draws.push(a)}),toBlob:cb=>cb(new Blob(['test'],{type:'image/webp'})),setAttribute(){}};
+   return {getContext:()=>({drawImage:(...a)=>draws.push(a)}),toBlob:(cb,type)=>{encodeTypes.push(type);cb(new Blob(['test'],{type}))},setAttribute(){}};
  }};
  const target=()=>({isConnected:true,children:[],replaceChildren(...children){this.children=children}});
  let resume;
@@ -76,7 +76,18 @@ async function main(){
    const detached=target();detached.isConnected=false;await art.draw(detached,look,'front');
    eq(detached.children.length,0);
    eq(urlCreates,urlRevokes);
+   // Composites are cached losslessly: a lossy re-encode softened the published hair edges (D-02).
+   eq(encodeTypes.length>0,true);eq([...new Set(encodeTypes)],['image/png']);
  }finally{URL.createObjectURL=originalCreate;URL.revokeObjectURL=originalRevoke}
+ // A failed encode (toBlob yields null) rejects the draw and shows the honest silhouette.
+ {
+   const shown=[];
+   const doc={baseURI:'https://example.test/NoteQuest/index.html',createElement(){return {getContext:()=>({drawImage(){}}),toBlob:cb=>cb(null),setAttribute(){}}}};
+   const broken=A.create({manifest:m,catalog:c,document:doc,loadImage:async url=>{shown.push(url);return {naturalWidth:512,naturalHeight:512,setAttribute(){}}}});
+   const t={isConnected:true,children:[],replaceChildren(...ch){this.children=ch}};
+   await assert.rejects(broken.draw(t,look,'front'),/avatar encode failed/);n++;
+   eq(shown.at(-1),'https://example.test/NoteQuest/assets/test/silhouette.webp');eq(t.children.length,1);
+ }
  // Partial approved manifest: only what is painted is listed; everything else is "coming soon".
  const pm=()=>{
    const one=(body,skin,outfit,hair,color)=>({skin:{[skin]:'assets/test/'+body+'-'+skin+'.webp'},outfit:{[outfit]:'assets/test/'+body+'-'+outfit+'.webp'},hair:{[hair]:{[color]:{back:null,front:'assets/test/'+body+'-'+hair+'.webp'}}}});
