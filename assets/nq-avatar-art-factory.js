@@ -226,7 +226,7 @@
          if((image.naturalWidth||image.width)!==512||(image.naturalHeight||image.height)!==512)throw Error('avatar layer dimensions');
          ctx.drawImage(image,0,0);
        }
-       return new Promise((resolve,reject)=>c.toBlob(blob=>blob?resolve(blob):reject(Error('avatar encode failed')),'image/webp'));
+       return new Promise((resolve,reject)=>c.toBlob(blob=>blob?resolve(blob):reject(Error('avatar encode failed')),'image/png'));
      });
    }
    // Cache blobs, not DOM nodes or long-lived object URLs. A draw owns its URL until
