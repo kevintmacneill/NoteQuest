@@ -2,31 +2,45 @@
 """v2 boundary attribution and edge-fuzz metrics, computed ALONGSIDE v1 (hq_measure / hq_run are unchanged).
 
 v1 counts a pixel by where it is (near hair, near the plate, inside a closing). v2 first says what the
-pixel is in the composite, so a moving mask cannot change a count and a normal anti-aliased outline is
-not counted as a defect:
+pixel is in the composite, so a moving mask cannot change a count. v2 is fail-safe: geometry alone never
+declares a pixel intended. Anything that might be intended art is labelled intent-required and keeps the
+case UNRESOLVED until a trusted pose/style contour reference says otherwise. No such reference exists in
+the repository today, so no v2 result clears a v1 flag.
 
 Boundary (composite alpha C, the skin plate alpha Cp, solid hair H = front | visible back >= 0.5):
   exterior          low (C < 0.5) pixels connected to the image border
-  edge_aa           C >= 0.5 within 1 px of the exterior or of intended negative space (normal outline)
-  negative_space    an interior low region whose inscribed radius is > 2 px (under the jaw beside a braid,
-                    a wide ear gap the drawing intends): reported, not a defect by itself
-  slit              an interior low region no more than 2 px in inscribed radius (a hole you can see through)
-  inlet             exterior background that a 3 px closing fills AND that lies within 3 px of both solid
+  outline_aa        C >= 0.5 within 1 px of the exterior (the figure's own anti-aliased outline)
+  opening_edge_aa   C >= 0.5 within 1 px of a wide interior opening or its tips (reported; slit edges stay
+                    partial cover)
+  wide_opening      the parts of an interior low region that hold a 5 px disk: INTENT REQUIRED. It may be
+                    drawn negative space (beside the neck under braids) or a large hole; geometry cannot tell.
+  slit              the narrower parts of an interior low region more than 3 px from any wide part (a see-
+                    through slit, even one that continues a wide opening)
+  inlet             exterior background that a 3 px closing fills and that lies within 3 px of both solid
                     hair and the solid plate (a hair-to-body slit open at one end), less pocket tips
-  pocket_tip        such pixels within 3 px of background at least 7 px wide: where the sides of a wide
-                    pocket converge (reported, not counted)
+  pocket_tip        inlet pixels within 3 px of background at least 7 px wide, and narrow interior pixels within
+                    3 px of a wide part: INTENT REQUIRED (where the sides of a wide opening converge)
   partial_cover     interior 0.5 <= C < 0.9 within 2 px of both solid hair and the solid plate, where the
                     plate is not itself opaque (the interior part of v1's seam)
-  boundary_defect   (slit | inlet | partial_cover with >= 25 % background) near hair in the head zone and
-                    outside the plate's own gaps; per region with v1's 4 px triage count.
-Edge fuzz (front layer F, straight colour):
-  faint_falloff     0.02 < F < 0.25 reachable from solid hair through F > 0.02 within 4 px: an edge's falloff
-  faint_detached    0.02 < F < 0.25 not so reachable: haze floating off the hair (v1 counts both beyond 2 px)
-  fringe_visible    v1's light-fringe pixels whose premultiplied excess lightness F * dL is > 6 L units
-  matte_visible     v1's skin-coloured semi-transparent pixels where the plate does not cover them (Cp < 0.5)
-v2 HQ-10 uses v1's counts (20 / 30 / 6 px) on these narrower sets; the v1 statuses stay in force and are
-reported beside v2. Injected-defect fixtures and clean controls (hq_v2_controls.py) check that v2 still
-detects every injected defect.
+  defect            slit | inlet | partial_cover showing >= 25 % background, near hair in the head zone and
+                    outside the plate's own gaps
+  intent_required   wide_opening | pocket_tip, under the same zone rule
+V2-BOUNDARY: FAIL if any region holds >= 4 defect px (v1's visible-seam count); else UNRESOLVED if any
+region holds >= 4 intent-required px; else PASS. Regions: ears, temples, forehead, jaw sides, crown, nape,
+collar, plus everything else in the zone ('other').
+
+Edge fuzz, measured on the front layer AND on the visible part of the back layer (straight colour):
+  faint_falloff     0.02 < a < 0.25 reachable from solid hair through a > 0.02 within 4 px (reported)
+  speck             a reachable faint pixel over background, >= 2 px off the solid hair, more than 0.03 more
+                    opaque than every neighbour nearer the hair (a natural falloff only fades outward)
+  faint_detached    0.02 < a < 0.25 not so reachable: haze floating off the hair (gated with specks)
+  fringe_visible    v1's light-fringe rule (dL > 20 vs local opaque hair) where premultiplied a * dL > 6
+  matte_candidate   0.2 < a < 0.95, colour within dE 10 of the plate skin AND more than dE 15 from the local
+                    opaque hair, where the plate does not cover it (Cp < 0.5). Where the local hair is itself
+                    within dE 15 of the skin, colour cannot separate them: matte_indistinct, reported only.
+                    Either way it is a candidate, not proof of contamination.
+V2-HQ-10 uses v1's counts (20 / 30 / 6 px) per layer plus v1's transition ratio. A v2 PASS where v1 FAILs is
+reported as HELD: the v1 status stays in force until a person adjudicates it.
 
     python3 -I tools/hair-qa/hq_v2.py --out <dir> [--cases all|brown]
 """
@@ -45,10 +59,12 @@ from hq_measure import measure_case, plate_reference, gaps, EPS, SOLID
 import hq_run
 
 LAND = json.loads((Path(__file__).resolve().parent / 'plate_landmarks_v1.json').read_text())
-REGIONS = ('ear_ring_l', 'ear_ring_r', 'temple_l', 'temple_r', 'nape', 'collar')
-T2 = {'boundary_defect_px': hq_run.T['visible_seam_px'], 'faint_detached_px': hq_run.T['faint_haze_px'],
-      'fringe_visible_px': hq_run.T['fringe_light_px'], 'matte_visible_px': hq_run.T['skin_matte_px'],
-      'transition_ratio': hq_run.T['transition_ratio'], 'fringe_premult_dL': 6.0, 'falloff_px': 4}
+REGIONS = ('ear_ring_l', 'ear_ring_r', 'temple_l', 'temple_r', 'forehead_l', 'forehead_c', 'forehead_r',
+           'side_l', 'side_r', 'crown', 'nape', 'collar')
+T2 = {'boundary_px': hq_run.T['visible_seam_px'], 'faint_detached_px': hq_run.T['faint_haze_px'],
+      'fringe_visible_px': hq_run.T['fringe_light_px'], 'matte_candidate_px': hq_run.T['skin_matte_px'],
+      'transition_ratio': hq_run.T['transition_ratio'], 'fringe_premult_dL': 6.0, 'falloff_px': 4, 'speck_step': 0.03}
+INTENT_REFERENCE = None   # no trusted pose/style contour reference is available; see module docstring
 
 
 def attribute(C, hair_solid, plate_solid):
@@ -56,20 +72,27 @@ def attribute(C, hair_solid, plate_solid):
     lab, n = ndimage.label(low, np.ones((3, 3), bool))
     border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
     ext = np.isin(lab, list(border))
-    dt = ndimage.distance_transform_edt(low)
-    w = ndimage.maximum(dt, lab, index=np.arange(1, n + 1)) if n else np.array([])
-    wide = np.isin(lab, np.flatnonzero(w > 2.0) + 1) & ~ext
-    slit = low & ~ext & ~wide
+    interior = low & ~ext
+    # split interior openings by local width, not by the size of the whole component: the parts that hold a
+    # 5 px disk are wide (intent required); narrow parts within 3 px of a wide part are pocket tips (intent
+    # required); narrow parts farther away are slits (defects), even when attached to a wide opening
+    core = ndimage.binary_opening(np.pad(interior, 3), disk(2))[3:-3, 3:-3] & interior
+    narrow = interior & ~core
+    near_core = ndimage.binary_dilation(core, disk(3))
+    wide = core
+    slit = narrow & ~near_core
+    tip_int = narrow & near_core
     between = ndimage.binary_dilation(hair_solid, disk(3)) & ndimage.binary_dilation(plate_solid, disk(3))
     inlet = ext & gaps(~low, 3) & between
-    # the last few pixels of a wide pocket (where its sides converge) are not a slit: drop inlet pixels
-    # within 3 px of background at least 7 px wide, and report them separately as pocket tips
     wide_bg = ndimage.binary_opening(np.pad(ext, 4), disk(3))[4:-4, 4:-4]
     tip = inlet & ndimage.binary_dilation(wide_bg, disk(3))
     inlet &= ~tip
-    edge = ndimage.binary_dilation(ext | wide, np.ones((3, 3), bool)) & ~low
-    return {'exterior': ext & ~inlet & ~tip, 'pocket_tip': tip, 'edge_aa': edge, 'negative_space': wide, 'slit': slit, 'inlet': inlet,
-            'interior_partial': ~low & ~edge & (C < 0.9)}
+    k = np.ones((3, 3), bool)
+    outline = ndimage.binary_dilation(ext, k) & ~low
+    opening_edge = ndimage.binary_dilation(wide | tip_int, k) & ~low & ~outline
+    return {'exterior': ext & ~inlet & ~tip, 'outline_aa': outline, 'opening_edge_aa': opening_edge,
+            'wide_opening': wide, 'pocket_tip': tip | tip_int, 'slit': slit, 'inlet': inlet,
+            'interior_partial': ~low & ~outline & ~opening_edge & (C < 0.9)}
 
 
 def geodesic_reach(seed, allowed, steps):
@@ -78,6 +101,48 @@ def geodesic_reach(seed, allowed, steps):
     for _ in range(steps):
         r = ndimage.binary_dilation(r, k) & allowed | seed
     return r
+
+
+def fuzz(rgb, a, lm, Cp):
+    """Edge-fuzz planes for one layer: straight colour rgb, effective alpha a."""
+    solid = a >= SOLID
+    faint = (a > EPS) & (a < 0.25)
+    reach = geodesic_reach(solid, a > EPS, T2['falloff_px'])
+    lab = rgb2lab(np.clip(rgb, 0, 1))
+    opaque = a >= 0.98
+    w = ndimage.uniform_filter(opaque.astype(np.float32), 5)
+    Lo = ndimage.uniform_filter(np.where(opaque, lab[..., 0], 0).astype(np.float32), 5)
+    near_op = w > 0.04
+    fr = (a > 0.1) & (a < 0.9) & near_op
+    dL = lab[..., 0] - np.where(near_op, Lo / np.maximum(w, 1e-6), 0)
+    skin = np.array(lm['skin_ref_lab'])
+    dEs = np.sqrt(((lab - skin) ** 2).sum(-1))
+    # local opaque hair colour (9 px window); where the hair itself is within dE 15 of the skin (blonde,
+    # platinum, some ginger), colour cannot separate matte from hair: those pixels are reported, not gated
+    w9 = ndimage.uniform_filter(opaque.astype(np.float32), 9)
+    hl = np.stack([ndimage.uniform_filter(np.where(opaque, lab[..., i], 0).astype(np.float32), 9) for i in range(3)], -1) / np.maximum(w9, 1e-6)[..., None]
+    have_hair = w9 > 0.02
+    hair_vs_skin = np.sqrt(((hl - skin) ** 2).sum(-1))
+    dEh = np.sqrt(((lab - hl) ** 2).sum(-1))
+    skinlike = (a > 0.2) & (a < 0.95) & (dEs < 10) & (Cp < 0.5)
+    separable = have_hair & (hair_vs_skin >= 15)
+    # a natural edge falloff fades outward; a faint pixel over background that is clearly more opaque than
+    # every neighbour nearer the solid hair is a speck sitting off the edge, even if faint pixels connect it
+    d = ndimage.distance_transform_edt(~solid)
+    pad_a = np.pad(a, 1); pad_d = np.pad(d, 1, constant_values=1e9)
+    inner_max = np.zeros_like(a)
+    H, W = a.shape
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            if dy == dx == 0:
+                continue
+            na = pad_a[1 + dy:1 + dy + H, 1 + dx:1 + dx + W]; nd = pad_d[1 + dy:1 + dy + H, 1 + dx:1 + dx + W]
+            inner_max = np.maximum(inner_max, np.where(nd < d, na, 0))
+    speck = faint & reach & ~solid & (d >= 2) & (Cp < 0.5) & (a > inner_max + T2['speck_step'])
+    return {'falloff': faint & reach & ~solid & ~speck, 'speck': speck, 'detached': faint & ~reach,
+            'fringe_vis': fr & (dL > 20) & (a * dL > T2['fringe_premult_dL']),
+            'matte_cand': skinlike & separable & (dEh > 15),
+            'matte_indistinct': skinlike & ~separable}
 
 
 def measure_v2(front, back, skin, outfit, M, lm, ref, planes):
@@ -89,51 +154,63 @@ def measure_v2(front, back, skin, outfit, M, lm, ref, planes):
     head_zone = ndimage.binary_dilation(M['head'] | M['neck'], disk(14))
     near_hair = ndimage.binary_dilation(hair_solid, disk(3))
     dh = ndimage.distance_transform_edt(~hair_solid); ds = ndimage.distance_transform_edt(~plate_solid)
-    plate_gaps = ref['gap2'] | ref['gap4']
-    zone = head_zone & near_hair & ~plate_gaps
-    partial = A['interior_partial'] & (dh <= 2) & (ds <= 2) & ~(ref['Cp'] >= 0.9)
-    defect = ((A['slit'] | A['inlet']) | (partial & ((1 - C) >= 0.25))) & zone
+    zone = head_zone & near_hair & ~(ref['gap2'] | ref['gap4'])
+    partial = A['interior_partial'] & (dh <= 2) & (ds <= 2) & ~(ref['Cp'] >= 0.9) & zone
+    defect = ((A['slit'] | A['inlet']) & zone) | (partial & ((1 - C) >= 0.25))
+    intent = (A['wide_opening'] | A['pocket_tip']) & zone
     r = {'v2_slit_px': int((A['slit'] & zone).sum()), 'v2_inlet_px': int((A['inlet'] & zone).sum()),
-         'v2_partial_cover_px': int((partial & zone).sum()),
-         'v2_partial_cover_visible_px': int((partial & zone & ((1 - C) >= 0.25)).sum()),
-         'v2_edge_aa_px': int((A['edge_aa'] & zone).sum()), 'v2_pocket_tip_px': int((A['pocket_tip'] & zone).sum()), 'v2_negative_space_px': int((A['negative_space'] & zone).sum()),
-         'v2_boundary_defect_px': int(defect.sum()),
-         'v2_boundary_bg_energy': round(float((1 - C[defect]).sum()), 2)}
+         'v2_partial_cover_px': int(partial.sum()), 'v2_partial_cover_visible_px': int((partial & ((1 - C) >= 0.25)).sum()),
+         'v2_outline_aa_px': int((A['outline_aa'] & zone).sum()), 'v2_opening_edge_aa_px': int((A['opening_edge_aa'] & zone).sum()),
+         'v2_wide_opening_px': int((A['wide_opening'] & zone).sum()), 'v2_pocket_tip_px': int((A['pocket_tip'] & zone).sum()),
+         'v2_defect_px': int(defect.sum()), 'v2_intent_required_px': int(intent.sum()),
+         'v2_defect_bg_energy': round(float((1 - C[defect]).sum()), 2)}
+    named = np.zeros_like(defect)
     for n in REGIONS:
-        r[f'v2_boundary_defect_px_{n}'] = int((defect & ndimage.binary_dilation(M[n], np.ones((5, 5), bool))).sum())
-    # edge fuzz
-    solid = F >= SOLID
-    faint = (F > EPS) & (F < 0.25)
-    reach = geodesic_reach(solid, F > EPS, T2['falloff_px'])
-    r['v2_faint_falloff_px'] = int((faint & reach & ~solid).sum())
-    detached = faint & ~reach
-    r['v2_faint_detached_px'] = int(detached.sum())
-    labF = rgb2lab(np.clip(front[..., :3], 0, 1))
-    opaque = F >= 0.98
-    w = ndimage.uniform_filter(opaque.astype(np.float32), 5)
-    Lo = ndimage.uniform_filter(np.where(opaque, labF[..., 0], 0).astype(np.float32), 5)
-    near_op = w > 0.04
-    fr = (F > 0.1) & (F < 0.9) & near_op
-    dL = labF[..., 0] - np.where(near_op, Lo / np.maximum(w, 1e-6), 0)
-    fringe_vis = fr & (dL > 20) & (F * dL > T2['fringe_premult_dL'])
-    r['v2_fringe_visible_px'] = int(fringe_vis.sum())
-    dEs = np.sqrt(((labF - np.array(lm['skin_ref_lab'])) ** 2).sum(-1))
-    matte_vis = (F > 0.2) & (F < 0.95) & (dEs < 10) & (ref['Cp'] < 0.5)
-    r['v2_matte_visible_px'] = int(matte_vis.sum())
-    planes2 = {'defect': defect, 'slit': A['slit'] & zone, 'inlet': A['inlet'] & zone, 'partial': partial & zone,
-               'detached': detached, 'fringe_vis': fringe_vis, 'matte_vis': matte_vis, 'attr': A}
-    return r, planes2
+        reg = ndimage.binary_dilation(M[n], np.ones((5, 5), bool))
+        named |= reg
+        r[f'v2_defect_px_{n}'] = int((defect & reg).sum())
+        r[f'v2_intent_px_{n}'] = int((intent & reg).sum())
+    r['v2_defect_px_other'] = int((defect & ~named).sum())
+    r['v2_intent_px_other'] = int((intent & ~named).sum())
+    # edge fuzz on both layers
+    layers = {'front': fuzz(front[..., :3], F, lm, ref['Cp'])}
+    if back is not None:
+        layers['back'] = fuzz(back[..., :3], planes['back_vis'], lm, ref['Cp'])
+    p2 = {'defect': defect, 'intent': intent, 'slit': A['slit'] & zone, 'inlet': A['inlet'] & zone, 'partial': partial, 'attr': A}
+    for ln, P in layers.items():
+        for k, v in P.items():
+            r[f'v2_{ln}_{k}_px'] = int(v.sum())
+            p2[f'{ln}_{k}'] = v
+    for k in ('falloff', 'speck', 'detached', 'fringe_vis', 'matte_cand'):
+        p2[k] = layers['front'][k] | (layers['back'][k] if 'back' in layers else False)
+    return r, p2
+
+
+def region_counts(r, kind):
+    keys = list(REGIONS) + ['other']
+    return {n: r[f'v2_{kind}_px_{n}'] for n in keys}
 
 
 def status_v2(r1, r2):
     s, why = {}, {}
-    bad = [n for n in REGIONS if r2[f'v2_boundary_defect_px_{n}'] >= T2['boundary_defect_px']]
-    s['V2-BOUNDARY'] = 'FAIL' if bad else 'PASS'
-    why['V2-BOUNDARY'] = ', '.join(f"{n} {r2[f'v2_boundary_defect_px_{n}']}px" for n in bad)
+    dfc = {n: v for n, v in region_counts(r2, 'defect').items() if v >= T2['boundary_px']}
+    itc = {n: v for n, v in region_counts(r2, 'intent').items() if v >= T2['boundary_px']}
+    if dfc:
+        s['V2-BOUNDARY'] = 'FAIL'
+    elif itc:
+        s['V2-BOUNDARY'] = 'UNRESOLVED'
+    else:
+        s['V2-BOUNDARY'] = 'PASS'
+    parts = [f'defect {n} {v}px' for n, v in dfc.items()] + [f'intent-required {n} {v}px' for n, v in itc.items()]
+    why['V2-BOUNDARY'] = ', '.join(parts)
     e = []
-    if r2['v2_faint_detached_px'] >= T2['faint_detached_px']: e.append(f"detached haze {r2['v2_faint_detached_px']}px")
-    if r2['v2_fringe_visible_px'] >= T2['fringe_visible_px']: e.append(f"visible light fringe {r2['v2_fringe_visible_px']}px")
-    if r2['v2_matte_visible_px'] >= T2['matte_visible_px']: e.append(f"skin matte over background {r2['v2_matte_visible_px']}px")
+    for ln in ('front', 'back'):
+        if f'v2_{ln}_detached_px' not in r2:
+            continue
+        hz = r2[f'v2_{ln}_detached_px'] + r2[f'v2_{ln}_speck_px']
+        if hz >= T2['faint_detached_px']: e.append(f"{ln} detached haze and off-edge specks {hz}px")
+        if r2[f'v2_{ln}_fringe_vis_px'] >= T2['fringe_visible_px']: e.append(f"{ln} visible light fringe {r2[f'v2_{ln}_fringe_vis_px']}px")
+        if r2[f'v2_{ln}_matte_cand_px'] >= T2['matte_candidate_px']: e.append(f"{ln} skin-coloured matte candidate {r2[f'v2_{ln}_matte_cand_px']}px")
     if r1['transition_ratio'] >= T2['transition_ratio']: e.append(f"wide soft edge, transition ratio {r1['transition_ratio']}")
     s['V2-HQ-10'] = 'FAIL' if e else 'PASS'
     why['V2-HQ-10'] = '; '.join(e)
@@ -166,6 +243,12 @@ def run_case(ctx, c, F=None, B=None):
     return r1, st1, r2, st2, why2, p2
 
 
+def transition(v1, v2):
+    if v1 == 'FAIL' and v2 == 'PASS':
+        return 'HELD (v1 FAIL stays in force; v2 PASS needs visual adjudication)'
+    return f'{v1}->{v2}'
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument('--out', required=True); ap.add_argument('--cases', default='all')
     a = ap.parse_args(argv)
@@ -175,21 +258,24 @@ def main(argv=None):
     rows = []
     for c in cases:
         r1, st1, r2, st2, why2, _ = run_case(ctx, c)
-        v1_boundary = 'FAIL' if any(st1[t] == 'FAIL' for t in ('HQ-01', 'HQ-06', 'HQ-07')) else 'PASS'
-        rows.append({'id': c['id'], 'v1': {'HQ-01': st1['HQ-01'], 'HQ-06': st1['HQ-06'], 'HQ-07': st1['HQ-07'], 'HQ-10': st1['HQ-10'],
-                                            'boundary_any': v1_boundary},
-                     'v2': st2, 'v2_why': why2, 'v2_metrics': r2,
+        v1b = 'FAIL' if any(st1[t] == 'FAIL' for t in ('HQ-01', 'HQ-06', 'HQ-07')) else 'PASS'
+        rows.append({'id': c['id'], 'v1': {'HQ-01': st1['HQ-01'], 'HQ-06': st1['HQ-06'], 'HQ-07': st1['HQ-07'], 'HQ-10': st1['HQ-10'], 'boundary_any': v1b},
+                     'v2': st2, 'v2_why': why2,
+                     'transition': {'boundary': transition(v1b, st2['V2-BOUNDARY']), 'HQ-10': transition(st1['HQ-10'], st2['V2-HQ-10'])},
+                     'clears_v1': False, 'v2_metrics': r2,
                      'v1_metrics': {k: r1[k] for k in ('seam_px', 'opening_px', 'seam_bg_energy', 'faint_haze_px', 'fringe_light_px', 'skin_matte_px', 'transition_ratio')}})
+
     def cnt(f):
-        return dict(Counter(f(r) for r in rows))
+        return dict(sorted(Counter(f(r) for r in rows).items()))
+    tot_keys = sorted({k for r in rows for k in r['v2_metrics'] if k.endswith('_px') and not any(k.endswith(f'_{n}') for n in list(REGIONS) + ['other'])})
     summ = {'cases': len(rows), 'seconds': round(time.time() - t0, 1),
             'v1_boundary_any(HQ-01|06|07)': cnt(lambda r: r['v1']['boundary_any']), 'v2_boundary': cnt(lambda r: r['v2']['V2-BOUNDARY']),
             'v1_HQ-10': cnt(lambda r: r['v1']['HQ-10']), 'v2_HQ-10': cnt(lambda r: r['v2']['V2-HQ-10']),
-            'boundary_v1_vs_v2': cnt(lambda r: f"{r['v1']['boundary_any']}->{r['v2']['V2-BOUNDARY']}"),
-            'hq10_v1_vs_v2': cnt(lambda r: f"{r['v1']['HQ-10']}->{r['v2']['V2-HQ-10']}"),
-            'v2_HQ-10_reasons': dict(Counter(p.split(' ')[0] + ' ' + p.split(' ')[1] for r in rows for p in r['v2_why']['V2-HQ-10'].split('; ') if p)),
-            'totals': {k: sum(r['v2_metrics'][k] for r in rows) for k in ('v2_slit_px', 'v2_inlet_px', 'v2_partial_cover_px', 'v2_partial_cover_visible_px', 'v2_edge_aa_px', 'v2_pocket_tip_px', 'v2_negative_space_px', 'v2_boundary_defect_px', 'v2_faint_falloff_px', 'v2_faint_detached_px', 'v2_fringe_visible_px', 'v2_matte_visible_px')},
-            'thresholds': T2, 'note': 'v1 statuses are unchanged and remain in force; v2 is reported beside them for review.'}
+            'boundary_transitions': cnt(lambda r: r['transition']['boundary']), 'hq10_transitions': cnt(lambda r: r['transition']['HQ-10']),
+            'v2_HQ-10_reasons': dict(Counter(' '.join(p.split(' ')[:3]) for r in rows for p in r['v2_why']['V2-HQ-10'].split('; ') if p)),
+            'totals': {k: sum(r['v2_metrics'].get(k, 0) for r in rows) for k in tot_keys},
+            'thresholds': T2, 'intent_reference': INTENT_REFERENCE,
+            'note': 'v1 statuses are unchanged and remain in force. v2 never clears a v1 flag (clears_v1 is false for every case).'}
     write_json(out / 'V2_CASES.json', {'summary': summ, 'cases': rows})
     print(json.dumps(summ, indent=1))
     return 0

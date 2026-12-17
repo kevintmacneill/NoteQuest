@@ -8,8 +8,8 @@ see with the lossless runtime. Offline planes (original layers) are used to attr
 For every 36 medium-brown case this reports, for C-01 as proposed (radius 2):
   opening regression: each newly counted opening pixel's counting cause (from hq_c01_diagnose) and what
     the pixel IS in the reference render, by hq_v2.attribute: edge anti-aliasing or a pocket tip
-    (measurement artifact), open exterior background, intended negative space, or an artwork gap (slit,
-    inlet, partial cover). reference_nature_of_new_px keeps the coarser first-pass split.
+    (measurement artifact), open exterior background, an intent-required wide opening or pocket tip
+    (geometry cannot say whether it is drawn), or an artwork gap (slit, inlet, partial cover). reference_nature_of_new_px keeps the coarser first-pass split.
   registration: whether shifting the hair layers by up to 3 px (on the original layers) removes the
     interior gaps near the regression without pushing hair onto the protected eye/brow cores; a shift
     that removes >= 60 % of them with no extra eye/brow cover marks the case "registration suspect".
@@ -20,8 +20,10 @@ For every 36 medium-brown case this reports, for C-01 as proposed (radius 2):
     (growth caused by the correction) / inside a pre-existing interior gap / other.
   background energy: sum of (1 - alpha) over a FIXED pixel set (baseline seam | C-01 seam | both
     openings), before and after, so masks that move with the candidate cannot change the total.
-Each case gets one primary cause: measurement_artifact, artwork_gap, registration, alpha_contamination
-(or a combination), with the evidence values. Crops: fixed coordinates, reference vs C-01, on white,
+Each case gets causes from: measurement_artifact, artwork_gap, intent_required, registration_suspect(whole-
+layer shift), alpha_contamination_candidate, with the evidence values. Limits: the registration test is a
+whole-layer translation only (local contour mismatch, rotation, scale, pose warp and front/back placement are
+not tested), and colour proximity makes a contamination CANDIDATE, not proof. Crops: fixed coordinates, reference vs C-01, on white,
 black, magenta and checker, 8x, plus the front layer alone and a class overlay.
 
     python3 -I tools/hair-qa/hq_c01_cases.py --ref <hq_browser out dir> --out <dir>
@@ -61,10 +63,11 @@ def classes(C):
 def attribute(C, hair_solid, plate_solid):
     """hq_v2.attribute, under the names this report uses for causes."""
     A = attribute_v2(C, hair_solid, plate_solid)
-    return {'measurement_artifact_edge_aa': A['edge_aa'], 'measurement_artifact_pocket_tip': A['pocket_tip'],
-            'artwork_gap_inlet': A['inlet'], 'natural_negative_space': A['negative_space'], 'artwork_gap_slit': A['slit'],
-            'artwork_partial_cover': A['interior_partial'] & (C < 0.9), 'solid': (C >= 0.9) & ~A['edge_aa'],
-            'exterior': A['exterior']}
+    return {'measurement_artifact_outline_aa': A['outline_aa'], 'intent_required_opening_edge_aa': A['opening_edge_aa'],
+            'intent_required_pocket_tip': A['pocket_tip'], 'artwork_gap_inlet': A['inlet'],
+            'intent_required_wide_opening': A['wide_opening'], 'artwork_gap_slit': A['slit'],
+            'artwork_partial_cover': A['interior_partial'] & (C < 0.9),
+            'solid': (C >= 0.9) & ~A['outline_aa'] & ~A['opening_edge_aa'], 'exterior': A['exterior']}
 
 
 def composite(layers):
@@ -170,12 +173,12 @@ def main(argv=None):
             causes.append('measurement_artifact')
         if per_px['artwork_gap_slit'] + per_px['artwork_gap_inlet'] + per_px['artwork_partial_cover'] >= 3:
             causes.append('artwork_gap')
-        if per_px['natural_negative_space']:
-            causes.append('natural_negative_space')
+        if per_px['intent_required_wide_opening'] + per_px['intent_required_pocket_tip'] + per_px['intent_required_opening_edge_aa']:
+            causes.append('intent_required')
         if reg_suspect:
-            causes.append('registration_suspect')
+            causes.append('registration_suspect(whole-layer shift)')
         if contam.sum() >= 3 and contam_frac >= 0.25:
-            causes.append('alpha_contamination')
+            causes.append('alpha_contamination_candidate')
         row = {'id': c['id'], 'opening_px_before': r0['opening_px'], 'opening_px_after': r1['opening_px'],
                'opening_regression': r1['opening_px'] > r0['opening_px'],
                'new_opening_px': int(new.sum()), 'counting_cause': {kk: int(v.sum()) for kk, v in cause.items()},
@@ -202,10 +205,10 @@ def main(argv=None):
                 tiles.append(label(zoom(to_img(flatten(p1['comp'], BACKGROUNDS[bg])), box, 8), f'C-01 {bg}'))
             tiles.append(label(zoom(to_img(flatten(F, BACKGROUNDS['checker'])), box, 8), 'front layer only'))
             ov = flatten(R, BACKGROUNDS['magenta']).copy()
-            for nm, col in (('measurement_artifact_edge_aa', (0, 1, 1)), ('artwork_gap_slit', (1, 0, 0)), ('artwork_partial_cover', (1, 1, 0)), ('artwork_gap_inlet', (1, 0, 0)), ('measurement_artifact_pocket_tip', (1, 1, 1)), ('natural_negative_space', (0, 0, 1))):
+            for nm, col in (('measurement_artifact_outline_aa', (0, 1, 1)), ('artwork_gap_slit', (1, 0, 0)), ('artwork_partial_cover', (1, 1, 0)), ('artwork_gap_inlet', (1, 0, 0)), ('intent_required_pocket_tip', (1, 1, 1)), ('intent_required_wide_opening', (0, 0, 1)), ('intent_required_opening_edge_aa', (0.5, 0.5, 1))):
                 ov[new & attr[nm]] = col
             ov[contam] = (0, 1, 0); ov[grew & ~outline] = (1, 0.5, 0)
-            tiles.append(label(zoom(to_img(ov), box, 8), 'cyan edge-AA, white pocket tip, blue intended, red slit, yellow partial, green contam, orange growth'))
+            tiles.append(label(zoom(to_img(ov), box, 8), 'cyan outline AA, red slit/inlet, yellow partial, white/blue intent-required, green contam cand., orange growth'))
             W = tiles[0].width; H = tiles[0].height
             im = Image.new('RGB', (W * 2, H * 5), 'white')
             for i, t in enumerate(tiles):
@@ -214,8 +217,8 @@ def main(argv=None):
             row['crop_box'] = box
     regr = [r for r in rows if r['opening_regression']]
     summ = {'cases': len(rows), 'opening_regressions': len(regr),
-            'cases_by_cause': {k: sum(k in r['causes'] for r in regr) for k in ('measurement_artifact', 'artwork_gap', 'natural_negative_space', 'registration_suspect', 'alpha_contamination')},
-            'new_px_attribution': {k: sum(r['new_px_attribution'][k] for r in rows) for k in ('measurement_artifact_edge_aa', 'measurement_artifact_pocket_tip', 'artwork_gap_inlet', 'natural_negative_space', 'artwork_gap_slit', 'artwork_partial_cover', 'solid', 'exterior')},
+            'cases_by_cause': {k: sum(k in r['causes'] for r in regr) for k in ('measurement_artifact', 'artwork_gap', 'intent_required', 'registration_suspect(whole-layer shift)', 'alpha_contamination_candidate')},
+            'new_px_attribution': {k: sum(r['new_px_attribution'][k] for r in rows) for k in ('measurement_artifact_outline_aa', 'intent_required_opening_edge_aa', 'intent_required_pocket_tip', 'artwork_gap_inlet', 'intent_required_wide_opening', 'artwork_gap_slit', 'artwork_partial_cover', 'solid', 'exterior')},
             'new_px_nature': {k: sum(r['reference_nature_of_new_px'][k] for r in rows) for k in ('outline_aa', 'interior_gap', 'interior_partial', 'interior_solid', 'open_background')},
             'alpha_same_on_new_px_all_cases': all(r['alpha_before_equals_after_on_new_px'] for r in rows),
             'silhouette': {k: sum(r['silhouette'][k] for r in rows) for k in ('added_px', 'outside_outline', 'in_interior_gap', 'other_inside_outline')},
