@@ -16,6 +16,7 @@ Automated triage for the 288 published hairstyle combinations (12 styles × 3 po
 | `hq_c01_diagnose.py`, `hq_c01_cases.py` | C-01 regression attribution against a reference render (registration shift, alpha contamination, silhouette split, background energy) |
 | `hq_v2.py`, `hq_v2_controls.py`, `hq_v2_held.py` | v2 boundary attribution and edge fuzz beside v1; explicit-oracle controls; fixed-coordinate crop sheets for HELD cases |
 | `hq_proto_d03.py` | D-03 near-ear correction PROTOTYPE: builds a local hair patch as a new back layer in an output folder (never in `assets/`), with before/after QA and comparison sheets; `--site` wires it into a private copy of the site for the browser compositor |
+| `hq_proto_d03_r2.py`, `proto_d03_sites_r2.json` | D-03 walk prototypes r2: per-case repair sites (gap or contact seam) chosen by inspection, masks derived per site from that look's own art; patches never form the outline; anatomical crops centred on visible hair/skin junctions (hairline, eyebrows, temples, ear, jaw, chin, neck, nape, collar) |
 | `plate_landmarks_v1.json` | hand-calibrated ear boxes on the six skin plates |
 
 v2 is fail-safe triage. A v2 PASS under a threshold is thresholded triage, never intent clearance: it does not clear a v1 flag, approve a case or say a shape is intended (`clears_v1` is always false). A v1 FAIL with a v2 PASS is HELD until a person adjudicates it.
