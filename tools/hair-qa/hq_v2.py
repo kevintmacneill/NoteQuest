@@ -29,7 +29,8 @@ V2-BOUNDARY: FAIL if any region holds >= 4 defect px (v1's visible-seam count); 
 region holds >= 4 intent-required px; else PASS. Regions: ears, temples, forehead, jaw sides, crown, nape,
 collar, plus everything else in the zone ('other').
 
-Edge fuzz, measured on the front layer AND on the visible part of the back layer (straight colour):
+Edge fuzz, measured on the front layer AND on the back layer's own alpha where the back layer shows
+(visible alpha > 0.02; occlusion is not faintness) (straight colour):
   faint_falloff     0.02 < a < 0.25 reachable from solid hair through a > 0.02 within 4 px (reported)
   speck             a reachable faint pixel over background, >= 2 px off the solid hair, more than 0.03 more
                     opaque than every neighbour nearer the hair (a natural falloff only fades outward)
@@ -103,8 +104,12 @@ def geodesic_reach(seed, allowed, steps):
     return r
 
 
-def fuzz(rgb, a, lm, Cp):
-    """Edge-fuzz planes for one layer: straight colour rgb, effective alpha a."""
+def fuzz(rgb, a, lm, Cp, vis_a=None):
+    """Edge-fuzz planes for one layer: straight colour rgb, the layer's OWN alpha a. vis_a, if given, is the
+    layer's visible alpha after occlusion: planes are kept only where it exceeds 0.02, and the fringe's
+    premultiplied visibility uses it. (Measuring a back layer on its visible alpha would
+    read occlusion by the plates or the front hair as faintness: an opaque back pixel half-hidden behind the
+    ear's anti-aliased rim is not haze.)"""
     solid = a >= SOLID
     faint = (a > EPS) & (a < 0.25)
     reach = geodesic_reach(solid, a > EPS, T2['falloff_px'])
@@ -139,10 +144,13 @@ def fuzz(rgb, a, lm, Cp):
             na = pad_a[1 + dy:1 + dy + H, 1 + dx:1 + dx + W]; nd = pad_d[1 + dy:1 + dy + H, 1 + dx:1 + dx + W]
             inner_max = np.maximum(inner_max, np.where(nd < d, na, 0))
     speck = faint & reach & ~solid & (d >= 2) & (Cp < 0.5) & (a > inner_max + T2['speck_step'])
-    return {'falloff': faint & reach & ~solid & ~speck, 'speck': speck, 'detached': faint & ~reach,
-            'fringe_vis': fr & (dL > 20) & (a * dL > T2['fringe_premult_dL']),
-            'matte_cand': skinlike & separable & (dEh > 15),
-            'matte_indistinct': skinlike & ~separable}
+    P = {'falloff': faint & reach & ~solid & ~speck, 'speck': speck, 'detached': faint & ~reach,
+         'fringe_vis': fr & (dL > 20) & ((a if vis_a is None else vis_a) * dL > T2['fringe_premult_dL']),
+         'matte_cand': skinlike & separable & (dEh > 15),
+         'matte_indistinct': skinlike & ~separable}
+    if vis_a is not None:
+        P = {k: v & (vis_a > EPS) for k, v in P.items()}
+    return P
 
 
 def measure_v2(front, back, skin, outfit, M, lm, ref, planes):
@@ -175,7 +183,7 @@ def measure_v2(front, back, skin, outfit, M, lm, ref, planes):
     # edge fuzz on both layers
     layers = {'front': fuzz(front[..., :3], F, lm, ref['Cp'])}
     if back is not None:
-        layers['back'] = fuzz(back[..., :3], planes['back_vis'], lm, ref['Cp'])
+        layers['back'] = fuzz(back[..., :3], back[..., 3], lm, ref['Cp'], vis_a=planes['back_vis'])
     p2 = {'defect': defect, 'intent': intent, 'slit': A['slit'] & zone, 'inlet': A['inlet'] & zone, 'partial': partial, 'attr': A}
     for ln, P in layers.items():
         for k, v in P.items():
