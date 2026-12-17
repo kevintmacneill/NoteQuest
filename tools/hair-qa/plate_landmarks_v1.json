@@ -1,0 +1,14 @@
+{
+ "schema": "nq-hair-qa-plate-landmarks/1",
+ "coordinates": "runtime 512 px canvas; viewer-left = smaller x",
+ "method": "Hand-calibrated by Claude 2026-12-17 from 4x gridded crops of the published skin-2 base plates only (no hair layer opened). Each ear box bounds the visible ear; its inner x edge is where the ear meets the skull/cheek. The ear mask is the plate silhouette inside the ellipse inscribed in the box. Brows, eyes, cranium, neck and collar are detected automatically from the plate (hq_masks.py).",
+ "ears": {
+  "front/boy":  {"l": {"box": [186, 152, 203, 190], "role": "left (viewer)"}, "r": {"box": [308, 152, 326, 190], "role": "right (viewer)"}},
+  "front/girl": {"l": {"box": [190, 165, 211, 200], "role": "left (viewer)"}, "r": {"box": [302, 165, 324, 199], "role": "right (viewer)"}},
+  "wave/boy":   {"l": {"box": [186, 160, 210, 196], "role": "left (viewer)"}, "r": {"box": [302, 142, 320, 180], "role": "right (viewer)"}},
+  "wave/girl":  {"l": {"box": [186, 174, 211, 207], "role": "left (viewer)"}, "r": {"box": [298, 152, 315, 190], "role": "right (viewer)"}},
+  "walk/boy":   {"l": {"box": [196, 163, 229, 199], "role": "near ear (head turned to viewer-right)"}, "r": null},
+  "walk/girl":  {"l": {"box": [199, 173, 229, 207], "role": "near ear (head turned to viewer-right)"}, "r": null}
+ },
+ "far_ear_note": "Walk poses show only the near ear; the far ear is hidden by the turned head, so far-ear tests are NOT_APPLICABLE there."
+}
