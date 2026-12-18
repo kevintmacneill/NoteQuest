@@ -1,5 +1,5 @@
 {
- "_doc": "front-layer batch f1: localized front hair corrections (private prototypes; picture-first review) | f2 revision: see per-case why. | C2: F2 recipes + Buns/Bob/Braids wave far-temple follow-ups + colour-specific D-07 dered on every look; applied to all eight colours via hq_proto_front.py --spec-case <brown id> (alpha-identical looks only). | C3: localized refinements after the C2 review (see per-op why); C2 ops kept unchanged and in order; ops with a `colours` list run only for those colours. C3 r2: re-inspection follow-ups: Curly walk sideburn tips broadened (sawtooth regression) + light-colour shading lift (new 'tone' op, colours-restricted); Curly wave lower speck; Wavy wave fringe-dot ring; the Buzz walk crown 'nub' dematte op removed (it changed 25 px without a visible effect: the raised crown plateau is opaque art in a light highlight tone, so its status is UNRESOLVED rather than repaired). Also r2: Spiky front faint brow-tail fleck; Long wave collar-corner pinhole. Also r2: Curly walk temple slit fill colour (despeckle). | C4 (c4): localized artwork redraws of the 64 open inspection sites (SITES_C4.json), appended per look after the unchanged C3 ops; new ops occlude/transplant/behind_plates/shield_remove_only (see hq_proto_front.py). Proposed new art; intent UNRESOLVED. C4 r2: fixes for the C3->C4 automated regressions found in the first full C4 build (ponytail wave hairline scallop; wavy front and bob walk neck tucks behind the plates; long front and short wave light-colour edge passes); op names start 'C4 r2'. C4 r3: short wave light-colour temple column (despeckle with min_alpha).",
+ "_doc": "front-layer batch f1: localized front hair corrections (private prototypes; picture-first review) | f2 revision: see per-case why. | C2: F2 recipes + Buns/Bob/Braids wave far-temple follow-ups + colour-specific D-07 dered on every look; applied to all eight colours via hq_proto_front.py --spec-case <brown id> (alpha-identical looks only). | C3: localized refinements after the C2 review (see per-op why); C2 ops kept unchanged and in order; ops with a `colours` list run only for those colours. C3 r2: re-inspection follow-ups: Curly walk sideburn tips broadened (sawtooth regression) + light-colour shading lift (new 'tone' op, colours-restricted); Curly wave lower speck; Wavy wave fringe-dot ring; the Buzz walk crown 'nub' dematte op removed (it changed 25 px without a visible effect: the raised crown plateau is opaque art in a light highlight tone, so its status is UNRESOLVED rather than repaired). Also r2: Spiky front faint brow-tail fleck; Long wave collar-corner pinhole. Also r2: Curly walk temple slit fill colour (despeckle). | C4 (c4): localized artwork redraws of the 64 open inspection sites (SITES_C4.json), appended per look after the unchanged C3 ops; new ops occlude/transplant/behind_plates/shield_remove_only (see hq_proto_front.py). Proposed new art; intent UNRESOLVED. C4 r2: fixes for the C3->C4 automated regressions found in the first full C4 build (ponytail wave hairline scallop; wavy front and bob walk neck tucks behind the plates; long front and short wave light-colour edge passes); op names start 'C4 r2'. C4 r3: short wave light-colour temple column (despeckle with min_alpha). C4 r3: second redraw round after the full C4 inspection (jaw/neck: wavy + spiky; braids ear + bob walk; ponytail/long neck and ear; light-colour stubble haze and fuzzy edges); r3 op names start 'C4 r3'; replaced C4 ops are listed in the package (sites/r3_reports).",
  "cases": {
   "boy/boy-wavy/front/hc-brown": {
    "ops": [
@@ -206,7 +206,7 @@
     },
     {
      "op": "contour",
-     "name": "C4 S03 jaw-length hanging locks (L)",
+     "name": "C4 r3 front-S03 hair hangs from behind the ear, thinning toward the chin (L): new outline",
      "box": [
       188,
       176,
@@ -215,193 +215,315 @@
      ],
      "keep_polygon": [
       [
-       204,
+       188,
        176
       ],
       [
-       252,
-       176
-      ],
-      [
-       252,
-       205.5
-      ],
-      [
-       245,
-       206.5
-      ],
-      [
-       241.5,
-       208.5
-      ],
-      [
-       238,
-       209.5
-      ],
-      [
-       235.5,
-       207.5
-      ],
-      [
-       232.5,
-       204
-      ],
-      [
-       229.5,
-       204.5
-      ],
-      [
-       226.5,
-       207.5
-      ],
-      [
-       223.5,
-       207.5
-      ],
-      [
-       220.5,
-       202.5
-      ],
-      [
-       217.5,
-       200.5
-      ],
-      [
-       214.5,
-       203.5
-      ],
-      [
-       211.5,
-       203
-      ],
-      [
-       208.5,
-       198
-      ],
-      [
-       205.5,
-       199
-      ],
-      [
-       203.5,
-       200.5
-      ],
-      [
-       202,
-       196.5
+       188,
+       186.2
       ],
       [
        200.6,
-       192
+       186.4
       ],
       [
-       199.6,
-       187.8
+       199.37,
+       188.94
       ],
       [
-       200.5,
-       184.5
-      ]
-     ],
-     "grow_polygon": [
-      [
-       204,
-       176
+       198.39,
+       191.62
       ],
       [
-       252,
-       176
+       197.67,
+       194.42
       ],
       [
-       252,
-       205.5
+       197.21,
+       197.34
       ],
       [
-       245,
-       206.5
+       197.0,
+       200.4
       ],
       [
-       241.5,
-       208.5
+       197.42,
+       200.76
       ],
       [
-       238,
-       209.5
+       197.86,
+       201.04
       ],
       [
-       235.5,
-       207.5
+       198.34,
+       201.24
       ],
       [
-       232.5,
-       204
+       198.86,
+       201.36
       ],
       [
-       229.5,
-       204.5
+       199.4,
+       201.4
       ],
       [
-       226.5,
-       207.5
+       198.81,
+       202.9
       ],
       [
-       223.5,
-       207.5
+       198.63,
+       204.54
       ],
       [
-       220.5,
-       202.5
+       198.87,
+       206.3
       ],
       [
-       217.5,
-       200.5
-      ],
-      [
-       214.5,
-       203.5
-      ],
-      [
-       211.5,
-       203
-      ],
-      [
-       208.5,
-       198
-      ],
-      [
-       205.5,
-       199
-      ],
-      [
-       203.5,
-       200.5
-      ],
-      [
-       202,
-       196.5
+       199.53,
+       208.18
       ],
       [
        200.6,
-       192
+       210.2
       ],
       [
-       199.6,
-       187.8
+       201.78,
+       209.3
       ],
       [
-       200.5,
-       184.5
+       202.78,
+       208.38
+      ],
+      [
+       203.58,
+       207.42
+      ],
+      [
+       204.18,
+       206.42
+      ],
+      [
+       204.6,
+       205.4
+      ],
+      [
+       205.3,
+       206.76
+      ],
+      [
+       206.14,
+       208.12
+      ],
+      [
+       207.1,
+       209.48
+      ],
+      [
+       208.18,
+       210.84
+      ],
+      [
+       209.4,
+       212.2
+      ],
+      [
+       210.22,
+       210.89
+      ],
+      [
+       210.94,
+       209.51
+      ],
+      [
+       211.54,
+       208.07
+      ],
+      [
+       212.02,
+       206.57
+      ],
+      [
+       212.4,
+       205.0
+      ],
+      [
+       212.8,
+       205.51
+      ],
+      [
+       213.2,
+       206.09
+      ],
+      [
+       213.6,
+       206.73
+      ],
+      [
+       214.0,
+       207.43
+      ],
+      [
+       214.4,
+       208.2
+      ],
+      [
+       214.65,
+       207.34
+      ],
+      [
+       214.91,
+       206.5
+      ],
+      [
+       215.19,
+       205.7
+      ],
+      [
+       215.49,
+       204.94
+      ],
+      [
+       215.8,
+       204.2
+      ],
+      [
+       216.41,
+       205.08
+      ],
+      [
+       217.11,
+       205.96
+      ],
+      [
+       217.91,
+       206.84
+      ],
+      [
+       218.81,
+       207.72
+      ],
+      [
+       219.8,
+       208.6
+      ],
+      [
+       220.49,
+       207.53
+      ],
+      [
+       221.11,
+       206.39
+      ],
+      [
+       221.67,
+       205.19
+      ],
+      [
+       222.17,
+       203.93
+      ],
+      [
+       222.6,
+       202.6
+      ],
+      [
+       223.18,
+       203.12
+      ],
+      [
+       223.78,
+       203.72
+      ],
+      [
+       224.42,
+       204.4
+      ],
+      [
+       225.1,
+       205.16
+      ],
+      [
+       225.8,
+       206.0
+      ],
+      [
+       226.34,
+       205.12
+      ],
+      [
+       226.82,
+       204.24
+      ],
+      [
+       227.26,
+       203.36
+      ],
+      [
+       227.66,
+       202.48
+      ],
+      [
+       228.0,
+       201.6
+      ],
+      [
+       228.5,
+       202.18
+      ],
+      [
+       229.02,
+       202.78
+      ],
+      [
+       229.58,
+       203.42
+      ],
+      [
+       230.18,
+       204.1
+      ],
+      [
+       230.8,
+       204.8
+      ],
+      [
+       231.51,
+       204.52
+      ],
+      [
+       232.21,
+       204.16
+      ],
+      [
+       232.89,
+       203.72
+      ],
+      [
+       233.55,
+       203.2
+      ],
+      [
+       234.2,
+       202.6
+      ],
+      [
+       238,
+       200
+      ],
+      [
+       246,
+       194
+      ],
+      [
+       252,
+       190
+      ],
+      [
+       252,
+       176
       ]
      ],
-     "behind_plates": true,
-     "fill_dir": [
-      0,
-      -1
-     ],
-     "src_gap": 2,
-     "rim_px": 2,
-     "rim_shade": 0.86,
-     "why": "C4: redraw the hair seen below the ear beside the neck as jaw-length shaggy locks hanging behind the head: tapered wavy tips at about jaw level replace the sawtooth strip, pockets and pinholes; new hair sits behind the face/neck plates."
+     "why": "C4 r3 (C4 inspection: the strips under the jaw still read as a chin-strap; scalloped edge with vertical-sided teeth, blunt block ends at the neck/collar): the hair seen below the jaw hangs from BEHIND the head, so its lower edge is redrawn as irregular tapered wavy lock tips that hang longest under the ear lobe (~y212) and stay level/rise slightly toward the chin, so the visible band thins from ~22 px under the ear to a tapered end at the jaw/neck corner instead of a uniform strap along the jaw; the straight vertical outer edge below the lobe becomes a slightly bulging lock edge. Replaces the C4 jaw-length lock polygon. This op cuts the old strip to the new outline; the transplant below fills it."
     },
     {
      "op": "occlude",
@@ -416,7 +538,7 @@
     },
     {
      "op": "contour",
-     "name": "C4 S02 jaw-length hanging locks (R)",
+     "name": "C4 r3 front-S02 hair hangs from behind the ear, thinning toward the chin (R): new outline",
      "box": [
       263,
       176,
@@ -425,291 +547,1649 @@
      ],
      "keep_polygon": [
       [
-       314.5,
-       184.5
+       263,
+       176
       ],
       [
-       315.4,
-       187.8
+       327,
+       176
+      ],
+      [
+       327,
+       186.2
       ],
       [
        314.4,
-       192
+       186.2
       ],
       [
-       313.0,
-       196.5
+       315.49,
+       188.36
       ],
       [
-       311.5,
-       200.5
+       316.35,
+       190.68
       ],
       [
-       309.5,
-       199
+       316.99,
+       193.16
       ],
       [
-       306.5,
-       198
+       317.41,
+       195.8
       ],
       [
-       303.5,
-       203
+       317.6,
+       198.6
       ],
       [
-       300.5,
-       203.5
+       317.33,
+       199.11
       ],
       [
-       297.5,
-       200.5
+       316.99,
+       199.53
       ],
       [
-       294.5,
-       202.5
+       316.59,
+       199.85
       ],
       [
-       291.5,
-       207.5
+       316.13,
+       200.07
       ],
       [
-       288.5,
-       207.5
+       315.6,
+       200.2
       ],
       [
-       285.5,
+       316.17,
+       201.98
+      ],
+      [
+       316.27,
+       203.82
+      ],
+      [
+       315.91,
+       205.7
+      ],
+      [
+       315.09,
+       207.62
+      ],
+      [
+       313.8,
+       209.6
+      ],
+      [
+       312.68,
+       208.78
+      ],
+      [
+       311.72,
+       207.9
+      ],
+      [
+       310.92,
+       206.98
+      ],
+      [
+       310.28,
+       206.02
+      ],
+      [
+       309.8,
+       205.0
+      ],
+      [
+       309.26,
+       206.24
+      ],
+      [
+       308.62,
+       207.56
+      ],
+      [
+       307.86,
+       208.96
+      ],
+      [
+       306.98,
+       210.44
+      ],
+      [
+       306.0,
+       212.0
+      ],
+      [
+       305.03,
+       210.78
+      ],
+      [
+       304.21,
+       209.54
+      ],
+      [
+       303.53,
+       208.26
+      ],
+      [
+       302.99,
+       206.94
+      ],
+      [
+       302.6,
+       205.6
+      ],
+      [
+       302.19,
+       206.03
+      ],
+      [
+       301.77,
+       206.53
+      ],
+      [
+       301.33,
+       207.09
+      ],
+      [
+       300.87,
+       207.71
+      ],
+      [
+       300.4,
+       208.4
+      ],
+      [
+       299.87,
+       207.61
+      ],
+      [
+       299.41,
+       206.83
+      ],
+      [
+       299.01,
+       206.07
+      ],
+      [
+       298.67,
+       205.33
+      ],
+      [
+       298.4,
+       204.6
+      ],
+      [
+       297.86,
+       205.34
+      ],
+      [
+       297.22,
+       206.14
+      ],
+      [
+       296.46,
+       206.98
+      ],
+      [
+       295.58,
+       207.86
+      ],
+      [
+       294.6,
+       208.8
+      ],
+      [
+       293.78,
+       207.79
+      ],
+      [
+       293.06,
+       206.69
+      ],
+      [
+       292.46,
+       205.49
+      ],
+      [
+       291.98,
+       204.19
+      ],
+      [
+       291.6,
+       202.8
+      ],
+      [
+       291.1,
+       203.16
+      ],
+      [
+       290.58,
+       203.6
+      ],
+      [
+       290.02,
+       204.12
+      ],
+      [
+       289.42,
+       204.72
+      ],
+      [
+       288.8,
+       205.4
+      ],
+      [
+       288.27,
        204.5
       ],
       [
-       282.5,
-       204
+       287.81,
+       203.58
       ],
       [
-       279.5,
-       207.5
+       287.41,
+       202.62
       ],
       [
-       277.0,
-       209.5
+       287.07,
+       201.62
       ],
       [
-       273.5,
-       208.5
+       286.8,
+       200.6
       ],
       [
-       270.0,
-       206.5
+       286.31,
+       201.03
       ],
       [
-       263.0,
-       205.5
+       285.81,
+       201.53
       ],
       [
-       263.0,
-       176
+       285.29,
+       202.09
       ],
       [
-       311.0,
-       176
-      ]
-     ],
-     "grow_polygon": [
-      [
-       314.5,
-       184.5
+       284.75,
+       202.71
       ],
       [
-       315.4,
-       187.8
+       284.2,
+       203.4
       ],
       [
-       314.4,
-       192
+       283.42,
+       203.12
       ],
       [
-       313.0,
-       196.5
+       282.7,
+       202.76
       ],
       [
-       311.5,
-       200.5
+       282.02,
+       202.32
       ],
       [
-       309.5,
-       199
+       281.38,
+       201.8
       ],
       [
-       306.5,
+       280.8,
+       201.2
+      ],
+      [
+       276,
        198
       ],
       [
-       303.5,
-       203
+       268,
+       192
       ],
       [
-       300.5,
-       203.5
-      ],
-      [
-       297.5,
-       200.5
-      ],
-      [
-       294.5,
-       202.5
-      ],
-      [
-       291.5,
-       207.5
-      ],
-      [
-       288.5,
-       207.5
-      ],
-      [
-       285.5,
-       204.5
-      ],
-      [
-       282.5,
-       204
-      ],
-      [
-       279.5,
-       207.5
-      ],
-      [
-       277.0,
-       209.5
-      ],
-      [
-       273.5,
-       208.5
-      ],
-      [
-       270.0,
-       206.5
-      ],
-      [
-       263.0,
-       205.5
-      ],
-      [
-       263.0,
-       176
-      ],
-      [
-       311.0,
-       176
+       263,
+       188
       ]
      ],
-     "behind_plates": true,
-     "fill_dir": [
-      0,
-      -1
-     ],
-     "src_gap": 2,
-     "rim_px": 2,
-     "rim_shade": 0.86,
-     "why": "C4: redraw the hair seen below the ear beside the neck as jaw-length shaggy locks hanging behind the head: tapered wavy tips at about jaw level replace the sawtooth strip, pockets and pinholes; new hair sits behind the face/neck plates."
+     "why": "C4 r3: as on the left (not a mirror: lock widths and lengths differ); also removes the hard vertical cut where the strip started below the ear lobe. Replaces the C4 jaw-length lock polygon."
     },
     {
-     "op": "contour",
-     "name": "C4 r2 S03 lock behind the neck reaches the shoulder (L)",
+     "op": "transplant",
+     "name": "C4 r3 front-S03 hanging locks: wavy strand texture from this layer (L)",
      "box": [
-      234,
-      204,
-      245,
-      215
+      188,
+      176,
+      252,
+      216
      ],
-     "grow_polygon": [
+     "polygon": [
       [
-       238.5,
-       204.5
+       190,
+       180
       ],
       [
-       244.5,
-       204.5
+       200.0,
+       180
       ],
       [
-       244.5,
-       214.5
+       200.6,
+       186.4
       ],
       [
-       239.5,
-       214.5
+       199.37,
+       188.94
       ],
       [
-       237.2,
+       198.39,
+       191.62
+      ],
+      [
+       197.67,
+       194.42
+      ],
+      [
+       197.21,
+       197.34
+      ],
+      [
+       197.0,
+       200.4
+      ],
+      [
+       197.42,
+       200.76
+      ],
+      [
+       197.86,
+       201.04
+      ],
+      [
+       198.34,
+       201.24
+      ],
+      [
+       198.86,
+       201.36
+      ],
+      [
+       199.4,
+       201.4
+      ],
+      [
+       198.81,
+       202.9
+      ],
+      [
+       198.63,
+       204.54
+      ],
+      [
+       198.87,
+       206.3
+      ],
+      [
+       199.53,
+       208.18
+      ],
+      [
+       200.6,
+       210.2
+      ],
+      [
+       201.78,
+       209.3
+      ],
+      [
+       202.78,
+       208.38
+      ],
+      [
+       203.58,
+       207.42
+      ],
+      [
+       204.18,
+       206.42
+      ],
+      [
+       204.6,
+       205.4
+      ],
+      [
+       205.3,
+       206.76
+      ],
+      [
+       206.14,
+       208.12
+      ],
+      [
+       207.1,
+       209.48
+      ],
+      [
+       208.18,
+       210.84
+      ],
+      [
+       209.4,
        212.2
       ],
       [
-       236.6,
-       209.0
+       210.22,
+       210.89
       ],
       [
-       237.2,
-       206.4
+       210.94,
+       209.51
+      ],
+      [
+       211.54,
+       208.07
+      ],
+      [
+       212.02,
+       206.57
+      ],
+      [
+       212.4,
+       205.0
+      ],
+      [
+       212.8,
+       205.51
+      ],
+      [
+       213.2,
+       206.09
+      ],
+      [
+       213.6,
+       206.73
+      ],
+      [
+       214.0,
+       207.43
+      ],
+      [
+       214.4,
+       208.2
+      ],
+      [
+       214.65,
+       207.34
+      ],
+      [
+       214.91,
+       206.5
+      ],
+      [
+       215.19,
+       205.7
+      ],
+      [
+       215.49,
+       204.94
+      ],
+      [
+       215.8,
+       204.2
+      ],
+      [
+       216.41,
+       205.08
+      ],
+      [
+       217.11,
+       205.96
+      ],
+      [
+       217.91,
+       206.84
+      ],
+      [
+       218.81,
+       207.72
+      ],
+      [
+       219.8,
+       208.6
+      ],
+      [
+       220.49,
+       207.53
+      ],
+      [
+       221.11,
+       206.39
+      ],
+      [
+       221.67,
+       205.19
+      ],
+      [
+       222.17,
+       203.93
+      ],
+      [
+       222.6,
+       202.6
+      ],
+      [
+       223.18,
+       203.12
+      ],
+      [
+       223.78,
+       203.72
+      ],
+      [
+       224.42,
+       204.4
+      ],
+      [
+       225.1,
+       205.16
+      ],
+      [
+       225.8,
+       206.0
+      ],
+      [
+       226.34,
+       205.12
+      ],
+      [
+       226.82,
+       204.24
+      ],
+      [
+       227.26,
+       203.36
+      ],
+      [
+       227.66,
+       202.48
+      ],
+      [
+       228.0,
+       201.6
+      ],
+      [
+       228.5,
+       202.18
+      ],
+      [
+       229.02,
+       202.78
+      ],
+      [
+       229.58,
+       203.42
+      ],
+      [
+       230.18,
+       204.1
+      ],
+      [
+       230.8,
+       204.8
+      ],
+      [
+       231.51,
+       204.52
+      ],
+      [
+       232.21,
+       204.16
+      ],
+      [
+       232.89,
+       203.72
+      ],
+      [
+       233.55,
+       203.2
+      ],
+      [
+       234.2,
+       202.6
+      ],
+      [
+       238,
+       200
+      ],
+      [
+       246,
+       194
+      ],
+      [
+       252,
+       190
+      ],
+      [
+       252,
+       180
       ]
      ],
-     "behind_plates": true,
-     "fill_dir": [
-      0,
-      -1
+     "src_offset": [
+      31,
+      -107
      ],
-     "src_gap": 2,
+     "mode": "replace",
+     "behind_plates": true,
      "rim_px": 1,
-     "rim_shade": 0.85,
-     "why": "C4 r2 (C3->C4 V2-BOUNDARY regression): after the jaw-length redraw the lock tips stop short of the shoulder, leaving a background sliver against the neck's soft edge (reads as a cut-out notch at 4x). Hair hanging behind the neck is drawn down to the shoulder as a tapered lock behind the plates (alpha x (1 - plate)), colour from the lock above; the jaw stays clear."
+     "rim_shade": 0.88,
+     "why": "C4 r3: the redrawn locks are filled in one piece with this layer's own wavy strand texture (copied from solid crown hair with diagonal wavy strands, offset chosen so the whole source is solid hair without deep-shadow pockets), so each colour keeps its own hair and the locks read as wavy hair rather than flat streaks; drawn behind the face/neck plates; lock tips get a 1-px darker rim."
     },
     {
-     "op": "contour",
-     "name": "C4 r2 S02 lock behind the neck reaches the shoulder (R)",
+     "op": "transplant",
+     "name": "C4 r3 front-S02 hanging locks: wavy strand texture from this layer (R)",
      "box": [
-      266,
-      204,
-      278,
-      215
+      263,
+      176,
+      327,
+      216
      ],
-     "grow_polygon": [
+     "polygon": [
       [
-       266.5,
+       263,
+       180
+      ],
+      [
+       313,
+       180
+      ],
+      [
+       314.4,
+       186.2
+      ],
+      [
+       315.49,
+       188.36
+      ],
+      [
+       316.35,
+       190.68
+      ],
+      [
+       316.99,
+       193.16
+      ],
+      [
+       317.41,
+       195.8
+      ],
+      [
+       317.6,
+       198.6
+      ],
+      [
+       317.33,
+       199.11
+      ],
+      [
+       316.99,
+       199.53
+      ],
+      [
+       316.59,
+       199.85
+      ],
+      [
+       316.13,
+       200.07
+      ],
+      [
+       315.6,
+       200.2
+      ],
+      [
+       316.17,
+       201.98
+      ],
+      [
+       316.27,
+       203.82
+      ],
+      [
+       315.91,
+       205.7
+      ],
+      [
+       315.09,
+       207.62
+      ],
+      [
+       313.8,
+       209.6
+      ],
+      [
+       312.68,
+       208.78
+      ],
+      [
+       311.72,
+       207.9
+      ],
+      [
+       310.92,
+       206.98
+      ],
+      [
+       310.28,
+       206.02
+      ],
+      [
+       309.8,
+       205.0
+      ],
+      [
+       309.26,
+       206.24
+      ],
+      [
+       308.62,
+       207.56
+      ],
+      [
+       307.86,
+       208.96
+      ],
+      [
+       306.98,
+       210.44
+      ],
+      [
+       306.0,
+       212.0
+      ],
+      [
+       305.03,
+       210.78
+      ],
+      [
+       304.21,
+       209.54
+      ],
+      [
+       303.53,
+       208.26
+      ],
+      [
+       302.99,
+       206.94
+      ],
+      [
+       302.6,
+       205.6
+      ],
+      [
+       302.19,
+       206.03
+      ],
+      [
+       301.77,
+       206.53
+      ],
+      [
+       301.33,
+       207.09
+      ],
+      [
+       300.87,
+       207.71
+      ],
+      [
+       300.4,
+       208.4
+      ],
+      [
+       299.87,
+       207.61
+      ],
+      [
+       299.41,
+       206.83
+      ],
+      [
+       299.01,
+       206.07
+      ],
+      [
+       298.67,
+       205.33
+      ],
+      [
+       298.4,
+       204.6
+      ],
+      [
+       297.86,
+       205.34
+      ],
+      [
+       297.22,
+       206.14
+      ],
+      [
+       296.46,
+       206.98
+      ],
+      [
+       295.58,
+       207.86
+      ],
+      [
+       294.6,
+       208.8
+      ],
+      [
+       293.78,
+       207.79
+      ],
+      [
+       293.06,
+       206.69
+      ],
+      [
+       292.46,
+       205.49
+      ],
+      [
+       291.98,
+       204.19
+      ],
+      [
+       291.6,
+       202.8
+      ],
+      [
+       291.1,
+       203.16
+      ],
+      [
+       290.58,
+       203.6
+      ],
+      [
+       290.02,
+       204.12
+      ],
+      [
+       289.42,
+       204.72
+      ],
+      [
+       288.8,
+       205.4
+      ],
+      [
+       288.27,
        204.5
       ],
       [
-       273.5,
-       204.5
+       287.81,
+       203.58
       ],
       [
-       275.6,
-       206.4
+       287.41,
+       202.62
       ],
       [
-       276.2,
-       209.5
+       287.07,
+       201.62
       ],
       [
-       275.4,
-       212.4
+       286.8,
+       200.6
       ],
       [
-       273.0,
-       214.5
+       286.31,
+       201.03
       ],
       [
-       266.5,
-       214.5
+       285.81,
+       201.53
+      ],
+      [
+       285.29,
+       202.09
+      ],
+      [
+       284.75,
+       202.71
+      ],
+      [
+       284.2,
+       203.4
+      ],
+      [
+       283.42,
+       203.12
+      ],
+      [
+       282.7,
+       202.76
+      ],
+      [
+       282.02,
+       202.32
+      ],
+      [
+       281.38,
+       201.8
+      ],
+      [
+       280.8,
+       201.2
+      ],
+      [
+       276,
+       198
+      ],
+      [
+       268,
+       192
+      ],
+      [
+       263,
+       188
       ]
      ],
-     "behind_plates": true,
-     "fill_dir": [
-      0,
-      -1
+     "src_offset": [
+      -64,
+      -107
      ],
-     "src_gap": 2,
+     "mode": "replace",
+     "behind_plates": true,
      "rim_px": 1,
-     "rim_shade": 0.85,
-     "why": "C4 r2 (C3->C4 V2-BOUNDARY regression): after the jaw-length redraw the lock tips stop short of the shoulder, leaving a background sliver against the neck's soft edge (reads as a cut-out notch at 4x). Hair hanging behind the neck is drawn down to the shoulder as a tapered lock behind the plates (alpha x (1 - plate)), colour from the lock above; the jaw stays clear."
+     "rim_shade": 0.88,
+     "why": "C4 r3: the redrawn locks are filled in one piece with this layer's own wavy strand texture (copied from solid crown hair with diagonal wavy strands, offset chosen so the whole source is solid hair without deep-shadow pockets), so each colour keeps its own hair and the locks read as wavy hair rather than flat streaks; drawn behind the face/neck plates; lock tips get a 1-px darker rim."
+    },
+    {
+     "op": "tone",
+     "name": "C4 r3 front-S03 hanging locks sit in the shadow behind the head (L)",
+     "box": [
+      190,
+      182,
+      240,
+      216
+     ],
+     "polygon": [
+      [
+       190,
+       180
+      ],
+      [
+       200.0,
+       180
+      ],
+      [
+       200.6,
+       186.4
+      ],
+      [
+       199.37,
+       188.94
+      ],
+      [
+       198.39,
+       191.62
+      ],
+      [
+       197.67,
+       194.42
+      ],
+      [
+       197.21,
+       197.34
+      ],
+      [
+       197.0,
+       200.4
+      ],
+      [
+       197.42,
+       200.76
+      ],
+      [
+       197.86,
+       201.04
+      ],
+      [
+       198.34,
+       201.24
+      ],
+      [
+       198.86,
+       201.36
+      ],
+      [
+       199.4,
+       201.4
+      ],
+      [
+       198.81,
+       202.9
+      ],
+      [
+       198.63,
+       204.54
+      ],
+      [
+       198.87,
+       206.3
+      ],
+      [
+       199.53,
+       208.18
+      ],
+      [
+       200.6,
+       210.2
+      ],
+      [
+       201.78,
+       209.3
+      ],
+      [
+       202.78,
+       208.38
+      ],
+      [
+       203.58,
+       207.42
+      ],
+      [
+       204.18,
+       206.42
+      ],
+      [
+       204.6,
+       205.4
+      ],
+      [
+       205.3,
+       206.76
+      ],
+      [
+       206.14,
+       208.12
+      ],
+      [
+       207.1,
+       209.48
+      ],
+      [
+       208.18,
+       210.84
+      ],
+      [
+       209.4,
+       212.2
+      ],
+      [
+       210.22,
+       210.89
+      ],
+      [
+       210.94,
+       209.51
+      ],
+      [
+       211.54,
+       208.07
+      ],
+      [
+       212.02,
+       206.57
+      ],
+      [
+       212.4,
+       205.0
+      ],
+      [
+       212.8,
+       205.51
+      ],
+      [
+       213.2,
+       206.09
+      ],
+      [
+       213.6,
+       206.73
+      ],
+      [
+       214.0,
+       207.43
+      ],
+      [
+       214.4,
+       208.2
+      ],
+      [
+       214.65,
+       207.34
+      ],
+      [
+       214.91,
+       206.5
+      ],
+      [
+       215.19,
+       205.7
+      ],
+      [
+       215.49,
+       204.94
+      ],
+      [
+       215.8,
+       204.2
+      ],
+      [
+       216.41,
+       205.08
+      ],
+      [
+       217.11,
+       205.96
+      ],
+      [
+       217.91,
+       206.84
+      ],
+      [
+       218.81,
+       207.72
+      ],
+      [
+       219.8,
+       208.6
+      ],
+      [
+       220.49,
+       207.53
+      ],
+      [
+       221.11,
+       206.39
+      ],
+      [
+       221.67,
+       205.19
+      ],
+      [
+       222.17,
+       203.93
+      ],
+      [
+       222.6,
+       202.6
+      ],
+      [
+       223.18,
+       203.12
+      ],
+      [
+       223.78,
+       203.72
+      ],
+      [
+       224.42,
+       204.4
+      ],
+      [
+       225.1,
+       205.16
+      ],
+      [
+       225.8,
+       206.0
+      ],
+      [
+       226.34,
+       205.12
+      ],
+      [
+       226.82,
+       204.24
+      ],
+      [
+       227.26,
+       203.36
+      ],
+      [
+       227.66,
+       202.48
+      ],
+      [
+       228.0,
+       201.6
+      ],
+      [
+       228.5,
+       202.18
+      ],
+      [
+       229.02,
+       202.78
+      ],
+      [
+       229.58,
+       203.42
+      ],
+      [
+       230.18,
+       204.1
+      ],
+      [
+       230.8,
+       204.8
+      ],
+      [
+       231.51,
+       204.52
+      ],
+      [
+       232.21,
+       204.16
+      ],
+      [
+       232.89,
+       203.72
+      ],
+      [
+       233.55,
+       203.2
+      ],
+      [
+       234.2,
+       202.6
+      ],
+      [
+       238,
+       200
+      ],
+      [
+       246,
+       194
+      ],
+      [
+       252,
+       190
+      ],
+      [
+       252,
+       180
+      ]
+     ],
+     "ref_box": [
+      200,
+      150,
+      210,
+      168
+     ],
+     "k": 1.0,
+     "ramp": 3,
+     "why": "C4 r3: the transplanted side-hair texture is lit like the hair over the ear; hair hanging behind the head/jaw is in shadow, so the redrawn locks' mean colour is moved to this layer's own shadowed side hair (inner edge over the ear), texture kept (as dark as the C4 strip was)."
+    },
+    {
+     "op": "tone",
+     "name": "C4 r3 front-S02 hanging locks sit in the shadow behind the head (R)",
+     "box": [
+      272,
+      182,
+      322,
+      216
+     ],
+     "polygon": [
+      [
+       263,
+       180
+      ],
+      [
+       313,
+       180
+      ],
+      [
+       314.4,
+       186.2
+      ],
+      [
+       315.49,
+       188.36
+      ],
+      [
+       316.35,
+       190.68
+      ],
+      [
+       316.99,
+       193.16
+      ],
+      [
+       317.41,
+       195.8
+      ],
+      [
+       317.6,
+       198.6
+      ],
+      [
+       317.33,
+       199.11
+      ],
+      [
+       316.99,
+       199.53
+      ],
+      [
+       316.59,
+       199.85
+      ],
+      [
+       316.13,
+       200.07
+      ],
+      [
+       315.6,
+       200.2
+      ],
+      [
+       316.17,
+       201.98
+      ],
+      [
+       316.27,
+       203.82
+      ],
+      [
+       315.91,
+       205.7
+      ],
+      [
+       315.09,
+       207.62
+      ],
+      [
+       313.8,
+       209.6
+      ],
+      [
+       312.68,
+       208.78
+      ],
+      [
+       311.72,
+       207.9
+      ],
+      [
+       310.92,
+       206.98
+      ],
+      [
+       310.28,
+       206.02
+      ],
+      [
+       309.8,
+       205.0
+      ],
+      [
+       309.26,
+       206.24
+      ],
+      [
+       308.62,
+       207.56
+      ],
+      [
+       307.86,
+       208.96
+      ],
+      [
+       306.98,
+       210.44
+      ],
+      [
+       306.0,
+       212.0
+      ],
+      [
+       305.03,
+       210.78
+      ],
+      [
+       304.21,
+       209.54
+      ],
+      [
+       303.53,
+       208.26
+      ],
+      [
+       302.99,
+       206.94
+      ],
+      [
+       302.6,
+       205.6
+      ],
+      [
+       302.19,
+       206.03
+      ],
+      [
+       301.77,
+       206.53
+      ],
+      [
+       301.33,
+       207.09
+      ],
+      [
+       300.87,
+       207.71
+      ],
+      [
+       300.4,
+       208.4
+      ],
+      [
+       299.87,
+       207.61
+      ],
+      [
+       299.41,
+       206.83
+      ],
+      [
+       299.01,
+       206.07
+      ],
+      [
+       298.67,
+       205.33
+      ],
+      [
+       298.4,
+       204.6
+      ],
+      [
+       297.86,
+       205.34
+      ],
+      [
+       297.22,
+       206.14
+      ],
+      [
+       296.46,
+       206.98
+      ],
+      [
+       295.58,
+       207.86
+      ],
+      [
+       294.6,
+       208.8
+      ],
+      [
+       293.78,
+       207.79
+      ],
+      [
+       293.06,
+       206.69
+      ],
+      [
+       292.46,
+       205.49
+      ],
+      [
+       291.98,
+       204.19
+      ],
+      [
+       291.6,
+       202.8
+      ],
+      [
+       291.1,
+       203.16
+      ],
+      [
+       290.58,
+       203.6
+      ],
+      [
+       290.02,
+       204.12
+      ],
+      [
+       289.42,
+       204.72
+      ],
+      [
+       288.8,
+       205.4
+      ],
+      [
+       288.27,
+       204.5
+      ],
+      [
+       287.81,
+       203.58
+      ],
+      [
+       287.41,
+       202.62
+      ],
+      [
+       287.07,
+       201.62
+      ],
+      [
+       286.8,
+       200.6
+      ],
+      [
+       286.31,
+       201.03
+      ],
+      [
+       285.81,
+       201.53
+      ],
+      [
+       285.29,
+       202.09
+      ],
+      [
+       284.75,
+       202.71
+      ],
+      [
+       284.2,
+       203.4
+      ],
+      [
+       283.42,
+       203.12
+      ],
+      [
+       282.7,
+       202.76
+      ],
+      [
+       282.02,
+       202.32
+      ],
+      [
+       281.38,
+       201.8
+      ],
+      [
+       280.8,
+       201.2
+      ],
+      [
+       276,
+       198
+      ],
+      [
+       268,
+       192
+      ],
+      [
+       263,
+       188
+      ]
+     ],
+     "ref_box": [
+      200,
+      150,
+      210,
+      168
+     ],
+     "k": 1.0,
+     "ramp": 3,
+     "why": "C4 r3: same on the right (same shadow reference so both sides match)."
+    },
+    {
+     "op": "seal",
+     "name": "C4 r3 front-seam hair/jaw contact seam (L)",
+     "box": [
+      194,
+      182,
+      242,
+      210
+     ],
+     "min_under": 0.05,
+     "span": 3,
+     "why": "C4 r3 (C4 inspection: thin semi-transparent seam along the upper edge of the redrawn hair where it meets the jaw/ear-lobe skin): hair behind the plates keeps alpha x (1-plate) under the plate's anti-aliased rim; the smallest front alpha that makes the contact opaque is restored there (between opaque content only)."
+    },
+    {
+     "op": "seal",
+     "name": "C4 r3 front-seam hair/jaw contact seam (R)",
+     "box": [
+      270,
+      182,
+      320,
+      210
+     ],
+     "min_under": 0.05,
+     "span": 3,
+     "why": "C4 r3: same contact seam on the right."
     }
    ]
   },
@@ -1842,6 +3322,501 @@
       ]
      ],
      "why": "C4 review: temple hair at the left brow tail was see-through (brow/skin specks inside the hair). Redrawn as solid hair with this layer's own strand texture from 9 px further out, new smooth temple edge; the brow emerges from under it (brow core shielded)."
+    },
+    {
+     "op": "transplant",
+     "name": "C4 r3 S02 lowest lock redrawn with braid texture",
+     "box": [
+      190,
+      146,
+      213,
+      179
+     ],
+     "polygon": [
+      [
+       191.0,
+       163.5
+      ],
+      [
+       196,
+       160.5
+      ],
+      [
+       201,
+       157
+      ],
+      [
+       205,
+       154
+      ],
+      [
+       210.0,
+       150.8
+      ],
+      [
+       210.0,
+       163.6
+      ],
+      [
+       210.6,
+       164.2
+      ],
+      [
+       211.2,
+       166
+      ],
+      [
+       211.1,
+       169
+      ],
+      [
+       210.5,
+       172
+      ],
+      [
+       209.5,
+       175
+      ],
+      [
+       208.5,
+       177.4
+      ],
+      [
+       207.4,
+       175.4
+      ],
+      [
+       206.2,
+       172.6
+      ],
+      [
+       205.2,
+       171.2
+      ],
+      [
+       203,
+       171.5
+      ],
+      [
+       199,
+       172
+      ],
+      [
+       196,
+       173
+      ],
+      [
+       194,
+       174.5
+      ],
+      [
+       192.5,
+       176.5
+      ],
+      [
+       191.6,
+       178
+      ],
+      [
+       191.6,
+       170
+      ],
+      [
+       191.8,
+       165.5
+      ]
+     ],
+     "src_offset": [
+      2,
+      -15
+     ],
+     "mode": "replace",
+     "why": "C4 r3 (inspector: hair over the ear top ends in a hard cut and the lowest lock reads see-through in blonde/platinum, flat grey-pink with an ear-like dark curve). The lowest braid lock above the ear (below the lock boundary diagonal, left of the eye corner) is redrawn with this layer's own braid texture one lock further up (offset +2,-15 along the braid), so every colour gets its own lit strands instead of the muddy shadow; region kept clear of the eye/brow shield; its lower part over the ear is then tucked behind the ear by the occlude op."
+    },
+    {
+     "op": "transplant",
+     "name": "C4 r3 S02 lowest lock texture blended into the lock above",
+     "box": [
+      190,
+      146,
+      213,
+      179
+     ],
+     "polygon": [
+      [
+       191.0,
+       162.0
+      ],
+      [
+       196,
+       159.0
+      ],
+      [
+       201,
+       155.5
+      ],
+      [
+       205,
+       152.5
+      ],
+      [
+       210.0,
+       149.4
+      ],
+      [
+       210.0,
+       163.6
+      ],
+      [
+       210.6,
+       164.2
+      ],
+      [
+       211.2,
+       166
+      ],
+      [
+       211.1,
+       169
+      ],
+      [
+       210.5,
+       172
+      ],
+      [
+       209.5,
+       175
+      ],
+      [
+       208.5,
+       177.4
+      ],
+      [
+       207.4,
+       175.4
+      ],
+      [
+       206.2,
+       172.6
+      ],
+      [
+       205.2,
+       171.2
+      ],
+      [
+       203,
+       171.5
+      ],
+      [
+       199,
+       172
+      ],
+      [
+       196,
+       173
+      ],
+      [
+       194,
+       174.5
+      ],
+      [
+       192.5,
+       176.5
+      ],
+      [
+       191.6,
+       178
+      ],
+      [
+       191.6,
+       170
+      ],
+      [
+       191.8,
+       165.5
+      ]
+     ],
+     "src_offset": [
+      2,
+      -15
+     ],
+     "mode": "under",
+     "why": "C4 r3: same texture added behind the 1.2-px band along the lock boundary so the boundary has no half-transparent seam line (mode under: the lock above stays in front)."
+    },
+    {
+     "op": "contour",
+     "name": "C4 r3 S02 lowest lock front edge beside the eye",
+     "box": [
+      203,
+      160,
+      213,
+      179
+     ],
+     "grow_polygon": [
+      [
+       191.0,
+       163.5
+      ],
+      [
+       196,
+       160.5
+      ],
+      [
+       201,
+       157
+      ],
+      [
+       205,
+       154
+      ],
+      [
+       210.0,
+       150.8
+      ],
+      [
+       210.0,
+       163.6
+      ],
+      [
+       210.6,
+       164.2
+      ],
+      [
+       211.2,
+       166
+      ],
+      [
+       211.1,
+       169
+      ],
+      [
+       210.5,
+       172
+      ],
+      [
+       209.5,
+       175
+      ],
+      [
+       208.5,
+       177.4
+      ],
+      [
+       207.4,
+       175.4
+      ],
+      [
+       206.2,
+       172.6
+      ],
+      [
+       205.2,
+       171.2
+      ],
+      [
+       203,
+       171.5
+      ],
+      [
+       199,
+       172
+      ],
+      [
+       196,
+       173
+      ],
+      [
+       194,
+       174.5
+      ],
+      [
+       192.5,
+       176.5
+      ],
+      [
+       191.6,
+       178
+      ],
+      [
+       191.6,
+       170
+      ],
+      [
+       191.8,
+       165.5
+      ]
+     ],
+     "fill_dir": [
+      -1,
+      0
+     ],
+     "src_gap": 1,
+     "rim_px": 1.2,
+     "rim_shade": 0.82,
+     "why": "C4 r3: the lock's front edge between ear crease and eye corner was a 2-px translucent strip (alpha ~0.75/0.15, x210-211) reading as a line along the ear/cheek boundary in light colours; redrawn as a crisp opaque edge ending in a tapered lock tip into the ear/cheek crease, colour carried from the lock, tip darkened."
+    },
+    {
+     "op": "occlude",
+     "name": "C4 r3 S02 hair tucked behind the ear",
+     "box": [
+      186,
+      166,
+      206,
+      179
+     ],
+     "polygon": [
+      [
+       186,
+       166.5
+      ],
+      [
+       203,
+       166.5
+      ],
+      [
+       204.5,
+       168
+      ],
+      [
+       205.5,
+       171
+      ],
+      [
+       205.5,
+       179
+      ],
+      [
+       186,
+       179
+      ]
+     ],
+     "why": "C4 r3: hair over the ear top now sits BEHIND the ear (front alpha x (1 - plate alpha) over the ear only, not over the temple/cheek): the ear's own outline is the hair's lower edge, so there is no hard cut across the ear and nothing of the ear shows through hair."
+    },
+    {
+     "op": "seal",
+     "name": "C4 r3 S02 ear-top contact seal",
+     "box": [
+      189,
+      164,
+      207,
+      180
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.05,
+     "min_under": 0.1,
+     "why": "C4 r3: where the tucked hair meets the ear's anti-aliased rim the hair gets the smallest alpha that makes the contact opaque (no background seam between hair and ear top)."
+    },
+    {
+     "op": "despeckle",
+     "name": "C4 r3 S02 bright fleck in the redrawn lock",
+     "box": [
+      205,
+      150,
+      209,
+      154
+     ],
+     "thr": 0.12,
+     "why": "C4 r3: one orange/light fleck carried into the redrawn lock from the source texture takes its 5x5 hair median. Not applied to black (no fleck there).",
+     "colours": [
+      "hc-darkbrown",
+      "hc-brown",
+      "hc-lightbrown",
+      "hc-auburn",
+      "hc-ginger",
+      "hc-blonde",
+      "hc-platinum"
+     ]
+    },
+    {
+     "op": "contour",
+     "name": "C4 r3 S02 lock edge shading at the outer silhouette above the ear",
+     "box": [
+      189,
+      160,
+      194,
+      179
+     ],
+     "rim_px": 1.0,
+     "rim_shade": 0.8,
+     "why": "C4 r3: the redrawn lock's outer silhouette pixels above the ear carried a light pinkish rim from the source edge (light specks on white); last px shaded like the other lock edges."
+    },
+    {
+     "op": "contour",
+     "name": "C4 r3 S02 rounded braid start under the ear lobe",
+     "box": [
+      196,
+      193,
+      205,
+      207
+     ],
+     "keep_polygon": [
+      [
+       203.5,
+       185
+      ],
+      [
+       240,
+       185
+      ],
+      [
+       240,
+       215
+      ],
+      [
+       180,
+       215
+      ],
+      [
+       180,
+       206.5
+      ],
+      [
+       198.8,
+       206.5
+      ],
+      [
+       199.1,
+       203.5
+      ],
+      [
+       199.5,
+       201.6
+      ],
+      [
+       200.2,
+       200.0
+      ],
+      [
+       201.2,
+       198.6
+      ],
+      [
+       202.4,
+       197.6
+      ],
+      [
+       203.5,
+       196.8
+      ]
+     ],
+     "rim_px": 1.2,
+     "rim_shade": 0.8,
+     "why": "C4 r3 (inspector: braid top under the lobe starts with a flat edge and a square top-left corner with a spike at x~200). The braid's top-left corner is cut to a rounded shoulder (radius ~4 px) emerging from behind the lobe, edge darkened as the braid passes into the ear's shadow."
+    },
+    {
+     "op": "pinholes",
+     "name": "C4 r3 S01 skin fleck above the left brow tail",
+     "box": [
+      219,
+      135,
+      223,
+      140
+     ],
+     "thr": 0.5,
+     "max_px": 2,
+     "why": "C4 r3 (new in C4: 1-2 px skin fleck above the brow tail at ~221,137): the two enclosed see-through hair pixels left by the brow-tail redraw take the colour and alpha of the surrounding hair; brow shield untouched."
     }
    ],
    "why_c4": "C3 entry kept verbatim; C4 ops appended (named C4 <site>)"
@@ -2235,7 +4210,7 @@
     },
     {
      "op": "contour",
-     "name": "C4 girl_girl-braids_wave__S01 crisp solid front edge of the temple lock",
+     "name": "C4 r3 S01 temple lock front edge, smooth diagonal at the brow tail",
      "box": [
       198,
       139,
@@ -2248,28 +4223,52 @@
        136
       ],
       [
-       214,
+       214.6,
        136
       ],
       [
-       212.0,
+       213.4,
+       138
+      ],
+      [
+       212.2,
        140
       ],
       [
-       209.5,
-       143
+       210.7,
+       142
       ],
       [
-       206.6,
-       145
+       209.3,
+       143.6
       ],
       [
-       206.0,
+       208.1,
+       145.1
+      ],
+      [
+       207.1,
+       146.6
+      ],
+      [
+       206.4,
+       148.2
+      ],
+      [
+       205.8,
        150
       ],
       [
-       204.2,
+       205.2,
+       152.5
+      ],
+      [
+       204.5,
        155
+      ],
+      [
+       203.9,
+       157.5
       ],
       [
        203.4,
@@ -2306,28 +4305,48 @@
        139
       ],
       [
-       212.0,
+       212.2,
        139
       ],
       [
-       212.0,
+       212.2,
        140
       ],
       [
-       209.5,
-       143
+       210.7,
+       142
       ],
       [
-       206.6,
-       145
+       209.3,
+       143.6
       ],
       [
-       206.0,
+       208.1,
+       145.1
+      ],
+      [
+       207.1,
+       146.6
+      ],
+      [
+       206.4,
+       148.2
+      ],
+      [
+       205.8,
        150
       ],
       [
-       204.2,
+       205.2,
+       152.5
+      ],
+      [
+       204.5,
        155
+      ],
+      [
+       203.9,
+       157.5
       ],
       [
        203.4,
@@ -2359,7 +4378,7 @@
       0
      ],
      "src_gap": 2,
-     "why": "C4 review: the hair lock between ear and cheek had a 2-3 px semi-transparent front edge that reads as a translucent grey veil in light colours. Edge redrawn on its own course as a solid lock with a 1-px anti-aliased rim; colour carried in from the lock."
+     "why": "C4 r3 replaces 'C4 girl_girl-braids_wave__S01 crisp solid front edge of the temple lock' (new in C4: its polygon corner at (206.6,145) cut a square notch - short ledge then a vertical drop at x~206, y144-158 - where C3 had a smooth diagonal along the brow tail). Same op (cut + grow, colour from the lock), with the edge following the C3 0.5-alpha contour (~0.3 px inside, so still crisp and solid): a smooth diagonal along the brow tail that eases into the vertical lock edge; below y160 unchanged."
     },
     {
      "op": "contour",
@@ -2526,6 +4545,63 @@
       "hc-darkbrown"
      ],
      "why": "C4 review: in black/darkbrown the outermost opaque column of the hair beside the ear is a light bluish-grey highlight that reads as specks/halo on black; shaded toward the lock-edge tone (alpha unchanged), dark colours only."
+    },
+    {
+     "op": "occlude",
+     "name": "C4 r3 S01 hair tucked behind the ear",
+     "box": [
+      183,
+      176,
+      202,
+      187
+     ],
+     "polygon": [
+      [
+       183,
+       176.5
+      ],
+      [
+       197,
+       176.5
+      ],
+      [
+       199.5,
+       177.5
+      ],
+      [
+       201,
+       179
+      ],
+      [
+       201.5,
+       183
+      ],
+      [
+       201.5,
+       187
+      ],
+      [
+       183,
+       187
+      ]
+     ],
+     "why": "C4 r3 (inspector: hard, nearly straight edge over the ear top, semi-transparent pinkish band in lightbrown/blonde/platinum): hair over the ear top now sits BEHIND the ear (front alpha x (1 - plate alpha), ear only, not the cheek), so the ear's own outline is the hair's lower edge; no band over the ear."
+    },
+    {
+     "op": "seal",
+     "name": "C4 r3 S01 ear-top contact seal",
+     "box": [
+      186,
+      173,
+      203,
+      186
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.05,
+     "min_under": 0.1,
+     "why": "C4 r3: tucked hair meeting the ear's soft rim gets the smallest alpha that makes the contact opaque (no seam)."
     }
    ],
    "why_c4": "C3 entry kept verbatim; C4 ops appended (named C4 <site>)"
@@ -4200,6 +6276,142 @@
       512
      ],
      "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    },
+    {
+     "op": "contour",
+     "name": "C4 r3 ear: sideburn edge along the ear rim redrawn as a smooth tapered curve",
+     "box": [
+      203,
+      158,
+      230,
+      178
+     ],
+     "keep_polygon": [
+      [
+       196,
+       150
+      ],
+      [
+       240,
+       150
+      ],
+      [
+       240,
+       158
+      ],
+      [
+       228,
+       159
+      ],
+      [
+       226,
+       161
+      ],
+      [
+       224.3,
+       164
+      ],
+      [
+       223.3,
+       166.5
+      ],
+      [
+       222.8,
+       169
+      ],
+      [
+       222.3,
+       171.5
+      ],
+      [
+       221.3,
+       173.8
+      ],
+      [
+       219.8,
+       174.9
+      ],
+      [
+       217.6,
+       174.7
+      ],
+      [
+       215.3,
+       174.5
+      ],
+      [
+       213,
+       174.9
+      ],
+      [
+       210.6,
+       175.1
+      ],
+      [
+       208.2,
+       175.2
+      ],
+      [
+       206.2,
+       175.8
+      ],
+      [
+       204.6,
+       177.2
+      ],
+      [
+       203,
+       181
+      ],
+      [
+       196,
+       181
+      ]
+     ],
+     "why": "the sideburn block above the ear ends in a crenellated/stair-stepped edge along the ear rim (all colours); its outer and lower edge is re-cut (anti-aliased, inside the old outline, nothing added) as one smooth, gently wavy curve that follows the ear rim, replacing the notched 1-px steps between the C3 lock tips"
+    },
+    {
+     "op": "tone",
+     "name": "C4 r3 ear: sideburn block takes more of the curl tone (light colours)",
+     "box": [
+      204,
+      164,
+      226,
+      180
+     ],
+     "ref_box": [
+      204,
+      150,
+      224,
+      163
+     ],
+     "k": 0.6,
+     "ramp": 3,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "after the C3 shading lift the sideburn block is still a flat grey-taupe (platinum) / olive (blonde) patch (~150 vs ~220 above); its mean moves further toward the curls directly above, keeping its own texture and alpha so it reads as shadowed hair, not a grey patch"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 temple-l: muted dash in the curls evened (light colours)",
+     "box": [
+      195,
+      145,
+      205,
+      148
+     ],
+     "radius": 2,
+     "keep": 0.3,
+     "shade": 1.0,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "a 1-px horizontal muted grey/olive dash inside the curl mass at the former slit fill; pulled to the local curl median (alpha unchanged)"
     }
    ]
   },
@@ -4517,150 +6729,645 @@
     },
     {
      "op": "contour",
-     "name": "C4 S01+S02 jaw-length hanging locks (left)",
+     "name": "C4 r3 wave-S02 hair hangs from behind the ear, rising toward the chin (left): new outline",
      "box": [
-      196,
+      192,
       186,
       252,
       216
      ],
      "keep_polygon": [
       [
-       196,
+       196.2,
        186
       ],
       [
+       196.2,
+       192.6
+      ],
+      [
+       195.44,
+       196.1
+      ],
+      [
+       195.24,
+       199.46
+      ],
+      [
+       195.6,
+       202.7
+      ],
+      [
+       196.52,
+       205.82
+      ],
+      [
+       198.0,
+       208.8
+      ],
+      [
+       198.9,
+       207.62
+      ],
+      [
+       199.7,
+       206.66
+      ],
+      [
+       200.38,
+       205.9
+      ],
+      [
+       200.94,
+       205.34
+      ],
+      [
+       201.4,
+       205.0
+      ],
+      [
+       201.51,
+       205.49
+      ],
+      [
+       201.69,
+       205.99
+      ],
+      [
+       201.93,
+       206.51
+      ],
+      [
+       202.23,
+       207.05
+      ],
+      [
+       202.6,
+       207.6
+      ],
+      [
+       202.82,
+       207.26
+      ],
+      [
+       203.02,
+       206.86
+      ],
+      [
+       203.18,
+       206.42
+      ],
+      [
+       203.3,
+       205.94
+      ],
+      [
+       203.4,
+       205.4
+      ],
+      [
+       203.77,
+       206.84
+      ],
+      [
+       204.39,
+       208.28
+      ],
+      [
+       205.27,
+       209.72
+      ],
+      [
+       206.41,
+       211.16
+      ],
+      [
+       207.8,
+       212.6
+      ],
+      [
+       208.51,
+       211.02
+      ],
+      [
+       209.21,
+       209.66
+      ],
+      [
+       209.89,
+       208.5
+      ],
+      [
+       210.55,
+       207.54
+      ],
+      [
+       211.2,
+       206.8
+      ],
+      [
+       211.61,
+       207.3
+      ],
+      [
+       212.19,
+       207.82
+      ],
+      [
+       212.95,
+       208.38
+      ],
+      [
+       213.89,
+       208.98
+      ],
+      [
+       215.0,
+       209.6
+      ],
+      [
+       215.62,
+       208.53
+      ],
+      [
+       216.18,
+       207.55
+      ],
+      [
+       216.7,
+       206.67
+      ],
+      [
+       217.18,
+       205.89
+      ],
+      [
+       217.6,
+       205.2
+      ],
+      [
+       217.7,
+       205.46
+      ],
+      [
+       217.86,
+       205.78
+      ],
+      [
+       218.06,
+       206.14
+      ],
+      [
+       218.3,
+       206.54
+      ],
+      [
+       218.6,
+       207.0
+      ],
+      [
+       218.9,
+       206.38
+      ],
+      [
+       219.14,
+       205.82
+      ],
+      [
+       219.34,
+       205.3
+      ],
+      [
+       219.5,
+       204.82
+      ],
+      [
+       219.6,
+       204.4
+      ],
+      [
+       220.23,
+       204.87
+      ],
+      [
+       221.01,
+       205.33
+      ],
+      [
+       221.93,
+       205.77
+      ],
+      [
+       222.99,
+       206.19
+      ],
+      [
+       224.2,
+       206.6
+      ],
+      [
+       224.96,
+       205.72
+      ],
+      [
+       225.64,
+       204.84
+      ],
+      [
+       226.24,
+       203.96
+      ],
+      [
+       226.76,
+       203.08
+      ],
+      [
+       227.2,
+       202.2
+      ],
+      [
+       227.8,
+       202.46
+      ],
+      [
+       228.48,
+       202.74
+      ],
+      [
+       229.24,
+       203.06
+      ],
+      [
+       230.08,
+       203.42
+      ],
+      [
+       231.0,
+       203.8
+      ],
+      [
+       232.06,
+       202.96
+      ],
+      [
+       233.14,
+       202.18
+      ],
+      [
+       234.26,
+       201.48
+      ],
+      [
+       235.42,
+       200.86
+      ],
+      [
+       236.6,
+       200.3
+      ],
+      [
+       240,
+       196
+      ],
+      [
+       246,
+       193
+      ],
+      [
        252,
+       190
+      ],
+      [
+       252,
+       186
+      ]
+     ],
+     "why": "C4 r3 (C4 inspection: the under-jaw hair still reads as a chin-strap beard; it hugs the jaw, is deepest by the chin/neck and its lower edge is a regular row of near-identical triangles; tufts at the collar): the hair seen below the jaw is hair hanging from BEHIND the head, so it is redrawn longest under the ear lobe (to ~y212) and rising/thinning toward the chin until it disappears behind the jaw at ~x236, clear of the neck and collar; the lower edge is a set of irregular tapered wavy lock tips of different widths and lengths; new hair sits behind the face/neck plates. Replaces the C4 jaw-length lock polygon (it followed the jaw down to the neck). This op cuts the old strip to the new outline; the transplant below fills it."
+    },
+    {
+     "op": "transplant",
+     "name": "C4 r3 wave-S02 under-ear locks: wavy strand texture from this layer (left)",
+     "box": [
+      192,
+      186,
+      242,
+      216
+     ],
+     "polygon": [
+      [
+       196.2,
        186
       ],
       [
-       252,
-       206
+       196.2,
+       192.6
       ],
       [
-       244,
-       207
+       195.44,
+       196.1
+      ],
+      [
+       195.24,
+       199.46
+      ],
+      [
+       195.6,
+       202.7
+      ],
+      [
+       196.52,
+       205.82
+      ],
+      [
+       198.0,
+       208.8
+      ],
+      [
+       198.9,
+       207.62
+      ],
+      [
+       199.7,
+       206.66
+      ],
+      [
+       200.38,
+       205.9
+      ],
+      [
+       200.94,
+       205.34
+      ],
+      [
+       201.4,
+       205.0
+      ],
+      [
+       201.51,
+       205.49
+      ],
+      [
+       201.69,
+       205.99
+      ],
+      [
+       201.93,
+       206.51
+      ],
+      [
+       202.23,
+       207.05
+      ],
+      [
+       202.6,
+       207.6
+      ],
+      [
+       202.82,
+       207.26
+      ],
+      [
+       203.02,
+       206.86
+      ],
+      [
+       203.18,
+       206.42
+      ],
+      [
+       203.3,
+       205.94
+      ],
+      [
+       203.4,
+       205.4
+      ],
+      [
+       203.77,
+       206.84
+      ],
+      [
+       204.39,
+       208.28
+      ],
+      [
+       205.27,
+       209.72
+      ],
+      [
+       206.41,
+       211.16
+      ],
+      [
+       207.8,
+       212.6
+      ],
+      [
+       208.51,
+       211.02
+      ],
+      [
+       209.21,
+       209.66
+      ],
+      [
+       209.89,
+       208.5
+      ],
+      [
+       210.55,
+       207.54
+      ],
+      [
+       211.2,
+       206.8
+      ],
+      [
+       211.61,
+       207.3
+      ],
+      [
+       212.19,
+       207.82
+      ],
+      [
+       212.95,
+       208.38
+      ],
+      [
+       213.89,
+       208.98
+      ],
+      [
+       215.0,
+       209.6
+      ],
+      [
+       215.62,
+       208.53
+      ],
+      [
+       216.18,
+       207.55
+      ],
+      [
+       216.7,
+       206.67
+      ],
+      [
+       217.18,
+       205.89
+      ],
+      [
+       217.6,
+       205.2
+      ],
+      [
+       217.7,
+       205.46
+      ],
+      [
+       217.86,
+       205.78
+      ],
+      [
+       218.06,
+       206.14
+      ],
+      [
+       218.3,
+       206.54
+      ],
+      [
+       218.6,
+       207.0
+      ],
+      [
+       218.9,
+       206.38
+      ],
+      [
+       219.14,
+       205.82
+      ],
+      [
+       219.34,
+       205.3
+      ],
+      [
+       219.5,
+       204.82
+      ],
+      [
+       219.6,
+       204.4
+      ],
+      [
+       220.23,
+       204.87
+      ],
+      [
+       221.01,
+       205.33
+      ],
+      [
+       221.93,
+       205.77
+      ],
+      [
+       222.99,
+       206.19
+      ],
+      [
+       224.2,
+       206.6
+      ],
+      [
+       224.96,
+       205.72
+      ],
+      [
+       225.64,
+       204.84
+      ],
+      [
+       226.24,
+       203.96
+      ],
+      [
+       226.76,
+       203.08
+      ],
+      [
+       227.2,
+       202.2
+      ],
+      [
+       227.8,
+       202.46
+      ],
+      [
+       228.48,
+       202.74
+      ],
+      [
+       229.24,
+       203.06
+      ],
+      [
+       230.08,
+       203.42
+      ],
+      [
+       231.0,
+       203.8
+      ],
+      [
+       232.06,
+       202.96
+      ],
+      [
+       233.14,
+       202.18
+      ],
+      [
+       234.26,
+       201.48
+      ],
+      [
+       235.42,
+       200.86
+      ],
+      [
+       236.6,
+       200.3
       ],
       [
        240,
-       209.5
+       196
       ],
       [
-       235.5,
-       206
-      ],
-      [
-       232,
-       209
-      ],
-      [
-       226,
-       204.5
-      ],
-      [
-       222.5,
-       207.5
-      ],
-      [
-       217,
-       202.5
-      ],
-      [
-       213.5,
-       205.5
-      ],
-      [
-       209,
-       200.5
-      ],
-      [
-       206,
-       203
-      ],
-      [
-       203.5,
-       198.5
-      ],
-      [
-       202,
-       194.5
-      ],
-      [
-       196,
-       193
-      ]
-     ],
-     "grow_polygon": [
-      [
-       201,
+       246,
        193
       ],
       [
        252,
-       193
+       190
       ],
       [
        252,
-       206
-      ],
-      [
-       244,
-       207
-      ],
-      [
-       240,
-       209.5
-      ],
-      [
-       235.5,
-       206
-      ],
-      [
-       232,
-       209
-      ],
-      [
-       226,
-       204.5
-      ],
-      [
-       222.5,
-       207.5
-      ],
-      [
-       217,
-       202.5
-      ],
-      [
-       213.5,
-       205.5
-      ],
-      [
-       209,
-       200.5
-      ],
-      [
-       206,
-       203
-      ],
-      [
-       203.5,
-       198.5
-      ],
-      [
-       201.2,
-       194.5
+       186
       ]
      ],
+     "src_offset": [
+      1,
+      -106
+     ],
+     "mode": "replace",
      "behind_plates": true,
-     "fill_dir": [
-      0,
-      -1
-     ],
-     "src_gap": 2,
-     "rim_px": 2,
-     "rim_shade": 0.86,
-     "why": "C4: redraw the hair seen below the ear lobe beside the neck as jaw-length tapered shaggy locks hanging behind the head; closes the V-notch under the lobe and removes the sawtooth edge, pinholes and the tufts at the collar."
+     "rim_px": 1,
+     "rim_shade": 0.88,
+     "why": "C4 r3: the new under-ear locks are filled in one piece with this layer's own wavy strand texture (copied from solid crown hair with diagonal wavy strands; offset chosen so the whole source is solid hair without deep-shadow pockets), so each colour keeps its own hair and the locks read as wavy hair, not flat vertical streaks; drawn behind the face/neck plates; lock tips get a 1-px darker rim."
     },
     {
      "op": "occlude",
@@ -4675,7 +7382,7 @@
     },
     {
      "op": "contour",
-     "name": "C4 S02 jaw-length hanging locks (right)",
+     "name": "C4 r3 wave-S02 far-side hair hangs below the cheek, rising toward the chin (right)",
      "box": [
       262,
       186,
@@ -4693,101 +7400,381 @@
       ],
       [
        312,
-       195
+       190
       ],
       [
-       295.8,
-       195.5
+       304.6,
+       190.2
       ],
       [
-       295.5,
-       199
+       301.4,
+       192.0
       ],
       [
-       294,
-       203.5
+       299.0,
+       194.4
       ],
       [
-       291.5,
+       299.18,
+       196.16
+      ],
+      [
+       299.1,
+       197.92
+      ],
+      [
+       298.74,
+       199.68
+      ],
+      [
+       298.1,
+       201.44
+      ],
+      [
+       297.2,
+       203.2
+      ],
+      [
+       296.66,
+       202.61
+      ],
+      [
+       296.14,
+       201.95
+      ],
+      [
+       295.66,
+       201.23
+      ],
+      [
+       295.22,
+       200.45
+      ],
+      [
+       294.8,
+       199.6
+      ],
+      [
+       294.28,
+       200.18
+      ],
+      [
+       293.68,
+       200.82
+      ],
+      [
+       293.0,
        201.5
       ],
       [
+       292.24,
+       202.22
+      ],
+      [
+       291.4,
+       203.0
+      ],
+      [
+       290.87,
+       202.4
+      ],
+      [
+       290.41,
+       201.72
+      ],
+      [
+       290.01,
+       200.96
+      ],
+      [
+       289.67,
+       200.12
+      ],
+      [
+       289.4,
+       199.2
+      ],
+      [
+       288.98,
+       199.61
+      ],
+      [
        288.5,
-       205.5
+       200.03
       ],
       [
-       285,
-       203.5
+       287.98,
+       200.47
       ],
       [
-       281,
-       207.5
+       287.42,
+       200.93
       ],
       [
-       278,
-       206
+       286.8,
+       201.4
       ],
       [
-       274.5,
-       209.5
+       286.46,
+       200.98
       ],
       [
-       271.5,
-       210.5
+       286.18,
+       200.54
+      ],
+      [
+       285.94,
+       200.06
+      ],
+      [
+       285.74,
+       199.54
+      ],
+      [
+       285.6,
+       199.0
+      ],
+      [
+       285.11,
+       199.18
+      ],
+      [
+       284.61,
+       199.42
+      ],
+      [
+       284.09,
+       199.7
+      ],
+      [
+       283.55,
+       200.02
+      ],
+      [
+       283.0,
+       200.4
+      ],
+      [
+       282.62,
+       200.14
+      ],
+      [
+       282.26,
+       199.82
+      ],
+      [
+       281.94,
+       199.46
+      ],
+      [
+       281.66,
+       199.06
+      ],
+      [
+       281.4,
+       198.6
+      ],
+      [
+       280.5,
+       196.5
+      ],
+      [
+       276,
+       193
       ],
       [
        262,
-       210
+       193
       ]
      ],
      "grow_polygon": [
       [
        262,
-       194
+       188
       ],
       [
-       295.8,
-       194
+       290,
+       188
       ],
       [
-       295.5,
-       199
+       299.4,
+       192.4
       ],
       [
-       294,
-       203.5
+       299.0,
+       194.4
       ],
       [
-       291.5,
+       299.18,
+       196.16
+      ],
+      [
+       299.1,
+       197.92
+      ],
+      [
+       298.74,
+       199.68
+      ],
+      [
+       298.1,
+       201.44
+      ],
+      [
+       297.2,
+       203.2
+      ],
+      [
+       296.66,
+       202.61
+      ],
+      [
+       296.14,
+       201.95
+      ],
+      [
+       295.66,
+       201.23
+      ],
+      [
+       295.22,
+       200.45
+      ],
+      [
+       294.8,
+       199.6
+      ],
+      [
+       294.28,
+       200.18
+      ],
+      [
+       293.68,
+       200.82
+      ],
+      [
+       293.0,
        201.5
       ],
       [
+       292.24,
+       202.22
+      ],
+      [
+       291.4,
+       203.0
+      ],
+      [
+       290.87,
+       202.4
+      ],
+      [
+       290.41,
+       201.72
+      ],
+      [
+       290.01,
+       200.96
+      ],
+      [
+       289.67,
+       200.12
+      ],
+      [
+       289.4,
+       199.2
+      ],
+      [
+       288.98,
+       199.61
+      ],
+      [
        288.5,
-       205.5
+       200.03
       ],
       [
-       285,
-       203.5
+       287.98,
+       200.47
       ],
       [
-       281,
-       207.5
+       287.42,
+       200.93
       ],
       [
-       278,
-       206
+       286.8,
+       201.4
       ],
       [
-       274.5,
-       209.5
+       286.46,
+       200.98
       ],
       [
-       271.5,
-       210.5
+       286.18,
+       200.54
+      ],
+      [
+       285.94,
+       200.06
+      ],
+      [
+       285.74,
+       199.54
+      ],
+      [
+       285.6,
+       199.0
+      ],
+      [
+       285.11,
+       199.18
+      ],
+      [
+       284.61,
+       199.42
+      ],
+      [
+       284.09,
+       199.7
+      ],
+      [
+       283.55,
+       200.02
+      ],
+      [
+       283.0,
+       200.4
+      ],
+      [
+       282.62,
+       200.14
+      ],
+      [
+       282.26,
+       199.82
+      ],
+      [
+       281.94,
+       199.46
+      ],
+      [
+       281.66,
+       199.06
+      ],
+      [
+       281.4,
+       198.6
+      ],
+      [
+       280.5,
+       196.5
+      ],
+      [
+       276,
+       193
       ],
       [
        262,
-       210
+       193
       ]
      ],
      "behind_plates": true,
@@ -4798,7 +7785,357 @@
      "src_gap": 2,
      "rim_px": 2,
      "rim_shade": 0.86,
-     "why": "C4: the far-side hair below the cheek ends in tapered locks at jaw level instead of a ragged strip that reaches the collar."
+     "why": "C4 r3: as on the left, the far-side hair below the cheek hangs from behind the head: longest beside the cheek under the far ear, its irregular tapered tips rising toward the chin until it disappears behind the jaw at ~x282 instead of following the jaw down to the neck/collar. Replaces the C4 jaw-length lock polygon."
+    },
+    {
+     "op": "tone",
+     "name": "C4 r3 wave-S02 under-ear locks sit in the shadow behind the head (left)",
+     "box": [
+      192,
+      186,
+      242,
+      216
+     ],
+     "polygon": [
+      [
+       196.2,
+       186
+      ],
+      [
+       196.2,
+       192.6
+      ],
+      [
+       195.44,
+       196.1
+      ],
+      [
+       195.24,
+       199.46
+      ],
+      [
+       195.6,
+       202.7
+      ],
+      [
+       196.52,
+       205.82
+      ],
+      [
+       198.0,
+       208.8
+      ],
+      [
+       198.9,
+       207.62
+      ],
+      [
+       199.7,
+       206.66
+      ],
+      [
+       200.38,
+       205.9
+      ],
+      [
+       200.94,
+       205.34
+      ],
+      [
+       201.4,
+       205.0
+      ],
+      [
+       201.51,
+       205.49
+      ],
+      [
+       201.69,
+       205.99
+      ],
+      [
+       201.93,
+       206.51
+      ],
+      [
+       202.23,
+       207.05
+      ],
+      [
+       202.6,
+       207.6
+      ],
+      [
+       202.82,
+       207.26
+      ],
+      [
+       203.02,
+       206.86
+      ],
+      [
+       203.18,
+       206.42
+      ],
+      [
+       203.3,
+       205.94
+      ],
+      [
+       203.4,
+       205.4
+      ],
+      [
+       203.77,
+       206.84
+      ],
+      [
+       204.39,
+       208.28
+      ],
+      [
+       205.27,
+       209.72
+      ],
+      [
+       206.41,
+       211.16
+      ],
+      [
+       207.8,
+       212.6
+      ],
+      [
+       208.51,
+       211.02
+      ],
+      [
+       209.21,
+       209.66
+      ],
+      [
+       209.89,
+       208.5
+      ],
+      [
+       210.55,
+       207.54
+      ],
+      [
+       211.2,
+       206.8
+      ],
+      [
+       211.61,
+       207.3
+      ],
+      [
+       212.19,
+       207.82
+      ],
+      [
+       212.95,
+       208.38
+      ],
+      [
+       213.89,
+       208.98
+      ],
+      [
+       215.0,
+       209.6
+      ],
+      [
+       215.62,
+       208.53
+      ],
+      [
+       216.18,
+       207.55
+      ],
+      [
+       216.7,
+       206.67
+      ],
+      [
+       217.18,
+       205.89
+      ],
+      [
+       217.6,
+       205.2
+      ],
+      [
+       217.7,
+       205.46
+      ],
+      [
+       217.86,
+       205.78
+      ],
+      [
+       218.06,
+       206.14
+      ],
+      [
+       218.3,
+       206.54
+      ],
+      [
+       218.6,
+       207.0
+      ],
+      [
+       218.9,
+       206.38
+      ],
+      [
+       219.14,
+       205.82
+      ],
+      [
+       219.34,
+       205.3
+      ],
+      [
+       219.5,
+       204.82
+      ],
+      [
+       219.6,
+       204.4
+      ],
+      [
+       220.23,
+       204.87
+      ],
+      [
+       221.01,
+       205.33
+      ],
+      [
+       221.93,
+       205.77
+      ],
+      [
+       222.99,
+       206.19
+      ],
+      [
+       224.2,
+       206.6
+      ],
+      [
+       224.96,
+       205.72
+      ],
+      [
+       225.64,
+       204.84
+      ],
+      [
+       226.24,
+       203.96
+      ],
+      [
+       226.76,
+       203.08
+      ],
+      [
+       227.2,
+       202.2
+      ],
+      [
+       227.8,
+       202.46
+      ],
+      [
+       228.48,
+       202.74
+      ],
+      [
+       229.24,
+       203.06
+      ],
+      [
+       230.08,
+       203.42
+      ],
+      [
+       231.0,
+       203.8
+      ],
+      [
+       232.06,
+       202.96
+      ],
+      [
+       233.14,
+       202.18
+      ],
+      [
+       234.26,
+       201.48
+      ],
+      [
+       235.42,
+       200.86
+      ],
+      [
+       236.6,
+       200.3
+      ],
+      [
+       240,
+       196
+      ],
+      [
+       246,
+       193
+      ],
+      [
+       252,
+       190
+      ],
+      [
+       252,
+       186
+      ]
+     ],
+     "ref_box": [
+      214,
+      86,
+      224,
+      96
+     ],
+     "k": 1.0,
+     "ramp": 3,
+     "why": "C4 r3: the transplanted side-hair texture is lit like the hair in front of the ear; hair hanging behind the head under the jaw is in shadow, so the new locks' mean colour is moved to a shadowed area of this layer's own hair (as dark as the C4 strip was), texture kept."
+    },
+    {
+     "op": "seal",
+     "name": "C4 r3 wave-seam hair/jaw contact seam (left)",
+     "box": [
+      194,
+      186,
+      242,
+      206
+     ],
+     "min_under": 0.05,
+     "span": 3,
+     "why": "C4 r3 (C4 inspection: thin semi-transparent seam along the upper edge of the redrawn hair where it meets the jaw/ear-lobe skin, pink on magenta / teal on cyan): occluded hair keeps alpha x (1-plate) under the plate's anti-aliased rim; the smallest front alpha that makes the contact opaque is restored there (between opaque content only, never on the outer silhouette)."
+    },
+    {
+     "op": "seal",
+     "name": "C4 r3 wave-seam hair/jaw contact seam (right)",
+     "box": [
+      278,
+      176,
+      312,
+      204
+     ],
+     "min_under": 0.05,
+     "why": "C4 r3: same contact seam on the far-side jaw."
     }
    ]
   },
@@ -4868,92 +8205,6 @@
       512
      ],
      "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
-    },
-    {
-     "op": "transplant",
-     "name": "C4 girl_girl-ponytail_wave__S03 hair behind the neck closes the jaw/neck/shirt hole",
-     "box": [
-      233,
-      213,
-      248,
-      228
-     ],
-     "polygon": [
-      [
-       234,
-       213
-      ],
-      [
-       248,
-       213
-      ],
-      [
-       248,
-       228
-      ],
-      [
-       234,
-       228
-      ]
-     ],
-     "src_offset": [
-      -14,
-      0
-     ],
-     "mode": "under",
-     "behind_plates": true,
-     "rim_px": 0,
-     "why": "C4 S03: a ~10x10 px pocket enclosed by the side hair (left), jaw (top), neck (right) and shirt (bottom) shows background straight through. It is not natural space: in this pose the hair falls behind the neck on both sides (the far side is continuous hair down to the shirt) and the other ponytail poses show hair or neck, never background, below the jaw. The side hair's own strand texture (copied from 14 px to the left) is drawn BEHIND the jaw/neck/shirt plates, so only the pocket fills."
-    },
-    {
-     "op": "transplant",
-     "name": "C4 girl_girl-ponytail_wave__S03 old ragged rim of the side hair re-drawn as continuous strands",
-     "box": [
-      231,
-      215,
-      237,
-      226
-     ],
-     "polygon": [
-      [
-       231,
-       215
-      ],
-      [
-       236.9,
-       215
-      ],
-      [
-       236.9,
-       225.9
-      ],
-      [
-       231,
-       225.9
-      ]
-     ],
-     "src_offset": [
-      -14,
-      0
-     ],
-     "mode": "replace",
-     "why": "C4 S03: the side hair's old cut edge around the pocket (anti-aliased, light-tinted rim pixels) would remain as a pale vertical line inside the now-closed hair; the same strand texture replaces those 5 columns so the hair runs continuously into the hair behind the neck. Plate is absent there, so the jaw silhouette is unchanged."
-    },
-    {
-     "op": "seal",
-     "name": "C4 girl_girl-ponytail_wave__S03 jaw/neck/shirt contact seam of the new hair",
-     "box": [
-      233,
-      213,
-      248,
-      228
-     ],
-     "target": 0.97,
-     "span": 2,
-     "reach": 1.5,
-     "min_hair": 0.3,
-     "min_under": 0.2,
-     "why": "C4 S03: the new hair sits behind the plates (alpha x (1 - plate)), so over the plates' anti-aliased edges the composite stays partly see-through (a thin background line around the closed pocket). The C3 seal rule is re-run on this box only, after the new hair exists."
     },
     {
      "op": "transplant",
@@ -5394,6 +8645,240 @@
      ],
      "src_gap": 2,
      "why": "C4 S01: the hairline across the forehead (x 231-270) steps up and down by 1-2 px in small square notches (crenellation). It is redrawn as one smooth anti-aliased arc (a 4th-order fit to the existing edge position, so the hairline keeps its height and shape): hair below the arc is cut, notches above it are filled with the hair colour directly above. Bow and hair above untouched. C4 r2: the single 4th-order arc read as one 21-px straight row across the forehead; the arc now carries a gentle 0.75-px lock scallop (period ~18 px) so the edge follows soft hair locks rather than a ruled line."
+    },
+    {
+     "op": "transplant",
+     "name": "C4 r3 pw-neck wavy hair behind the neck (side-hair texture)",
+     "box": [
+      229,
+      211,
+      248,
+      228
+     ],
+     "polygon": [
+      [
+       248,
+       213
+      ],
+      [
+       232,
+       213
+      ],
+      [
+       232,
+       214
+      ],
+      [
+       231,
+       214
+      ],
+      [
+       231,
+       215
+      ],
+      [
+       231,
+       215
+      ],
+      [
+       231,
+       216
+      ],
+      [
+       230,
+       216
+      ],
+      [
+       230,
+       217
+      ],
+      [
+       230,
+       217
+      ],
+      [
+       230,
+       218
+      ],
+      [
+       229,
+       218
+      ],
+      [
+       229,
+       219
+      ],
+      [
+       229,
+       219
+      ],
+      [
+       229,
+       220
+      ],
+      [
+       229,
+       220
+      ],
+      [
+       229,
+       221
+      ],
+      [
+       230,
+       221
+      ],
+      [
+       230,
+       222
+      ],
+      [
+       229,
+       222
+      ],
+      [
+       229,
+       223
+      ],
+      [
+       229,
+       223
+      ],
+      [
+       229,
+       224
+      ],
+      [
+       229,
+       224
+      ],
+      [
+       229,
+       225
+      ],
+      [
+       231,
+       225
+      ],
+      [
+       231,
+       226
+      ],
+      [
+       231,
+       226
+      ],
+      [
+       231,
+       227
+      ],
+      [
+       232,
+       227
+      ],
+      [
+       232,
+       228
+      ],
+      [
+       248,
+       228
+      ]
+     ],
+     "src_offset": [
+      -18,
+      -1
+     ],
+     "mode": "replace",
+     "behind_plates": true,
+     "rim_px": 0,
+     "why": "r3 (replaces the three C4 S03 ops: the -14 px transplant made a flat band of evenly repeating vertical stripes ending in a blunt light cut with tinted rim pixels): the pocket under the jaw is hair passing behind the neck. It is redrawn, behind the jaw/neck/shirt plates, with the side hair's own curl texture taken exactly three curl periods (18 px) to the left and 1 px up, so the curls continue in phase (no seam) and a curl lock with its own highlight tapers into the pocket; the region starts inside the opaque side hair (pixel-aligned stepped edge, so no half-covered pixels) and replaces the old ragged light rim."
+    },
+    {
+     "op": "contour",
+     "name": "C4 r3 pw-neck occlusion shadow toward the neck (dark colours)",
+     "box": [
+      235,
+      213,
+      248,
+      228
+     ],
+     "colours": [
+      "hc-black",
+      "hc-darkbrown",
+      "hc-brown",
+      "hc-lightbrown",
+      "hc-auburn",
+      "hc-ginger"
+     ],
+     "rim_px": 6,
+     "rim_shade": 0.55,
+     "why": "r3: the hair darkens over the last 6 px toward the neck, jaw and shirt (occlusion shadow, as the artist painted the hair behind the far side of the neck), so the curls recede behind the neck instead of ending in a blunt cut."
+    },
+    {
+     "op": "contour",
+     "name": "C4 r3 pw-neck occlusion shadow toward the neck (light colours)",
+     "box": [
+      236,
+      213,
+      248,
+      228
+     ],
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "rim_px": 5,
+     "rim_shade": 0.78,
+     "why": "r3: same occlusion shadow, lighter in blonde/platinum so the hair behind the neck keeps the hair colour instead of a grey patch."
+    },
+    {
+     "op": "seal",
+     "name": "C4 r3 pw-neck jaw/neck/shirt contact seam of the redrawn hair",
+     "box": [
+      229,
+      212,
+      248,
+      228
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.2,
+     "min_under": 0.02,
+     "why": "r3: the new hair sits behind the plates, so over their anti-aliased edges (jaw, neck and the faint top edge of the shirt, plate alpha down to ~0.1) the composite stayed partly see-through (grey specks on white). The C3 seal rule is re-run on this box after the redraw, with min_under lowered to 0.02 so the faint shirt-edge pixels are sealed too (still only between opaque content)."
+    },
+    {
+     "op": "despeckle",
+     "name": "C4 r3 pw-ear thin pale vertical line below the ear lobe",
+     "box": [
+      207,
+      203,
+      212,
+      211
+     ],
+     "thr": 0.06,
+     "radius": 2,
+     "min_alpha": 0.9,
+     "why": "r3: a 1-px pale vertical streak runs from the ear lobe down into the hair (x 208-210, y 203-210), reading as a scratch in light colours; its pixels take the median of their 5x5 hair neighbourhood. The real curl highlight below (y >= 211) is outside the box."
+    },
+    {
+     "op": "despeckle",
+     "name": "C4 r3 pw-hairline dark olive dash at the hairline centre (light colours)",
+     "box": [
+      250,
+      115,
+      258,
+      118
+     ],
+     "thr": 0.06,
+     "radius": 2,
+     "min_alpha": 0.3,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "r3: at the lowest point of the smoothed hairline (x 252-256, y 116-117) a 2-row dash of dark olive hair pixels reads as a dirt fleck in blonde/platinum; they take the median colour of the surrounding opaque hair. Alpha (the hairline shape and its scallop) is unchanged."
     }
    ]
   },
@@ -5534,496 +9019,305 @@
     },
     {
      "op": "transplant",
-     "name": "C4 girl_girl-long_wave__S02 strand texture for the flat hair block left of the neck",
+     "name": "C4 r3 lw-neck left lock end: vertical strands continued to the neck shadow",
      "box": [
-      234,
-      214,
-      246,
+      235,
+      216,
+      243,
       228
      ],
      "polygon": [
       [
-       236.9,
-       215
-      ],
-      [
-       236.9,
-       215.9
-      ],
-      [
-       240.9,
-       216
-      ],
-      [
-       240.9,
-       216.9
-      ],
-      [
-       243.9,
-       217
-      ],
-      [
-       243.9,
-       217.9
-      ],
-      [
-       243.9,
-       218
-      ],
-      [
-       243.9,
-       218.9
-      ],
-      [
-       243.9,
-       219
-      ],
-      [
-       243.9,
-       219.9
-      ],
-      [
-       243.9,
-       220
-      ],
-      [
-       243.9,
-       220.9
-      ],
-      [
-       244.9,
-       221
-      ],
-      [
-       244.9,
-       221.9
-      ],
-      [
-       244.9,
-       222
-      ],
-      [
-       244.9,
-       222.9
-      ],
-      [
-       243.9,
-       223
-      ],
-      [
-       243.9,
-       223.9
-      ],
-      [
-       243.9,
-       224
-      ],
-      [
-       243.9,
-       224.9
-      ],
-      [
-       243.9,
-       225
-      ],
-      [
-       243.9,
-       225.9
-      ],
-      [
-       242.9,
-       226
-      ],
-      [
-       242.9,
-       226.9
-      ],
-      [
-       235,
-       226.9
-      ],
-      [
-       235,
-       226
-      ],
-      [
-       235,
-       225.9
-      ],
-      [
-       235,
-       225
-      ],
-      [
-       235,
-       224.9
-      ],
-      [
-       235,
-       224
-      ],
-      [
-       235,
-       223.9
-      ],
-      [
-       235,
-       223
-      ],
-      [
-       235,
-       222.9
-      ],
-      [
-       235,
-       222
-      ],
-      [
-       235,
-       221.9
-      ],
-      [
-       235,
-       221
-      ],
-      [
-       235,
-       220.9
-      ],
-      [
-       235,
-       220
-      ],
-      [
-       235,
-       219.9
-      ],
-      [
-       235,
-       219
-      ],
-      [
-       235,
-       218.9
-      ],
-      [
-       235,
-       218
-      ],
-      [
-       235,
-       217.9
-      ],
-      [
-       235,
-       217
-      ],
-      [
-       235,
-       216.9
-      ],
-      [
        235,
        216
       ],
       [
-       235,
-       215.9
+       238.9,
+       216
+      ],
+      [
+       238.9,
+       217
+      ],
+      [
+       240.9,
+       217
+      ],
+      [
+       240.9,
+       218
+      ],
+      [
+       241.9,
+       218
+      ],
+      [
+       241.9,
+       219
+      ],
+      [
+       241.9,
+       219
+      ],
+      [
+       241.9,
+       220
+      ],
+      [
+       241.9,
+       220
+      ],
+      [
+       241.9,
+       221
+      ],
+      [
+       241.9,
+       221
+      ],
+      [
+       241.9,
+       222
+      ],
+      [
+       241.9,
+       222
+      ],
+      [
+       241.9,
+       223
+      ],
+      [
+       241.9,
+       223
+      ],
+      [
+       241.9,
+       224
+      ],
+      [
+       241.9,
+       224
+      ],
+      [
+       241.9,
+       225
+      ],
+      [
+       240.9,
+       225
+      ],
+      [
+       240.9,
+       226
+      ],
+      [
+       239.9,
+       226
+      ],
+      [
+       239.9,
+       227
+      ],
+      [
+       237.9,
+       227
+      ],
+      [
+       237.9,
+       227.9
       ],
       [
        235,
-       215
+       227.9
       ]
      ],
      "src_offset": [
-      0,
+      -6,
       0
      ],
      "mode": "replace",
-     "rim_px": 4,
-     "rim_shade": 0.6,
-     "why": "C4 S02: the hair between the jaw, neck and shirt left of the neck is a flat untextured grey-taupe block (reads as a dirt veil in platinum). Its fully opaque part is redrawn with the side hair's own strand texture mirrored about its outer boundary (x=234.5), so the strands continue seamlessly from the hair beside it and shaded darker over the last 4 px toward the neck (contact shadow); its outline against neck, jaw and shirt keeps the published anti-aliasing.",
-     "flip_x": true,
-     "flip_cx": 234.5
+     "rim_px": 0,
+     "why": "r3 (replaces the C4 S02 mirrored transplant, which left a lighter olive oval and broke the dark outline into dots): the opaque part of the lock left of the neck is redrawn with the side hair's own vertical strands (copied 6 px to the left, the strand direction, so no seam across strands), stopping 2 px short of the edge so the published continuous dark shadow rim along the neck stays intact."
     },
     {
      "op": "transplant",
-     "name": "C4 girl_girl-long_wave__S02 strand texture for the flat hair block right of the neck",
+     "name": "C4 r3 lw-neck right lock end: vertical strands continued to the neck shadow",
      "box": [
-      266,
-      212,
-      278,
-      229
+      270,
+      216,
+      279,
+      227
      ],
      "polygon": [
       [
-       276.9,
-       213
-      ],
-      [
-       276.9,
-       213.9
-      ],
-      [
-       276.9,
-       214
-      ],
-      [
-       276.9,
-       214.9
-      ],
-      [
-       276.9,
-       215
-      ],
-      [
-       276.9,
-       215.9
-      ],
-      [
-       276.9,
+       278.9,
        216
       ],
       [
-       276.9,
-       216.9
+       273,
+       216
       ],
       [
-       276.9,
+       273,
        217
       ],
       [
-       276.9,
-       217.9
-      ],
-      [
-       276.9,
-       218
-      ],
-      [
-       276.9,
-       218.9
-      ],
-      [
-       276.9,
-       219
-      ],
-      [
-       276.9,
-       219.9
-      ],
-      [
-       276.9,
-       220
-      ],
-      [
-       276.9,
-       220.9
-      ],
-      [
-       276.9,
-       221
-      ],
-      [
-       276.9,
-       221.9
-      ],
-      [
-       276.9,
-       222
-      ],
-      [
-       276.9,
-       222.9
-      ],
-      [
-       276.9,
-       223
-      ],
-      [
-       276.9,
-       223.9
-      ],
-      [
-       276.9,
-       224
-      ],
-      [
-       276.9,
-       224.9
-      ],
-      [
-       276.9,
-       225
-      ],
-      [
-       276.9,
-       225.9
-      ],
-      [
-       276.9,
-       226
-      ],
-      [
-       276.9,
-       226.9
-      ],
-      [
-       276.9,
-       227
-      ],
-      [
-       276.9,
-       227.9
-      ],
-      [
-       273,
-       227.9
-      ],
-      [
-       273,
-       227
+       271,
+       217
       ],
       [
        271,
-       226.9
+       218
+      ],
+      [
+       270,
+       218
+      ],
+      [
+       270,
+       219
+      ],
+      [
+       270,
+       219
+      ],
+      [
+       270,
+       220
+      ],
+      [
+       270,
+       220
+      ],
+      [
+       270,
+       221
+      ],
+      [
+       270,
+       221
+      ],
+      [
+       270,
+       222
+      ],
+      [
+       270,
+       222
+      ],
+      [
+       270,
+       223
+      ],
+      [
+       270,
+       223
+      ],
+      [
+       270,
+       224
+      ],
+      [
+       270,
+       224
+      ],
+      [
+       270,
+       225
+      ],
+      [
+       271,
+       225
       ],
       [
        271,
        226
       ],
       [
-       269,
-       225.9
-      ],
-      [
-       269,
-       225
-      ],
-      [
-       268,
-       224.9
-      ],
-      [
-       268,
-       224
-      ],
-      [
-       268,
-       223.9
-      ],
-      [
-       268,
-       223
-      ],
-      [
-       268,
-       222.9
-      ],
-      [
-       268,
-       222
-      ],
-      [
-       268,
-       221.9
-      ],
-      [
-       268,
-       221
-      ],
-      [
-       268,
-       220.9
-      ],
-      [
-       268,
-       220
-      ],
-      [
-       268,
-       219.9
-      ],
-      [
-       268,
-       219
-      ],
-      [
-       268,
-       218.9
-      ],
-      [
-       268,
-       218
-      ],
-      [
-       269,
-       217.9
-      ],
-      [
-       269,
-       217
-      ],
-      [
-       271,
-       216.9
-      ],
-      [
-       271,
-       216
+       273,
+       226
       ],
       [
        273,
-       215.9
+       226.9
       ],
       [
-       273,
-       215
-      ],
-      [
-       275,
-       214.9
-      ],
-      [
-       275,
-       214
-      ],
-      [
-       276,
-       213.9
-      ],
-      [
-       276,
-       213
+       278.9,
+       226.9
       ]
      ],
      "src_offset": [
-      0,
+      6,
       0
      ],
      "mode": "replace",
-     "rim_px": 4,
-     "rim_shade": 0.6,
-     "why": "C4 S02: same flat grey-taupe block right of the neck; redrawn with strand texture mirrored about its outer boundary (x=276.5) inside its opaque area, shaded toward the neck.",
-     "flip_x": true,
-     "flip_cx": 276.5
+     "rim_px": 0,
+     "why": "r3 (replaces the C4 S02 mirrored transplant): same on the right of the neck, strands copied 6 px to the right, stopping 2 px short of the published dark rim."
     },
     {
-     "op": "despeckle",
-     "name": "C4 girl_girl-long_wave__S02 specks in the redrawn neck-side hair",
+     "op": "contour",
+     "name": "C4 r3 lw-temple gently convex lock edge below the brow tail",
      "box": [
-      234,
-      214,
-      279,
-      229
+      211,
+      149,
+      216,
+      159
      ],
-     "thr": 0.12,
-     "radius": 2,
-     "why": "C4 S02: the mirrored texture carries a few isolated 1-px light highlight specks next to the neck (visible in platinum); opaque pixels far from their 5x5 hair median take that median. Applied to the two light colours only (no such specks in the darker colours: the op changes nothing there).",
-     "colours": [
-      "hc-blonde",
-      "hc-platinum"
-     ]
+     "grow_polygon": [
+      [
+       211.0,
+       149.0
+      ],
+      [
+       212.6,
+       149.4
+      ],
+      [
+       213.5,
+       150.6
+      ],
+      [
+       214.2,
+       152.2
+      ],
+      [
+       214.4,
+       153.8
+      ],
+      [
+       213.9,
+       155.4
+      ],
+      [
+       213.0,
+       156.8
+      ],
+      [
+       211.9,
+       158.0
+      ],
+      [
+       210.8,
+       158.9
+      ],
+      [
+       209.0,
+       158.9
+      ],
+      [
+       209.0,
+       149.0
+      ]
+     ],
+     "fill_dir": [
+      -1,
+      0
+     ],
+     "src_gap": 2,
+     "rim_px": 1,
+     "rim_shade": 0.9,
+     "why": "r3: the hair edge at the left temple still ran as one straight vertical line (x~212.5) from the brow tail down to the eye corner. Its upper part (y 145-149) lies on the eye/brow shield and cannot change; below it (y 149-158) the edge is redrawn as the soft convex end of a lock (up to ~1.5 px further out at y~153, curving back in toward the eye corner), with the side hair's own colour carried in from the left and the usual 1-px darker rim, so the edge no longer reads as a ruled line."
     }
    ]
   },
@@ -6483,6 +9777,62 @@
       "hc-platinum"
      ],
      "why": "C4: once solid, the ear strand's painted colour (made for a see-through strand, partly mixed with the ear's pink) reads slightly pink in platinum/blonde; its mean colour is moved halfway toward the opaque hair just below it, keeping its own strand texture."
+    },
+    {
+     "op": "tone",
+     "name": "C4 r3 ear: strand across the ear lifted to its own lit tone (platinum)",
+     "box": [
+      202,
+      175,
+      214,
+      195
+     ],
+     "polygon": [
+      [
+       202.5,
+       175.5
+      ],
+      [
+       213.5,
+       175.5
+      ],
+      [
+       213.5,
+       190
+      ],
+      [
+       212.5,
+       196
+      ],
+      [
+       211,
+       199
+      ],
+      [
+       200.5,
+       199
+      ],
+      [
+       201,
+       195
+      ],
+      [
+       202,
+       185
+      ]
+     ],
+     "ref_box": [
+      198,
+      195,
+      207,
+      202
+     ],
+     "k": 0.6,
+     "ramp": 2,
+     "colours": [
+      "hc-platinum"
+     ],
+     "why": "the strand curling across the ear is opaque but its middle is painted in a mid beige-grey (~150 vs ~200 at its own lit lower part), which in platinum reads as a translucent grey film over the ear; its mean moves toward the strand's own lit section just below, keeping texture and alpha"
     }
    ]
   },
@@ -7450,105 +10800,188 @@
     },
     {
      "op": "levels",
-     "name": "C4 boy_boy-buzz_front__S02 temple-l upper band: firm up (light colours)",
+     "name": "C4 r3 S01/S02 temples + forehead edge light stubble veil thinned (strip 0)",
      "box": [
-      192,
-      98,
-      226,
-      120
+      186,
+      90,
+      330,
+      95
      ],
-     "lo": 0.0,
-     "hi": 0.65,
+     "lo": 0.04,
+     "hi": 1.03,
      "colours": [
       "hc-blonde",
       "hc-platinum"
      ],
-     "why": "C4 (C3 inspection: light-colour side band reads as a grey/yellow speckled veil; dark colours read as normal stubble): the translucent band where it runs down the temple is firmed (alpha/0.65) so it composites as platinum/blonde hair, not as a desaturating grey/yellow film over the skin. Blonde/platinum only; stubble silhouette kept"
+     "why": "light-colour stubble: the near-opaque pale clusters read as white paint; a slightly thinner veil lets the skin through as fine stipple (ramped in by strips so no edge appears)"
     },
     {
-     "op": "levels",
-     "name": "C4 boy_boy-buzz_front__S02 temple-l middle: firm, trim haze (light colours)",
+     "op": "even",
+     "name": "C4 r3 S01/S02 temples + forehead edge light stubble evened + toned (strip 0)",
      "box": [
-      192,
-      120,
-      226,
-      132
+      186,
+      90,
+      330,
+      95
      ],
-     "lo": 0.05,
-     "hi": 0.8,
+     "radius": 3,
+     "keep": 0.85,
+     "shade": 0.98,
+     "amin": 0.02,
+     "amax": 1.0,
      "colours": [
       "hc-blonde",
       "hc-platinum"
      ],
-     "why": "C4 (C3 inspection: light-colour side band reads as a grey/yellow speckled veil; dark colours read as normal stubble): transition: alpha remapped (a-0.05)/0.75, so the band keeps its softness but loses the thinnest film. Blonde/platinum only; stubble silhouette kept"
+     "why": "light-colour stubble: whitish/yellow blotches (bright RGB clusters) pulled to the local stubble median and toned slightly darker so the band reads as fine even low-contrast stipple, not a white veil; alpha (stipple pattern) unchanged; ramped in by strips"
     },
     {
      "op": "levels",
-     "name": "C4 boy_boy-buzz_front__S02 temple-l lower tail: trim haze (light colours)",
+     "name": "C4 r3 S01/S02 temples + forehead edge light stubble veil thinned (strip 1)",
      "box": [
-      192,
-      132,
-      226,
-      152
+      186,
+      95,
+      330,
+      100
      ],
-     "lo": 0.15,
-     "hi": 1.0,
+     "lo": 0.04,
+     "hi": 1.07,
      "colours": [
       "hc-blonde",
       "hc-platinum"
      ],
-     "why": "C4 (C3 inspection: light-colour side band reads as a grey/yellow speckled veil; dark colours read as normal stubble): the sideburn tail toward eye level keeps its stubble shape but loses its faintest film ((a-0.15)/0.85), so it fades out cleanly instead of as a speckled veil. Blonde/platinum only; stubble silhouette kept"
+     "why": "light-colour stubble: the near-opaque pale clusters read as white paint; a slightly thinner veil lets the skin through as fine stipple (ramped in by strips so no edge appears)"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S01/S02 temples + forehead edge light stubble evened + toned (strip 1)",
+     "box": [
+      186,
+      95,
+      330,
+      100
+     ],
+     "radius": 3,
+     "keep": 0.7,
+     "shade": 0.95,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: whitish/yellow blotches (bright RGB clusters) pulled to the local stubble median and toned slightly darker so the band reads as fine even low-contrast stipple, not a white veil; alpha (stipple pattern) unchanged; ramped in by strips"
     },
     {
      "op": "levels",
-     "name": "C4 boy_boy-buzz_front__S01 temple-r upper band: firm up (light colours)",
+     "name": "C4 r3 S01/S02 temples + forehead edge light stubble veil thinned (strip 2)",
      "box": [
-      286,
+      186,
       100,
-      316,
-      120
+      330,
+      105
      ],
-     "lo": 0.0,
-     "hi": 0.65,
+     "lo": 0.04,
+     "hi": 1.12,
      "colours": [
       "hc-blonde",
       "hc-platinum"
      ],
-     "why": "C4 (C3 inspection: light-colour side band reads as a grey/yellow speckled veil; dark colours read as normal stubble): the translucent band where it runs down the temple is firmed (alpha/0.65) so it composites as platinum/blonde hair, not as a desaturating grey/yellow film over the skin. Blonde/platinum only; stubble silhouette kept"
+     "why": "light-colour stubble: the near-opaque pale clusters read as white paint; a slightly thinner veil lets the skin through as fine stipple (ramped in by strips so no edge appears)"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S01/S02 temples + forehead edge light stubble evened + toned (strip 2)",
+     "box": [
+      186,
+      100,
+      330,
+      105
+     ],
+     "radius": 3,
+     "keep": 0.55,
+     "shade": 0.92,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: whitish/yellow blotches (bright RGB clusters) pulled to the local stubble median and toned slightly darker so the band reads as fine even low-contrast stipple, not a white veil; alpha (stipple pattern) unchanged; ramped in by strips"
     },
     {
      "op": "levels",
-     "name": "C4 boy_boy-buzz_front__S01 temple-r middle: firm, trim haze (light colours)",
+     "name": "C4 r3 S01/S02 temples + forehead edge light stubble veil thinned (strip 3)",
      "box": [
-      294,
-      120,
-      316,
-      132
+      186,
+      105,
+      330,
+      110
      ],
-     "lo": 0.05,
-     "hi": 0.8,
+     "lo": 0.04,
+     "hi": 1.16,
      "colours": [
       "hc-blonde",
       "hc-platinum"
      ],
-     "why": "C4 (C3 inspection: light-colour side band reads as a grey/yellow speckled veil; dark colours read as normal stubble): transition: alpha remapped (a-0.05)/0.75, so the band keeps its softness but loses the thinnest film. Blonde/platinum only; stubble silhouette kept"
+     "why": "light-colour stubble: the near-opaque pale clusters read as white paint; a slightly thinner veil lets the skin through as fine stipple (ramped in by strips so no edge appears)"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S01/S02 temples + forehead edge light stubble evened + toned (strip 3)",
+     "box": [
+      186,
+      105,
+      330,
+      110
+     ],
+     "radius": 3,
+     "keep": 0.4,
+     "shade": 0.89,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: whitish/yellow blotches (bright RGB clusters) pulled to the local stubble median and toned slightly darker so the band reads as fine even low-contrast stipple, not a white veil; alpha (stipple pattern) unchanged; ramped in by strips"
     },
     {
      "op": "levels",
-     "name": "C4 boy_boy-buzz_front__S01 temple-r lower tail: trim haze (light colours)",
+     "name": "C4 r3 S01/S02 temples + forehead edge light stubble veil thinned (strip 4)",
      "box": [
-      294,
-      132,
-      316,
-      152
+      186,
+      110,
+      330,
+      158
      ],
-     "lo": 0.15,
-     "hi": 1.0,
+     "lo": 0.04,
+     "hi": 1.18,
      "colours": [
       "hc-blonde",
       "hc-platinum"
      ],
-     "why": "C4 (C3 inspection: light-colour side band reads as a grey/yellow speckled veil; dark colours read as normal stubble): the sideburn tail toward eye level keeps its stubble shape but loses its faintest film ((a-0.15)/0.85), so it fades out cleanly instead of as a speckled veil. Blonde/platinum only; stubble silhouette kept"
+     "why": "light-colour stubble: the near-opaque pale clusters read as white paint; a slightly thinner veil lets the skin through as fine stipple (ramped in by strips so no edge appears)"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S01/S02 temples + forehead edge light stubble evened + toned (strip 4)",
+     "box": [
+      186,
+      110,
+      330,
+      158
+     ],
+     "radius": 3,
+     "keep": 0.35,
+     "shade": 0.87,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: whitish/yellow blotches (bright RGB clusters) pulled to the local stubble median and toned slightly darker so the band reads as fine even low-contrast stipple, not a white veil; alpha (stipple pattern) unchanged; ramped in by strips"
     }
    ],
    "why_c4": "C4: C3 ops kept verbatim, C4 ops appended (names start with \"C4 <site>\")"
@@ -7604,6 +11037,39 @@
       "hc-platinum"
      ],
      "why": "C4 S01: the sideburn wedge between temple and ear is painted in a dark shadow tone that in blonde/platinum reads as a mottled grey-taupe veil rather than hair. Its mean colour is moved halfway toward the hair directly above (texture and alpha kept, ramped in over 3 px), only in the two light colours; dark colours already read it as shadow."
+    },
+    {
+     "op": "levels",
+     "name": "C4 r3 pf-ear light colours: see-through grey veil of the sideburn wedge made into its strands",
+     "box": [
+      199,
+      158,
+      212,
+      177
+     ],
+     "lo": 0.3,
+     "hi": 0.8,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "r3: in blonde/platinum the lower part of the hair wedge above/beside the ear is painted half-transparent (alpha 0.3-0.8) over the skin, so it reads as a mottled grey veil; in these two colours the faintest haze (alpha <= 0.3) goes and the drawn strands become opaque in their own shape and colour (straight-alpha RGB kept)."
+    },
+    {
+     "op": "islands",
+     "name": "C4 r3 pf-ear light colours: isolated light flecks at the wedge edge",
+     "box": [
+      192,
+      155,
+      212,
+      178
+     ],
+     "max_px": 4,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "r3: after the veil is cleaned, tiny detached light flecks left at the wedge edge (against the background or the skin) are removed."
     }
    ]
   },
@@ -8085,6 +11551,52 @@
       "hc-platinum"
      ],
      "why": "C4 r2 (C3->C4 V2-HQ-10 regression, platinum): the transplanted strand texture brought strand highlights onto the blocks' soft top edge (y 215-223), where they read as a thin light rim at 4x. Exterior soft-edge pixels lighter than the nearest opaque hair take that colour; alpha unchanged; light colours only."
+    },
+    {
+     "op": "tone",
+     "name": "C4 r3 lf-nape left lock: grey-taupe shading lifted toward the platinum/blonde hair",
+     "box": [
+      237,
+      213,
+      247,
+      233
+     ],
+     "ref_box": [
+      228,
+      217,
+      237,
+      229
+     ],
+     "k": 0.7,
+     "ramp": 2,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "r3: the C4 nape lock left of the neck carries a 5-px contact-shadow rim (x0.55) that in platinum turns the lock and its tip over the shirt line into a grey-taupe smudge; in the two light colours its mean colour is moved 70% of the way toward the hair beside it, keeping the strand texture and a lighter shadow toward the neck."
+    },
+    {
+     "op": "tone",
+     "name": "C4 r3 lf-nape right lock: grey-taupe shading lifted toward the platinum/blonde hair",
+     "box": [
+      266,
+      211,
+      277,
+      233
+     ],
+     "ref_box": [
+      276,
+      216,
+      285,
+      228
+     ],
+     "k": 0.7,
+     "ramp": 2,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "r3: same on the nape lock right of the neck (the narrow flat taupe strip next to the neck and the tip over the shirt line)."
     }
    ]
   },
@@ -8325,6 +11837,23 @@
       "hc-platinum"
      ],
      "why": "C4 r3 (contamination review UNCERTAIN, confirmed by Claude at 8x): after the tone pass the semi-opaque edge column (alpha 0.45-0.94, x 200-204) still alternates cream and tan pixels, a dotted line at zoom. Each such pixel that differs from the median of its 5x5 opaque-hair neighbourhood takes that median; alpha unchanged; light colours only."
+    },
+    {
+     "op": "contour",
+     "name": "C4 r3 S01/S02 fringe lower edge: lock-tip rim toned (light colours)",
+     "box": [
+      244,
+      94,
+      292,
+      106
+     ],
+     "rim_px": 3,
+     "rim_shade": 0.66,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "the fringe's lower lock tips are drawn as a lighter edge row; in platinum (and faintly blonde) that row is lighter than the skin and reads as a dotted whitish fringe line. Toning the last 2 px toward the fringe shade (as in brown, where the tip row is a mid-tone) keeps the lock-tip drawing but removes the white line; alpha unchanged"
     }
    ],
    "why_c4": "C4: C3 ops kept verbatim, C4 ops appended (names start with \"C4 <site>\")"
@@ -8578,6 +12107,148 @@
      "max_px": 60,
      "shield_remove_only": true,
      "why": "detached 52-px hair sliver lying along the left brow tail; the brow is plate art and stays untouched: only the hair speck lying on it is removed (reviewer: isolate the hair-plane contribution, preserve base brow pixels)"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 spiky-wave-S01 fringe lower edge: one clean continuous lock-tip rim (light colours)",
+     "box": [
+      222,
+      92,
+      284,
+      104
+     ],
+     "polygon": [
+      [
+       220,
+       99.0
+      ],
+      [
+       224,
+       98.0
+      ],
+      [
+       229,
+       97.0
+      ],
+      [
+       235,
+       96.0
+      ],
+      [
+       244,
+       97.0
+      ],
+      [
+       253,
+       96.0
+      ],
+      [
+       256,
+       95.0
+      ],
+      [
+       260,
+       94.0
+      ],
+      [
+       264,
+       93.0
+      ],
+      [
+       275,
+       94.0
+      ],
+      [
+       278,
+       95.0
+      ],
+      [
+       280,
+       96.0
+      ],
+      [
+       282,
+       97.0
+      ],
+      [
+       284,
+       98.0
+      ],
+      [
+       285,
+       99.0
+      ],
+      [
+       285,
+       102.5
+      ],
+      [
+       284,
+       101.5
+      ],
+      [
+       282,
+       100.5
+      ],
+      [
+       280,
+       99.5
+      ],
+      [
+       278,
+       98.5
+      ],
+      [
+       275,
+       97.5
+      ],
+      [
+       264,
+       96.5
+      ],
+      [
+       260,
+       97.5
+      ],
+      [
+       256,
+       98.5
+      ],
+      [
+       253,
+       99.5
+      ],
+      [
+       244,
+       100.5
+      ],
+      [
+       235,
+       99.5
+      ],
+      [
+       229,
+       100.5
+      ],
+      [
+       224,
+       101.5
+      ],
+      [
+       220,
+       102.5
+      ]
+     ],
+     "amin": 0.05,
+     "amax": 1.0,
+     "radius": 2,
+     "keep": 0.3,
+     "shade": 0.93,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "C4 r3 (C4 inspection: in blonde/platinum the fringe edge on the forehead is a beaded/stippled row of whitish pixels after the C4 dematte + rim): the last ~2 px of the fringe edge (a band along the edge) take their local hair median, slightly shaded, keeping alpha and a little texture, so the fringe ends in one clean continuous lock-tip edge instead of alternating light/dark beads; light colours only."
     }
    ],
    "why_c4": "C4: C3 ops kept verbatim, C4 ops appended (names start with \"C4 <site>\")"
@@ -8658,6 +12329,123 @@
      "max_px": 70,
      "shield_remove_only": true,
      "why": "detached 65-px hair sliver lying on the lower-left brow limb (all 8 colours); the brow is plate art and stays untouched: only the hair speck lying on it is removed (reviewer: isolate the hair-plane contribution, preserve base brow pixels)"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S02 sideburn fade: pale clusters evened (light colours)",
+     "box": [
+      180,
+      108,
+      212,
+      150
+     ],
+     "radius": 2,
+     "keep": 0.5,
+     "shade": 1.0,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "near-white clusters in the light-colour fade/sideburn pulled halfway to the local hair median (alpha unchanged) so the fade reads as even fine hair, not a whitish fuzz band"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S02 sideburn fade: fade toned toward a mid-tone (light colours, strip 0)",
+     "box": [
+      180,
+      110,
+      212,
+      118
+     ],
+     "radius": 1,
+     "keep": 1.0,
+     "shade": 0.96,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "pure shade (texture and alpha kept): the light-colour fade toward the shaved skin is drawn lighter than the skin and reads as a whitish band; it is toned progressively darker toward its end (strips grade the shade so no edge appears), as the brown fade darkens"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S02 sideburn fade: fade toned toward a mid-tone (light colours, strip 1)",
+     "box": [
+      180,
+      118,
+      212,
+      126
+     ],
+     "radius": 1,
+     "keep": 1.0,
+     "shade": 0.92,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "pure shade (texture and alpha kept): the light-colour fade toward the shaved skin is drawn lighter than the skin and reads as a whitish band; it is toned progressively darker toward its end (strips grade the shade so no edge appears), as the brown fade darkens"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S02 sideburn fade: fade toned toward a mid-tone (light colours, strip 2)",
+     "box": [
+      180,
+      126,
+      212,
+      134
+     ],
+     "radius": 1,
+     "keep": 1.0,
+     "shade": 0.88,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "pure shade (texture and alpha kept): the light-colour fade toward the shaved skin is drawn lighter than the skin and reads as a whitish band; it is toned progressively darker toward its end (strips grade the shade so no edge appears), as the brown fade darkens"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S02 sideburn fade: fade toned toward a mid-tone (light colours, strip 3)",
+     "box": [
+      180,
+      134,
+      212,
+      150
+     ],
+     "radius": 1,
+     "keep": 1.0,
+     "shade": 0.84,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "pure shade (texture and alpha kept): the light-colour fade toward the shaved skin is drawn lighter than the skin and reads as a whitish band; it is toned progressively darker toward its end (strips grade the shade so no edge appears), as the brown fade darkens"
+    },
+    {
+     "op": "contour",
+     "name": "C4 r3 S02 sideburn fade: outer silhouette rim toned (light colours)",
+     "box": [
+      180,
+      100,
+      196,
+      150
+     ],
+     "rim_px": 1,
+     "rim_shade": 0.82,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "near-white pixels on the outer silhouette read as a light rim over dark backgrounds; the 1-px rim takes a slightly darker cartoon-rim shade (alpha unchanged)"
     }
    ],
    "why_c4": "C4: C3 ops kept verbatim, C4 ops appended (names start with \"C4 <site>\")"
@@ -8690,57 +12478,6 @@
       512
      ],
      "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
-    },
-    {
-     "op": "levels",
-     "name": "C4 boy_boy-buzz_wave__S02 temple-l upper band: firm up (light colours)",
-     "box": [
-      186,
-      96,
-      232,
-      125
-     ],
-     "lo": 0.0,
-     "hi": 0.65,
-     "colours": [
-      "hc-blonde",
-      "hc-platinum"
-     ],
-     "why": "C4 (C3 inspection: light-colour side band reads as a grey/yellow speckled veil; dark colours read as normal stubble): the translucent band where it runs down the temple is firmed (alpha/0.65) so it composites as platinum/blonde hair, not as a desaturating grey/yellow film over the skin. Blonde/platinum only; stubble silhouette kept"
-    },
-    {
-     "op": "levels",
-     "name": "C4 boy_boy-buzz_wave__S02 temple-l middle: firm, trim haze (light colours)",
-     "box": [
-      186,
-      125,
-      226,
-      140
-     ],
-     "lo": 0.05,
-     "hi": 0.8,
-     "colours": [
-      "hc-blonde",
-      "hc-platinum"
-     ],
-     "why": "C4 (C3 inspection: light-colour side band reads as a grey/yellow speckled veil; dark colours read as normal stubble): transition: alpha remapped (a-0.05)/0.75, so the band keeps its softness but loses the thinnest film. Blonde/platinum only; stubble silhouette kept"
-    },
-    {
-     "op": "levels",
-     "name": "C4 boy_boy-buzz_wave__S02 temple-l lower tail: trim haze (light colours)",
-     "box": [
-      186,
-      140,
-      226,
-      164
-     ],
-     "lo": 0.15,
-     "hi": 1.0,
-     "colours": [
-      "hc-blonde",
-      "hc-platinum"
-     ],
-     "why": "C4 (C3 inspection: light-colour side band reads as a grey/yellow speckled veil; dark colours read as normal stubble): the sideburn tail toward eye level keeps its stubble shape but loses its faintest film ((a-0.15)/0.85), so it fades out cleanly instead of as a speckled veil. Blonde/platinum only; stubble silhouette kept"
     },
     {
      "op": "levels",
@@ -8792,6 +12529,376 @@
       "hc-platinum"
      ],
      "why": "C4: after trimming the strip's film, a 1-2 px crumb is left detached below the lock tip; removed"
+    },
+    {
+     "op": "levels",
+     "name": "C4 r3 S02 temple-l light stubble veil thinned (strip 0)",
+     "box": [
+      176,
+      92,
+      234,
+      97
+     ],
+     "lo": 0.04,
+     "hi": 1.03,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: the near-opaque pale clusters read as white paint; a slightly thinner veil lets the skin through as fine stipple (ramped in by strips so no edge appears)"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S02 temple-l light stubble evened + toned (strip 0)",
+     "box": [
+      176,
+      92,
+      234,
+      97
+     ],
+     "radius": 3,
+     "keep": 0.85,
+     "shade": 0.98,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: whitish/yellow blotches (bright RGB clusters) pulled to the local stubble median and toned slightly darker so the band reads as fine even low-contrast stipple, not a white veil; alpha (stipple pattern) unchanged; ramped in by strips"
+    },
+    {
+     "op": "levels",
+     "name": "C4 r3 S02 temple-l light stubble veil thinned (strip 1)",
+     "box": [
+      176,
+      97,
+      234,
+      102
+     ],
+     "lo": 0.04,
+     "hi": 1.07,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: the near-opaque pale clusters read as white paint; a slightly thinner veil lets the skin through as fine stipple (ramped in by strips so no edge appears)"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S02 temple-l light stubble evened + toned (strip 1)",
+     "box": [
+      176,
+      97,
+      234,
+      102
+     ],
+     "radius": 3,
+     "keep": 0.7,
+     "shade": 0.95,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: whitish/yellow blotches (bright RGB clusters) pulled to the local stubble median and toned slightly darker so the band reads as fine even low-contrast stipple, not a white veil; alpha (stipple pattern) unchanged; ramped in by strips"
+    },
+    {
+     "op": "levels",
+     "name": "C4 r3 S02 temple-l light stubble veil thinned (strip 2)",
+     "box": [
+      176,
+      102,
+      234,
+      107
+     ],
+     "lo": 0.04,
+     "hi": 1.12,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: the near-opaque pale clusters read as white paint; a slightly thinner veil lets the skin through as fine stipple (ramped in by strips so no edge appears)"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S02 temple-l light stubble evened + toned (strip 2)",
+     "box": [
+      176,
+      102,
+      234,
+      107
+     ],
+     "radius": 3,
+     "keep": 0.55,
+     "shade": 0.92,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: whitish/yellow blotches (bright RGB clusters) pulled to the local stubble median and toned slightly darker so the band reads as fine even low-contrast stipple, not a white veil; alpha (stipple pattern) unchanged; ramped in by strips"
+    },
+    {
+     "op": "levels",
+     "name": "C4 r3 S02 temple-l light stubble veil thinned (strip 3)",
+     "box": [
+      176,
+      107,
+      234,
+      112
+     ],
+     "lo": 0.04,
+     "hi": 1.16,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: the near-opaque pale clusters read as white paint; a slightly thinner veil lets the skin through as fine stipple (ramped in by strips so no edge appears)"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S02 temple-l light stubble evened + toned (strip 3)",
+     "box": [
+      176,
+      107,
+      234,
+      112
+     ],
+     "radius": 3,
+     "keep": 0.4,
+     "shade": 0.89,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: whitish/yellow blotches (bright RGB clusters) pulled to the local stubble median and toned slightly darker so the band reads as fine even low-contrast stipple, not a white veil; alpha (stipple pattern) unchanged; ramped in by strips"
+    },
+    {
+     "op": "levels",
+     "name": "C4 r3 S02 temple-l light stubble veil thinned (strip 4)",
+     "box": [
+      176,
+      112,
+      234,
+      170
+     ],
+     "lo": 0.04,
+     "hi": 1.18,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: the near-opaque pale clusters read as white paint; a slightly thinner veil lets the skin through as fine stipple (ramped in by strips so no edge appears)"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S02 temple-l light stubble evened + toned (strip 4)",
+     "box": [
+      176,
+      112,
+      234,
+      170
+     ],
+     "radius": 3,
+     "keep": 0.35,
+     "shade": 0.87,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: whitish/yellow blotches (bright RGB clusters) pulled to the local stubble median and toned slightly darker so the band reads as fine even low-contrast stipple, not a white veil; alpha (stipple pattern) unchanged; ramped in by strips"
+    },
+    {
+     "op": "levels",
+     "name": "C4 r3 S01 temple-r light stubble veil thinned (strip 0)",
+     "box": [
+      268,
+      86,
+      312,
+      91
+     ],
+     "lo": 0.04,
+     "hi": 1.03,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: the near-opaque pale clusters read as white paint; a slightly thinner veil lets the skin through as fine stipple (ramped in by strips so no edge appears)"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S01 temple-r light stubble evened + toned (strip 0)",
+     "box": [
+      268,
+      86,
+      312,
+      91
+     ],
+     "radius": 3,
+     "keep": 0.85,
+     "shade": 0.98,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: whitish/yellow blotches (bright RGB clusters) pulled to the local stubble median and toned slightly darker so the band reads as fine even low-contrast stipple, not a white veil; alpha (stipple pattern) unchanged; ramped in by strips"
+    },
+    {
+     "op": "levels",
+     "name": "C4 r3 S01 temple-r light stubble veil thinned (strip 1)",
+     "box": [
+      268,
+      91,
+      312,
+      96
+     ],
+     "lo": 0.04,
+     "hi": 1.07,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: the near-opaque pale clusters read as white paint; a slightly thinner veil lets the skin through as fine stipple (ramped in by strips so no edge appears)"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S01 temple-r light stubble evened + toned (strip 1)",
+     "box": [
+      268,
+      91,
+      312,
+      96
+     ],
+     "radius": 3,
+     "keep": 0.7,
+     "shade": 0.95,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: whitish/yellow blotches (bright RGB clusters) pulled to the local stubble median and toned slightly darker so the band reads as fine even low-contrast stipple, not a white veil; alpha (stipple pattern) unchanged; ramped in by strips"
+    },
+    {
+     "op": "levels",
+     "name": "C4 r3 S01 temple-r light stubble veil thinned (strip 2)",
+     "box": [
+      268,
+      96,
+      312,
+      101
+     ],
+     "lo": 0.04,
+     "hi": 1.12,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: the near-opaque pale clusters read as white paint; a slightly thinner veil lets the skin through as fine stipple (ramped in by strips so no edge appears)"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S01 temple-r light stubble evened + toned (strip 2)",
+     "box": [
+      268,
+      96,
+      312,
+      101
+     ],
+     "radius": 3,
+     "keep": 0.55,
+     "shade": 0.92,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: whitish/yellow blotches (bright RGB clusters) pulled to the local stubble median and toned slightly darker so the band reads as fine even low-contrast stipple, not a white veil; alpha (stipple pattern) unchanged; ramped in by strips"
+    },
+    {
+     "op": "levels",
+     "name": "C4 r3 S01 temple-r light stubble veil thinned (strip 3)",
+     "box": [
+      268,
+      101,
+      312,
+      106
+     ],
+     "lo": 0.04,
+     "hi": 1.16,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: the near-opaque pale clusters read as white paint; a slightly thinner veil lets the skin through as fine stipple (ramped in by strips so no edge appears)"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S01 temple-r light stubble evened + toned (strip 3)",
+     "box": [
+      268,
+      101,
+      312,
+      106
+     ],
+     "radius": 3,
+     "keep": 0.4,
+     "shade": 0.89,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: whitish/yellow blotches (bright RGB clusters) pulled to the local stubble median and toned slightly darker so the band reads as fine even low-contrast stipple, not a white veil; alpha (stipple pattern) unchanged; ramped in by strips"
+    },
+    {
+     "op": "levels",
+     "name": "C4 r3 S01 temple-r light stubble veil thinned (strip 4)",
+     "box": [
+      268,
+      106,
+      312,
+      130
+     ],
+     "lo": 0.04,
+     "hi": 1.18,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: the near-opaque pale clusters read as white paint; a slightly thinner veil lets the skin through as fine stipple (ramped in by strips so no edge appears)"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S01 temple-r light stubble evened + toned (strip 4)",
+     "box": [
+      268,
+      106,
+      312,
+      130
+     ],
+     "radius": 3,
+     "keep": 0.35,
+     "shade": 0.87,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble: whitish/yellow blotches (bright RGB clusters) pulled to the local stubble median and toned slightly darker so the band reads as fine even low-contrast stipple, not a white veil; alpha (stipple pattern) unchanged; ramped in by strips"
     }
    ],
    "why_c4": "C4: C3 ops kept verbatim, C4 ops appended (names start with \"C4 <site>\")"
@@ -8868,6 +12975,27 @@
      "lo": 0.25,
      "hi": 0.6,
      "why": "C4 review (UNCERTAIN): the lowest curls above the near ear are drawn at alpha ~0.5-0.8, so in platinum they composite as a smooth grey-beige veil over the ear top. Alpha remapped so the curls are opaque in their own drawn shape and colour (shadowed curl), faint haze <= 0.25 removed; the ear rim keeps its outline."
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 ear: cream fleck where the curls meet the ear rim (light colours)",
+     "box": [
+      200,
+      164,
+      209,
+      168
+     ],
+     "radius": 2,
+     "keep": 0.2,
+     "shade": 0.95,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-lightbrown",
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "the soft edge pixels of the curl tip on the ear rim are drawn near-white (up to 250 vs ~130 curl shade) and read as a cream dot on the ear in the light colours; they take the local curl tone (alpha unchanged)"
     }
    ],
    "why_c4": "C3 entry kept verbatim; C4 ops appended (named C4 <site>)"
@@ -8903,7 +13031,7 @@
     },
     {
      "op": "contour",
-     "name": "C4 boy_boy-spiky_walk__S02 nape: cut straight wedge edge into tapered spikes",
+     "name": "C4 r3 spiky-walk-S02 shorter nape tufts peeking from behind the jaw: outline",
      "box": [
       214,
       188,
@@ -8913,70 +13041,154 @@
      "keep_polygon": [
       [
        214,
-       150
-      ],
-      [
-       252,
-       150
-      ],
-      [
-       252,
-       205.5
-      ],
-      [
-       247.5,
-       205.5
-      ],
-      [
-       243,
-       206.5
-      ],
-      [
-       239.5,
-       208
-      ],
-      [
-       236.5,
-       210.5
-      ],
-      [
-       237.5,
-       206
-      ],
-      [
-       233,
-       204.5
-      ],
-      [
-       229.5,
-       205
-      ],
-      [
-       225.5,
-       207
-      ],
-      [
-       227,
-       202.5
-      ],
-      [
-       224.5,
-       200
-      ],
-      [
-       222.5,
-       198
+       188
       ],
       [
        214,
-       198
+       194.0
+      ],
+      [
+       226,
+       194.0
+      ],
+      [
+       229.0,
+       195.4
+      ],
+      [
+       229.3,
+       196.34
+      ],
+      [
+       229.7,
+       197.22
+      ],
+      [
+       230.22,
+       198.06
+      ],
+      [
+       230.86,
+       198.86
+      ],
+      [
+       231.6,
+       199.6
+      ],
+      [
+       232.29,
+       199.78
+      ],
+      [
+       232.91,
+       199.82
+      ],
+      [
+       233.47,
+       199.74
+      ],
+      [
+       233.97,
+       199.54
+      ],
+      [
+       234.4,
+       199.2
+      ],
+      [
+       234.84,
+       200.25
+      ],
+      [
+       235.36,
+       201.31
+      ],
+      [
+       235.96,
+       202.39
+      ],
+      [
+       236.64,
+       203.49
+      ],
+      [
+       237.4,
+       204.6
+      ],
+      [
+       238.22,
+       204.53
+      ],
+      [
+       238.94,
+       204.31
+      ],
+      [
+       239.54,
+       203.95
+      ],
+      [
+       240.02,
+       203.45
+      ],
+      [
+       240.4,
+       202.8
+      ],
+      [
+       240.84,
+       203.91
+      ],
+      [
+       241.36,
+       205.01
+      ],
+      [
+       241.96,
+       206.09
+      ],
+      [
+       242.64,
+       207.15
+      ],
+      [
+       243.4,
+       208.2
+      ],
+      [
+       244.39,
+       208.06
+      ],
+      [
+       245.29,
+       207.82
+      ],
+      [
+       246.09,
+       207.46
+      ],
+      [
+       246.79,
+       206.98
+      ],
+      [
+       247.4,
+       206.4
+      ],
+      [
+       252,
+       206.6
+      ],
+      [
+       252,
+       188
       ]
      ],
-     "why": "C4 (C3 inspection: nape hair under the jaw/ear ends in a straight diagonal cut with a light rim): the lower edge of the nape lock is re-cut into two short tapered lock tips sweeping back (down-left), the spiky style's own lock shape"
+     "why": "C4 r3 (C4 inspection: the under-jaw spiky tufts are fine but still read as a separate dark patch under the jaw at 0.5x): the short nape hair seen between the ear lobe and the neck is shortened to small tapered spiky tips that peek out from behind the jaw, nothing under the ear lobe, emerging from behind the jaw ~x229 and longest beside the neck (where the nape is), sweeping back; much less dark mass below the jaw and no band along the jaw. Replaces the C4 wedge re-cut polygon."
     },
     {
      "op": "contour",
-     "name": "C4 boy_boy-spiky_walk__S02 nape: grow spike tips behind the jaw/neck",
+     "name": "C4 r3 spiky-walk-S02 shorter nape tufts peeking from behind the jaw: tips",
      "box": [
       214,
       188,
@@ -8985,68 +13197,148 @@
      ],
      "grow_polygon": [
       [
-       223.5,
-       194.5
+       214,
+       188
       ],
       [
-       229,
-       191.5
+       214,
+       194.0
       ],
       [
-       236,
-       194
+       226,
+       194.0
       ],
       [
-       247.5,
-       201
+       229.0,
+       195.4
       ],
       [
-       247.5,
-       205.5
+       229.3,
+       196.34
       ],
       [
-       243,
-       206.5
+       229.7,
+       197.22
       ],
       [
-       239.5,
-       208
+       230.22,
+       198.06
       ],
       [
-       236.5,
-       210.5
+       230.86,
+       198.86
       ],
       [
-       237.5,
-       206
+       231.6,
+       199.6
       ],
       [
-       233,
-       204.5
+       232.29,
+       199.78
       ],
       [
-       229.5,
-       205
+       232.91,
+       199.82
       ],
       [
-       225.5,
-       207
+       233.47,
+       199.74
       ],
       [
-       227,
-       202.5
+       233.97,
+       199.54
       ],
       [
-       224.5,
-       200
+       234.4,
+       199.2
       ],
       [
-       222.5,
-       198
+       234.84,
+       200.25
       ],
       [
-       222,
-       196.5
+       235.36,
+       201.31
+      ],
+      [
+       235.96,
+       202.39
+      ],
+      [
+       236.64,
+       203.49
+      ],
+      [
+       237.4,
+       204.6
+      ],
+      [
+       238.22,
+       204.53
+      ],
+      [
+       238.94,
+       204.31
+      ],
+      [
+       239.54,
+       203.95
+      ],
+      [
+       240.02,
+       203.45
+      ],
+      [
+       240.4,
+       202.8
+      ],
+      [
+       240.84,
+       203.91
+      ],
+      [
+       241.36,
+       205.01
+      ],
+      [
+       241.96,
+       206.09
+      ],
+      [
+       242.64,
+       207.15
+      ],
+      [
+       243.4,
+       208.2
+      ],
+      [
+       244.39,
+       208.06
+      ],
+      [
+       245.29,
+       207.82
+      ],
+      [
+       246.09,
+       207.46
+      ],
+      [
+       246.79,
+       206.98
+      ],
+      [
+       247.4,
+       206.4
+      ],
+      [
+       252,
+       206.6
+      ],
+      [
+       252,
+       188
       ]
      ],
      "fill_dir": [
@@ -9057,7 +13349,7 @@
      "behind_plates": true,
      "rim_px": 1,
      "rim_shade": 0.8,
-     "why": "C4: the spike tips are drawn as hair (colour carried from the nape lock above), sitting behind the jaw and neck plates so the jaw contour and neck stay as drawn; tips get the darker cartoon rim"
+     "why": "C4 r3: the spike tips are drawn as hair (colour carried from the nape lock above), behind the jaw and neck plates; darker cartoon rim on the tips. Replaces the C4 spike-tip polygon."
     },
     {
      "op": "dematte",
@@ -9105,6 +13397,19 @@
      ],
      "src_gap": 1,
      "why": "C4 (C3 inspection: 2x3 px background pocket almost enclosed in the hair near the outer silhouette, bridged by a faint strand; reads as a dot in every colour): the notch between the two lock tips is closed where it was sealed off by the faint strand, so the upper lock's underside lies on the lower lock; the open notch further left keeps its shape"
+    },
+    {
+     "op": "seal",
+     "name": "C4 r3 spiky-walk-S02 hair/jaw contact seam",
+     "box": [
+      216,
+      188,
+      250,
+      208
+     ],
+     "min_under": 0.05,
+     "span": 3,
+     "why": "C4 r3: no see-through seam where the shortened tufts meet the jaw/lobe (alpha x (1-plate) under the plate rim)."
     }
    ],
    "why_c4": "C4: C3 ops kept verbatim, C4 ops appended (names start with \"C4 <site>\")"
@@ -9184,6 +13489,123 @@
       "hc-platinum"
      ],
      "why": "C4 (C3 inspection: bright white pixels on the outer silhouette over black): exterior rim pixels lighter than the nearest opaque hair take that hair colour (alpha kept)"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S01 temple fade: pale clusters evened (light colours)",
+     "box": [
+      182,
+      112,
+      228,
+      146
+     ],
+     "radius": 2,
+     "keep": 0.5,
+     "shade": 1.0,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "near-white clusters in the light-colour fade/sideburn pulled halfway to the local hair median (alpha unchanged) so the fade reads as even fine hair, not a whitish fuzz band"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S01 temple fade: fade toned toward a mid-tone (light colours, strip 0)",
+     "box": [
+      182,
+      114,
+      228,
+      120
+     ],
+     "radius": 1,
+     "keep": 1.0,
+     "shade": 0.96,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "pure shade (texture and alpha kept): the light-colour fade toward the shaved skin is drawn lighter than the skin and reads as a whitish band; it is toned progressively darker toward its end (strips grade the shade so no edge appears), as the brown fade darkens"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S01 temple fade: fade toned toward a mid-tone (light colours, strip 1)",
+     "box": [
+      182,
+      120,
+      228,
+      126
+     ],
+     "radius": 1,
+     "keep": 1.0,
+     "shade": 0.92,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "pure shade (texture and alpha kept): the light-colour fade toward the shaved skin is drawn lighter than the skin and reads as a whitish band; it is toned progressively darker toward its end (strips grade the shade so no edge appears), as the brown fade darkens"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S01 temple fade: fade toned toward a mid-tone (light colours, strip 2)",
+     "box": [
+      182,
+      126,
+      228,
+      132
+     ],
+     "radius": 1,
+     "keep": 1.0,
+     "shade": 0.88,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "pure shade (texture and alpha kept): the light-colour fade toward the shaved skin is drawn lighter than the skin and reads as a whitish band; it is toned progressively darker toward its end (strips grade the shade so no edge appears), as the brown fade darkens"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S01 temple fade: fade toned toward a mid-tone (light colours, strip 3)",
+     "box": [
+      182,
+      132,
+      228,
+      146
+     ],
+     "radius": 1,
+     "keep": 1.0,
+     "shade": 0.84,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "pure shade (texture and alpha kept): the light-colour fade toward the shaved skin is drawn lighter than the skin and reads as a whitish band; it is toned progressively darker toward its end (strips grade the shade so no edge appears), as the brown fade darkens"
+    },
+    {
+     "op": "contour",
+     "name": "C4 r3 S01 temple fade: outer silhouette rim toned (light colours)",
+     "box": [
+      182,
+      100,
+      196,
+      142
+     ],
+     "rim_px": 1,
+     "rim_shade": 0.82,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "near-white pixels on the outer silhouette read as a light rim over dark backgrounds; the 1-px rim takes a slightly darker cartoon-rim shade (alpha unchanged)"
     }
    ],
    "why_c4": "C4: C3 ops kept verbatim, C4 ops appended (names start with \"C4 <site>\")"
@@ -9288,21 +13710,238 @@
      "why": "C4: grey/light matte pixels left on the new crown edge take the nearest hair colour"
     },
     {
-     "op": "levels",
-     "name": "C4 boy_boy-buzz_walk__S02 hairline feather: firm, trim film (light colours)",
+     "op": "even",
+     "name": "C4 r3 S02 forehead-edge fade toned (light colours, step 0)",
      "box": [
-      200,
+      196,
       96,
-      240,
-      168
+      256,
+      172
      ],
-     "lo": 0.08,
-     "hi": 0.75,
+     "polygon": [
+      [
+       252,
+       100
+      ],
+      [
+       252,
+       112
+      ],
+      [
+       240,
+       104
+      ],
+      [
+       240,
+       118
+      ],
+      [
+       232,
+       124
+      ],
+      [
+       229,
+       134
+      ],
+      [
+       227,
+       150
+      ],
+      [
+       228,
+       170
+      ],
+      [
+       202,
+       170
+      ],
+      [
+       201,
+       150
+      ],
+      [
+       203,
+       134
+      ],
+      [
+       206,
+       124
+      ],
+      [
+       214,
+       118
+      ],
+      [
+       214,
+       104
+      ]
+     ],
+     "radius": 2,
+     "keep": 1.0,
+     "shade": 0.97,
+     "amin": 0.02,
+     "amax": 1.0,
      "colours": [
       "hc-blonde",
       "hc-platinum"
      ],
-     "why": "C4 (C3 inspection: blonde/platinum hairline at the temple/forehead fades as a yellowish/grey speckled film down to brow level; dark colours read as stubble): the feathered hairline is firmed ((a-0.08)/0.67) so it reads as light hair with a soft 2-3 px edge instead of a veil; also covers the S03 stubble patch above the ear. Blonde/platinum only"
+     "why": "light-colour stubble fade at the forehead edge: the pale/whitish wash is toned slightly darker toward a neutral mid-tone (pure shade, per-pixel texture and alpha kept) in nested steps so no edge appears; it then reads as fine low-contrast stipple rather than a white veil"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S02 forehead-edge fade toned (light colours, step 1)",
+     "box": [
+      196,
+      96,
+      256,
+      172
+     ],
+     "polygon": [
+      [
+       252,
+       100
+      ],
+      [
+       252,
+       112
+      ],
+      [
+       240,
+       104
+      ],
+      [
+       240,
+       118
+      ],
+      [
+       232,
+       124
+      ],
+      [
+       229,
+       134
+      ],
+      [
+       227,
+       150
+      ],
+      [
+       228,
+       170
+      ],
+      [
+       208,
+       170
+      ],
+      [
+       207,
+       150
+      ],
+      [
+       209,
+       134
+      ],
+      [
+       212,
+       124
+      ],
+      [
+       220,
+       118
+      ],
+      [
+       220,
+       104
+      ]
+     ],
+     "radius": 2,
+     "keep": 1.0,
+     "shade": 0.96,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble fade at the forehead edge: the pale/whitish wash is toned slightly darker toward a neutral mid-tone (pure shade, per-pixel texture and alpha kept) in nested steps so no edge appears; it then reads as fine low-contrast stipple rather than a white veil"
+    },
+    {
+     "op": "even",
+     "name": "C4 r3 S02 forehead-edge fade toned (light colours, step 2)",
+     "box": [
+      196,
+      96,
+      256,
+      172
+     ],
+     "polygon": [
+      [
+       252,
+       100
+      ],
+      [
+       252,
+       112
+      ],
+      [
+       240,
+       104
+      ],
+      [
+       240,
+       118
+      ],
+      [
+       232,
+       124
+      ],
+      [
+       229,
+       134
+      ],
+      [
+       227,
+       150
+      ],
+      [
+       228,
+       170
+      ],
+      [
+       214,
+       170
+      ],
+      [
+       213,
+       150
+      ],
+      [
+       215,
+       134
+      ],
+      [
+       218,
+       124
+      ],
+      [
+       226,
+       118
+      ],
+      [
+       226,
+       104
+      ]
+     ],
+     "radius": 2,
+     "keep": 1.0,
+     "shade": 0.95,
+     "amin": 0.02,
+     "amax": 1.0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "light-colour stubble fade at the forehead edge: the pale/whitish wash is toned slightly darker toward a neutral mid-tone (pure shade, per-pixel texture and alpha kept) in nested steps so no edge appears; it then reads as fine low-contrast stipple rather than a white veil"
     }
    ],
    "why_c4": "C4: C3 ops kept verbatim, C4 ops appended (names start with \"C4 <site>\")"
@@ -9550,6 +14189,19 @@
       "hc-darkbrown"
      ],
      "why": "C4: the hair edge wrapping the ear lobe keeps a faint grey-blue light rim on dark backgrounds in black/dark brown; exterior rim pixels lighter than the nearest opaque hair take that hair colour (alpha unchanged)."
+    },
+    {
+     "op": "seal",
+     "name": "C4 r3 walk-seam nape hair/jaw contact seam",
+     "box": [
+      198,
+      188,
+      250,
+      206
+     ],
+     "min_under": 0.05,
+     "span": 3,
+     "why": "C4 r3 (C4 inspection: thin semi-transparent seam along the upper edge of the redrawn nape hair where it meets the jaw/ear-lobe skin: pink on magenta, teal on cyan, faint grey on white): the occluded hair keeps alpha x (1-plate) under the plate's anti-aliased rim; the smallest front alpha that makes the contact opaque is restored there (between opaque content only, never on the outer silhouette)."
     }
    ]
   },
@@ -10416,6 +15068,174 @@
      "rim_px": 1,
      "rim_shade": 0.8,
      "why": "C4 r2 (C3->C4 V2-BOUNDARY regression): the redrawn far-side bob end stops 1-2 px short of the neck's soft edge, so a background sliver shows in the corner between bob end and neck. The bob end now continues 3-4 px behind the neck edge as a rounded tip (behind the plates), colour from the bob above."
+    },
+    {
+     "op": "transplant",
+     "name": "C4 r3 S01 far-side bob end continued as a rounded end onto the shoulder behind the neck",
+     "box": [
+      268,
+      217,
+      302,
+      231
+     ],
+     "polygon": [
+      [
+       301,
+       219
+      ],
+      [
+       301,
+       221.2
+      ],
+      [
+       298,
+       222.4
+      ],
+      [
+       295,
+       223.1
+      ],
+      [
+       292,
+       223.7
+      ],
+      [
+       289.6,
+       224.6
+      ],
+      [
+       288.1,
+       225.6
+      ],
+      [
+       287.0,
+       225.0
+      ],
+      [
+       285,
+       225.6
+      ],
+      [
+       283,
+       226.5
+      ],
+      [
+       281.6,
+       227.6
+      ],
+      [
+       280.4,
+       227.3
+      ],
+      [
+       279.2,
+       228.7
+      ],
+      [
+       277.6,
+       230.2
+      ],
+      [
+       269.5,
+       230.2
+      ],
+      [
+       269.5,
+       219
+      ]
+     ],
+     "src_offset": [
+      8,
+      -8
+     ],
+     "mode": "under",
+     "behind_plates": true,
+     "why": "C4 r3 (inspector: the far-side bob still ends in a near-horizontal edge x274-298 y222 with a background wedge corner at the neck and ~1 px background at x273 y225-226). The bob's bottom contour now continues the curve of its outer part (rising to the right) down-left in one convex sweep with two small irregular lock tips, to meet the shoulder/collar at ~x279 y229; the end passes BEHIND the neck and collar (behind_plates), so there is no corner wedge and no sliver at the neck. Texture is this layer's own strands from 8 px up-right along the strand direction."
+    },
+    {
+     "op": "contour",
+     "name": "C4 r3 S01 bob end solid fill and lock-tip shading",
+     "box": [
+      268,
+      217,
+      302,
+      231
+     ],
+     "grow_polygon": [
+      [
+       301,
+       219
+      ],
+      [
+       301,
+       221.2
+      ],
+      [
+       298,
+       222.4
+      ],
+      [
+       295,
+       223.1
+      ],
+      [
+       292,
+       223.7
+      ],
+      [
+       289.6,
+       224.6
+      ],
+      [
+       288.1,
+       225.6
+      ],
+      [
+       287.0,
+       225.0
+      ],
+      [
+       285,
+       225.6
+      ],
+      [
+       283,
+       226.5
+      ],
+      [
+       281.6,
+       227.6
+      ],
+      [
+       280.4,
+       227.3
+      ],
+      [
+       279.2,
+       228.7
+      ],
+      [
+       277.6,
+       230.2
+      ],
+      [
+       269.5,
+       230.2
+      ],
+      [
+       269.5,
+       219
+      ]
+     ],
+     "behind_plates": true,
+     "fill_dir": [
+      1,
+      -1
+     ],
+     "src_gap": 2,
+     "rim_px": 1.5,
+     "rim_shade": 0.8,
+     "why": "C4 r3: fills any low-alpha source pixels inside the new end (colour from up-right along the strands, behind the plates) and darkens the last 1.5 px toward the new edge like the other bob lock ends."
     }
    ]
   },
