@@ -34,7 +34,8 @@ from hq_measure import measure_case, gaps, EPS
 from hq_v2 import Ctx, run_case, REGIONS
 from hq_evidence import zoom, label
 
-SITES = json.loads((Path(__file__).resolve().parent / 'proto_d03_sites_r2.json').read_text())
+HERE = Path(__file__).resolve().parent
+SITES = json.loads((HERE / 'proto_d03_sites_r2.json').read_text())
 BGS = ('white', 'black', 'magenta', 'checker')
 
 
@@ -77,6 +78,22 @@ def site_masks(case, F, Bvis, sk, ref, C, p2):
             seed = p2['defect'] & cand
             lab, _ = ndimage.label(cand, np.ones((3, 3), bool))
             R = np.isin(lab, np.unique(lab[seed])[np.unique(lab[seed]) > 0])
+        elif s['kind'] == 'close':
+            # contour proposal: grey-level closing of the composite alpha inside the box (radius r), drawn
+            # BEHIND the plates as hair. Patch alpha pa = (Cg - C) / (1 - C) makes the composite equal the
+            # closed alpha exactly, so the new contour keeps an anti-aliased edge. May fill intent pixels and
+            # may move the outline: it is explicit new contour art for picture-first review.
+            Cg = ndimage.grey_closing(C, footprint=disk(s.get('radius', 2)))
+            A = np.clip((Cg - C) / np.maximum(1 - C, 1e-6), 0, 1) * bm
+            if s.get('binarize'):
+                # solid fill; the outline keeps the existing art's own anti-aliased rims
+                A = (A >= 0.5).astype(np.float32)
+            A = np.where(A >= 0.1, A, 0)          # no near-invisible crumbs
+            R = A > 0
+            s['_alpha'] = A
+        elif s['kind'] == 'enclosed':
+            # every qualifying pixel in the box (used for plate cut-outs larger than the hair piece)
+            R = cand
         else:
             pl = skin_solid if s.get('plate') == 'skin' else plate_solid
             R = cand & ndimage.binary_dilation(hair_solid, disk(2)) & ndimage.binary_dilation(pl, disk(2))
@@ -96,6 +113,19 @@ def patch_colour(F, B, R, shade):
     sm = np.stack([ndimage.uniform_filter(np.where(R, rgb[..., i], 0), 3) for i in range(3)], -1) / np.maximum(w, 1e-6)[..., None]
     P = np.zeros(F.shape, np.float32)
     P[..., :3][R] = np.clip(sm[R], 0, 1); P[..., 3][R] = 1.0
+    return P
+
+
+def nearest_colour(F, sk, of, R, shade):
+    """Fill colour from the nearest opaque neighbour, hair (x shade) or plate (unshaded): the seam closes
+    toward both sides, so neither the hair piece nor the plate grows as a whole."""
+    hair = ndimage.binary_erosion(F[..., 3] >= 0.98, disk(1))
+    plates = composite([sk, of])
+    pc = ndimage.binary_erosion(plates[..., 3] >= 0.98, disk(1)) & ~hair
+    src = np.where(hair[..., None], F[..., :3] * shade, plates[..., :3])
+    _, (iy, ix) = ndimage.distance_transform_edt(~(hair | pc), return_indices=True)
+    P = np.zeros(F.shape, np.float32)
+    P[..., :3][R] = src[iy, ix][R]; P[..., 3][R] = 1.0
     return P
 
 
@@ -155,7 +185,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--case', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--base-patch'); ap.add_argument('--site')
+    ap.add_argument('--sites-file', help='alternative site file (default proto_d03_sites_r2.json)')
+    ap.add_argument('--revision', default='r2')
+    ap.add_argument('--front', help='a modified COPY of the front layer (e.g. hq_proto_debris output) to use after')
     a = ap.parse_args(argv)
+    global SITES
+    if a.sites_file:
+        SITES = json.loads((HERE / a.sites_file).read_text())
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     shade = SITES['shade']
     ctx = Ctx()
@@ -184,17 +220,39 @@ def main(argv=None):
     Ct = composite([np.where(Rnew[..., None], 1.0, 0.0) * np.array([0, 0, 0, 1], np.float32)] + ([B0] if B0 is not None else []) + [sk, of, F])[..., 3]
     vis_bg = exterior(Ct) | ((Ct < 0.5) & ~Rnew)
     taper = Rnew & ndimage.binary_dilation(vis_bg, np.ones((3, 3), bool))
+    closeR = np.zeros_like(Rnew)
     for s_, Rs in sites:
-        if (taper & Rs).sum() > 4:
-            Rnew &= ~Rs; taper &= ~Rs
-            print('site rejected, exposed edge too long:', s_['name'])
+        if s_['kind'] == 'close':
+            closeR |= Rs & Rnew
+    taper &= ~closeR
+    rejected = []
+    for s_, Rs in sites:
+        if s_['kind'] != 'close' and (taper & Rs).sum() > 4:
+            # a rejected site never removes pixels that an overlapping close site owns
+            Rnew &= ~(Rs & ~closeR); taper &= ~Rs
+            rejected.append(s_['name'])
+            print('site rejected, exposed edge too long:', s_['name'], file=sys.stderr)
     Pn = patch_colour(F, B0, Rnew, shade)
+    for s_, Rs in sites:
+        if s_.get('colour') == 'nearest':
+            Pq = nearest_colour(F, sk, of, Rs & Rnew, shade)
+            Pn = np.where((Rs & Rnew)[..., None], Pq, Pn)
     Pn[..., 3][taper] = 0.5
+    for s_, Rs in sites:
+        if s_['kind'] == 'close':
+            m = Rs & Rnew
+            Pn[..., 3][m] = s_['_alpha'][m]
     P = np.where(Rnew[..., None], Pn, P)
     P = q8(P)
     R = P[..., 3] > 0
+    if not R.any() and B0 is None and not a.front:
+        # every site was rejected or empty: no layer is written and the case stays as published
+        write_json(out / 'PROTO_QA.json', {'case': c['id'], 'revision': a.revision, 'no_change': True,
+                   'rejected_sites': rejected, 'sites': [s_['name'] for s_, _ in sites]})
+        print(json.dumps({'no_change': True, 'rejected_sites': rejected}))
+        return 0
     newback = q8(composite([P, B0])) if B0 is not None else P
-    tag = f"hair-{c['style']}-{c['color']}-back-d03proto-r2"
+    tag = f"hair-{c['style']}-{c['color']}-back-d03proto-{a.revision}"
     for ext, kw in (('png', {}), ('webp', dict(lossless=True, exact=True, quality=100, method=6))):
         Image.fromarray((newback * 255).round().astype(np.uint8), 'RGBA').save(out / f'{tag}.{ext}', **kw)
     Nb = np.asarray(Image.open(out / f'{tag}.webp').convert('RGBA')).astype(np.float32) / 255
@@ -202,9 +260,10 @@ def main(argv=None):
     Image.fromarray((P * 255).round().astype(np.uint8), 'RGBA').save(out / 'patch_only.png')
     Image.fromarray((R * 255).astype(np.uint8)).save(out / 'change_mask.png')
 
-    t = run_case(ctx, c, F, Nb)
-    p1a = measure_case(F, Nb, sk, of, M, lm, ref)[2]
-    before = composite(([B0] if B0 is not None else []) + [sk, of, F]); after = composite([Nb, sk, of, F])
+    Fa = np.asarray(Image.open(a.front).convert('RGBA')).astype(np.float32) / 255 if a.front else F
+    front_changed = np.abs(Fa - F).max(-1) > 0.5 / 255
+    t = run_case(ctx, c, Fa, Nb)
+    before = composite(([B0] if B0 is not None else []) + [sk, of, F]); after = composite([Nb, sk, of, Fa])
     pm = lambda x: np.concatenate([x[..., :3] * x[..., 3:], x[..., 3:]], -1)
     diff = np.abs(pm(after) - pm(before)).max(-1)
     changed = diff > 0.5 / 255
@@ -228,12 +287,13 @@ def main(argv=None):
         newp[k] = int((p2a[k] & ~p2b.get(k, np.zeros_like(R))).sum()) if k in p2a else 0
     v1keys = ['seam_px', 'opening_px', 'seam_bg_energy', 'leak_px_total', 'faint_haze_px', 'fringe_light_px', 'skin_matte_px', 'island_px', 'transition_ratio']
     reg = lambda r, kind: {n: r[f'v2_{kind}_px_{n}'] for n in list(REGIONS) + ['other'] if r[f'v2_{kind}_px_{n}']}
-    qa = {'case': c['id'], 'revision': 'r2', 'shade': shade, 'layer_file': f'{tag}.webp',
+    qa = {'case': c['id'], 'revision': a.revision, 'shade': shade, 'layer_file': f'{tag}.webp',
           'published_layers_unchanged': hashes,
           'patch': {'px': int(R.sum()), 'from_base_patch_px': int(Rbase.sum()), 'new_px': int(Rnew.sum()), 'tapered_end_px': int(taper.sum()), 'bbox': bbox(R) if R.any() else None,
                     'webp_sha256': sha((out / f'{tag}.webp').read_bytes()), 'lossless_roundtrip_exact': True},
-          'sites': site_rows, 'left_unfilled': leave_rows,
-          'composite_change': {'pixels_changed': int(changed.sum()), 'changed_outside_mask': int((changed & ~R).sum())},
+          'sites': site_rows, 'rejected_sites': rejected, 'left_unfilled': leave_rows,
+          'composite_change': {'pixels_changed': int(changed.sum()), 'changed_outside_mask': int((changed & ~R & ~front_changed).sum()),
+                               'front_copy_px_changed': int(front_changed.sum()), 'front_copy': a.front and Path(a.front).name},
           'silhouette': {'new_C>=0.5_px': int(((C1 >= 0.5) & ~(C0 >= 0.5)).sum()), 'new_outside_reference_outline_px': int(((C1 >= 0.5) & ~inside0).sum()),
                          'patch_px_on_new_outline': int((R & ndimage.binary_dilation(ext1, np.ones((3, 3), bool)) & changed).sum()),
                          'alpha_decreased_px': int((C1 < C0 - 1e-6).sum())},
@@ -287,8 +347,13 @@ def main(argv=None):
     rows = [[tile(flatten(F, chk), zb, k, 'front hair (published, unchanged)'), tile(flatten(sk, chk), zb, k, 'skin plate'), tile(flatten(of, chk), zb, k, 'outfit plate')],
             [tile(flatten(P, chk), zb, k, 'patch only'), tile(np.stack([R.astype(np.float32)] * 3, -1), zb, k, f'change mask {int(R.sum())} px'),
              tile(flatten(Nb, chk), zb, k, 'new back layer' + (' (existing back + patch)' if B0 is not None else ''))]]
+    extra = []
     if B0 is not None:
-        rows.append([tile(flatten(B0, chk), zb, k, 'published back layer (unchanged)')])
+        extra.append(tile(flatten(B0, chk), zb, k, 'published back layer (unchanged)'))
+    if a.front:
+        extra.append(tile(flatten(Fa, chk), zb, k, 'front COPY used after (proposed)'))
+    if extra:
+        rows.append(extra)
     sheet(rows, out / 'sheet_layers.png')
 
     if a.site:

@@ -191,7 +191,34 @@ def measure_v2(front, back, skin, outfit, M, lm, ref, planes):
             p2[f'{ln}_{k}'] = v
     for k in ('falloff', 'speck', 'detached', 'fringe_vis', 'matte_cand'):
         p2[k] = layers['front'][k] | (layers['back'][k] if 'back' in layers else False)
+    bv, binfo = back_visibility(back, front, ref, planes)
+    r['v2_back_visibility'] = bv
+    r.update({f'v2_{k}': v for k, v in binfo.items()})
     return r, p2
+
+
+def back_visibility(back, front, ref, planes):
+    """What the back plane contributes to the picture (v2-HQ-09; v1 HQ-09 is unchanged and stays in force).
+      ABSENT        no back plane
+      OCCLUDED      present, but it covers less than 0.5 px of background in total: invisible
+      CONTACT_ONLY  it shows only partially (no pixel >= 0.5 visible) and every pixel where it shows lies in
+                    the hair-to-plate contact band (within 2 px of solid front hair AND of the solid plate):
+                    a seam patch under anti-aliased rims, not missing rear hair
+      VISIBLE       anything else that shows (real rear hair, or a patch that shows outside the contact band)
+    """
+    if back is None:
+        return 'ABSENT', {}
+    vis = planes['back_vis']
+    shown = vis > EPS
+    total = float(vis.sum())
+    band = ndimage.binary_dilation(front[..., 3] >= SOLID, disk(2)) & ndimage.binary_dilation(ref['Cp'] >= SOLID, disk(2))
+    info = {'back_bg_covered_px': round(total, 2), 'back_shown_px': int(shown.sum()),
+            'back_solid_visible_px': int((vis >= SOLID).sum()), 'back_shown_outside_contact_band_px': int((shown & ~band).sum())}
+    if total < 0.5:
+        return 'OCCLUDED', info
+    if info['back_solid_visible_px'] == 0 and info['back_shown_outside_contact_band_px'] == 0:
+        return 'CONTACT_ONLY', info
+    return 'VISIBLE', info
 
 
 def region_counts(r, kind):
@@ -221,6 +248,9 @@ def status_v2(r1, r2):
         if r2[f'v2_{ln}_matte_cand_px'] >= T2['matte_candidate_px']: e.append(f"{ln} skin-coloured matte candidate {r2[f'v2_{ln}_matte_cand_px']}px")
     if r1['transition_ratio'] >= T2['transition_ratio']: e.append(f"wide soft edge, transition ratio {r1['transition_ratio']}")
     s['V2-HQ-10'] = 'FAIL' if e else 'PASS'
+    bv = r2.get('v2_back_visibility', 'ABSENT')
+    s['V2-HQ-09'] = {'ABSENT': 'NOT_APPLICABLE', 'OCCLUDED': 'FAIL', 'CONTACT_ONLY': 'PASS', 'VISIBLE': 'PASS'}[bv]
+    why['V2-HQ-09'] = bv.lower()
     why['V2-HQ-10'] = '; '.join(e)
     return s, why
 

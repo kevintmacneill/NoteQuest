@@ -1,0 +1,1308 @@
+{
+ "_doc": "batch b2: b1 auto sites + reviewed close sites for enclosed pinholes/slits found by hole scan",
+ "shade": 0.85,
+ "cases": {
+  "boy/boy-short/front/hc-brown": {
+   "sites": [
+    {
+     "name": "ear_r seam (11 px)",
+     "kind": "enclosed",
+     "box": [
+      308,
+      149,
+      317,
+      158
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    }
+   ],
+   "leave": []
+  },
+  "boy/boy-curly/front/hc-brown": {
+   "sites": [
+    {
+     "name": "side_r seam (15 px)",
+     "kind": "enclosed",
+     "box": [
+      307,
+      149,
+      317,
+      158
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "ear_l seam (14 px)",
+     "kind": "enclosed",
+     "box": [
+      195,
+      150,
+      205,
+      159
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    }
+   ],
+   "leave": []
+  },
+  "boy/boy-spiky/front/hc-brown": {
+   "sites": [
+    {
+     "name": "ear_l seam (10 px)",
+     "kind": "enclosed",
+     "box": [
+      195,
+      150,
+      205,
+      159
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    }
+   ],
+   "leave": []
+  },
+  "boy/boy-side/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/front/hc-brown": {
+   "sites": [
+    {
+     "name": "ear_l seam (9 px)",
+     "kind": "enclosed",
+     "box": [
+      197,
+      150,
+      205,
+      158
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "ear_r seam (9 px)",
+     "kind": "enclosed",
+     "box": [
+      307,
+      150,
+      315,
+      158
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    }
+   ],
+   "leave": []
+  },
+  "boy/boy-wavy/front/hc-brown": {
+   "sites": [
+    {
+     "name": "nape seam (80 px)",
+     "kind": "enclosed",
+     "box": [
+      197,
+      183,
+      245,
+      216
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (71 px)",
+     "kind": "enclosed",
+     "box": [
+      267,
+      184,
+      307,
+      216
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    }
+   ],
+   "leave": []
+  },
+  "girl/girl-ponytail/front/hc-brown": {
+   "sites": [
+    {
+     "name": "body seam (117 px)",
+     "kind": "enclosed",
+     "box": [
+      209,
+      204,
+      249,
+      255
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "body seam (67 px)",
+     "kind": "enclosed",
+     "box": [
+      266,
+      221,
+      306,
+      257
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (22 px)",
+     "kind": "enclosed",
+     "box": [
+      199,
+      194,
+      218,
+      202
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (15 px)",
+     "kind": "enclosed",
+     "box": [
+      297,
+      193,
+      313,
+      200
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "side_r seam (7 px)",
+     "kind": "enclosed",
+     "box": [
+      293,
+      196,
+      301,
+      204
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "collar pinhole",
+     "kind": "close",
+     "radius": 1,
+     "box": [
+      266,
+      221,
+      274,
+      229
+     ],
+     "binarize": true,
+     "why": "close pinhole/slit between hair and skin or plate (enclosed background seen in hole scan)"
+    },
+    {
+     "name": "shoulder pinhole",
+     "kind": "close",
+     "radius": 1,
+     "box": [
+      296,
+      247,
+      304,
+      255
+     ],
+     "binarize": true,
+     "why": "close pinhole/slit between hair and skin or plate (enclosed background seen in hole scan)"
+    }
+   ],
+   "leave": []
+  },
+  "girl/girl-braids/front/hc-brown": {
+   "sites": [
+    {
+     "name": "nape seam (60 px)",
+     "kind": "enclosed",
+     "box": [
+      276,
+      192,
+      315,
+      216
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (64 px)",
+     "kind": "enclosed",
+     "box": [
+      198,
+      192,
+      238,
+      216
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    }
+   ],
+   "leave": []
+  },
+  "girl/girl-bob/front/hc-brown": {
+   "sites": [
+    {
+     "name": "nape seam (49 px)",
+     "kind": "enclosed",
+     "box": [
+      266,
+      198,
+      299,
+      224
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (33 px)",
+     "kind": "enclosed",
+     "box": [
+      225,
+      205,
+      249,
+      223
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    }
+   ],
+   "leave": []
+  },
+  "girl/girl-curly/front/hc-brown": {
+   "sites": [
+    {
+     "name": "nape seam (125 px)",
+     "kind": "enclosed",
+     "box": [
+      266,
+      188,
+      320,
+      232
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "collar seam (12 px)",
+     "kind": "enclosed",
+     "box": [
+      208,
+      248,
+      217,
+      257
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (25 px)",
+     "kind": "enclosed",
+     "box": [
+      201,
+      195,
+      219,
+      203
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "collar seam (11 px)",
+     "kind": "enclosed",
+     "box": [
+      296,
+      247,
+      305,
+      256
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "collar seam (27 px)",
+     "kind": "enclosed",
+     "box": [
+      226,
+      222,
+      248,
+      233
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (28 px)",
+     "kind": "enclosed",
+     "box": [
+      229,
+      208,
+      249,
+      223
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "chin slit",
+     "kind": "close",
+     "radius": 2,
+     "box": [
+      298,
+      196,
+      310,
+      204
+     ],
+     "binarize": true,
+     "why": "close pinhole/slit between hair and skin or plate (enclosed background seen in hole scan)"
+    }
+   ],
+   "leave": []
+  },
+  "girl/girl-long/front/hc-brown": {
+   "sites": [
+    {
+     "name": "nape seam (81 px)",
+     "kind": "enclosed",
+     "box": [
+      266,
+      194,
+      304,
+      228
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (67 px)",
+     "kind": "enclosed",
+     "box": [
+      212,
+      195,
+      249,
+      225
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "body seam (7 px)",
+     "kind": "enclosed",
+     "box": [
+      307,
+      292,
+      315,
+      301
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "body seam (8 px)",
+     "kind": "enclosed",
+     "box": [
+      199,
+      294,
+      206,
+      301
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "body seam (16 px)",
+     "kind": "enclosed",
+     "box": [
+      209,
+      264,
+      216,
+      277
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    }
+   ],
+   "leave": []
+  },
+  "girl/girl-buns/front/hc-brown": {
+   "sites": [
+    {
+     "name": "side_r seam (49 px)",
+     "kind": "enclosed",
+     "box": [
+      284,
+      194,
+      309,
+      212
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "side_l seam (42 px)",
+     "kind": "enclosed",
+     "box": [
+      209,
+      195,
+      230,
+      212
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "ear_l seam (24 px)",
+     "kind": "enclosed",
+     "box": [
+      193,
+      165,
+      208,
+      173
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "ear_l seam (10 px)",
+     "kind": "enclosed",
+     "box": [
+      202,
+      195,
+      212,
+      202
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "collar seam (2 px)",
+     "kind": "enclosed",
+     "box": [
+      289,
+      232,
+      295,
+      237
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "jaw-tendril pinholes L",
+     "kind": "close",
+     "radius": 2,
+     "box": [
+      214,
+      198,
+      228,
+      211
+     ],
+     "binarize": true,
+     "why": "close pinhole/slit between hair and skin or plate (enclosed background seen in hole scan)"
+    },
+    {
+     "name": "jaw-tendril pinholes R",
+     "kind": "close",
+     "radius": 2,
+     "box": [
+      285,
+      197,
+      300,
+      211
+     ],
+     "binarize": true,
+     "why": "close pinhole/slit between hair and skin or plate (enclosed background seen in hole scan)"
+    }
+   ],
+   "leave": []
+  },
+  "boy/boy-short/wave/hc-brown": {
+   "sites": [
+    {
+     "name": "ear_r seam (14 px)",
+     "kind": "enclosed",
+     "box": [
+      300,
+      140,
+      311,
+      149
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "ear_l seam (10 px)",
+     "kind": "enclosed",
+     "box": [
+      192,
+      159,
+      200,
+      166
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    }
+   ],
+   "leave": []
+  },
+  "boy/boy-curly/wave/hc-brown": {
+   "sites": [
+    {
+     "name": "ear_l seam (12 px)",
+     "kind": "enclosed",
+     "box": [
+      191,
+      157,
+      199,
+      166
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    }
+   ],
+   "leave": []
+  },
+  "boy/boy-spiky/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/wave/hc-brown": {
+   "sites": [
+    {
+     "name": "temple_r seam (22 px)",
+     "kind": "enclosed",
+     "box": [
+      293,
+      106,
+      304,
+      125
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    }
+   ],
+   "leave": []
+  },
+  "boy/boy-buzz/wave/hc-brown": {
+   "sites": [
+    {
+     "name": "body seam (21 px)",
+     "kind": "enclosed",
+     "box": [
+      285,
+      96,
+      300,
+      116
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    }
+   ],
+   "leave": []
+  },
+  "boy/boy-wavy/wave/hc-brown": {
+   "sites": [
+    {
+     "name": "nape seam (50 px)",
+     "kind": "enclosed",
+     "box": [
+      224,
+      197,
+      246,
+      217
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (62 px)",
+     "kind": "enclosed",
+     "box": [
+      269,
+      175,
+      310,
+      212
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "ear_r seam (17 px)",
+     "kind": "enclosed",
+     "box": [
+      312,
+      145,
+      322,
+      158
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "pinhole a",
+     "kind": "close",
+     "radius": 1,
+     "box": [
+      311,
+      119,
+      319,
+      127
+     ],
+     "binarize": true,
+     "why": "close pinhole/slit between hair and skin or plate (enclosed background seen in hole scan)"
+    },
+    {
+     "name": "pinhole b",
+     "kind": "close",
+     "radius": 1,
+     "box": [
+      179,
+      130,
+      187,
+      138
+     ],
+     "binarize": true,
+     "why": "close pinhole/slit between hair and skin or plate (enclosed background seen in hole scan)"
+    },
+    {
+     "name": "pinhole c",
+     "kind": "close",
+     "radius": 1,
+     "box": [
+      216,
+      199,
+      224,
+      207
+     ],
+     "binarize": true,
+     "why": "close pinhole/slit between hair and skin or plate (enclosed background seen in hole scan)"
+    },
+    {
+     "name": "collar pinhole",
+     "kind": "close",
+     "radius": 1,
+     "box": [
+      233,
+      208,
+      241,
+      216
+     ],
+     "binarize": true,
+     "why": "close pinhole/slit between hair and skin or plate (enclosed background seen in hole scan)"
+    }
+   ],
+   "leave": []
+  },
+  "girl/girl-ponytail/wave/hc-brown": {
+   "sites": [
+    {
+     "name": "body seam (31 px)",
+     "kind": "enclosed",
+     "box": [
+      183,
+      227,
+      197,
+      247
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (91 px)",
+     "kind": "enclosed",
+     "box": [
+      183,
+      175,
+      214,
+      209
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "collar seam (57 px)",
+     "kind": "enclosed",
+     "box": [
+      196,
+      224,
+      238,
+      247
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "body seam (65 px)",
+     "kind": "enclosed",
+     "box": [
+      168,
+      191,
+      190,
+      210
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "body seam (17 px)",
+     "kind": "enclosed",
+     "box": [
+      180,
+      218,
+      188,
+      230
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (69 px)",
+     "kind": "enclosed",
+     "box": [
+      265,
+      196,
+      296,
+      232
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (39 px)",
+     "kind": "enclosed",
+     "box": [
+      212,
+      201,
+      240,
+      218
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "collar seam (16 px)",
+     "kind": "enclosed",
+     "box": [
+      283,
+      229,
+      299,
+      245
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "hair pinhole",
+     "kind": "close",
+     "radius": 1,
+     "box": [
+      164,
+      155,
+      172,
+      163
+     ],
+     "binarize": true,
+     "why": "close pinhole/slit between hair and skin or plate (enclosed background seen in hole scan)"
+    }
+   ],
+   "leave": []
+  },
+  "girl/girl-braids/wave/hc-brown": {
+   "sites": [
+    {
+     "name": "nape seam (56 px)",
+     "kind": "enclosed",
+     "box": [
+      198,
+      201,
+      237,
+      218
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (50 px)",
+     "kind": "enclosed",
+     "box": [
+      273,
+      184,
+      307,
+      216
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "collar seam (4 px)",
+     "kind": "enclosed",
+     "box": [
+      218,
+      267,
+      224,
+      273
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    }
+   ],
+   "leave": []
+  },
+  "girl/girl-bob/wave/hc-brown": {
+   "sites": [
+    {
+     "name": "nape seam (107 px)",
+     "kind": "enclosed",
+     "box": [
+      213,
+      201,
+      248,
+      233
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (83 px)",
+     "kind": "enclosed",
+     "box": [
+      265,
+      186,
+      302,
+      230
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "body seam (42 px)",
+     "kind": "enclosed",
+     "box": [
+      179,
+      196,
+      190,
+      218
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "bob tip pinholes",
+     "kind": "close",
+     "radius": 2,
+     "box": [
+      266,
+      218,
+      276,
+      229
+     ],
+     "binarize": true,
+     "why": "close pinhole/slit between hair and skin or plate (enclosed background seen in hole scan)"
+    }
+   ],
+   "leave": []
+  },
+  "girl/girl-curly/wave/hc-brown": {
+   "sites": [
+    {
+     "name": "nape seam (101 px)",
+     "kind": "enclosed",
+     "box": [
+      265,
+      186,
+      302,
+      232
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (75 px)",
+     "kind": "enclosed",
+     "box": [
+      210,
+      201,
+      248,
+      228
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "body seam (106 px)",
+     "kind": "enclosed",
+     "box": [
+      160,
+      182,
+      190,
+      228
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "body seam (32 px)",
+     "kind": "enclosed",
+     "box": [
+      189,
+      239,
+      207,
+      253
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "collar seam (12 px)",
+     "kind": "enclosed",
+     "box": [
+      294,
+      241,
+      303,
+      252
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "jaw slit L",
+     "kind": "close",
+     "radius": 2,
+     "box": [
+      238,
+      213,
+      248,
+      221
+     ],
+     "binarize": true,
+     "why": "close pinhole/slit between hair and skin or plate (enclosed background seen in hole scan)"
+    },
+    {
+     "name": "jaw slit R",
+     "kind": "close",
+     "radius": 2,
+     "box": [
+      268,
+      213,
+      280,
+      223
+     ],
+     "binarize": true,
+     "why": "close pinhole/slit between hair and skin or plate (enclosed background seen in hole scan)"
+    }
+   ],
+   "leave": []
+  },
+  "girl/girl-long/wave/hc-brown": {
+   "sites": [
+    {
+     "name": "body seam (20 px)",
+     "kind": "enclosed",
+     "box": [
+      194,
+      243,
+      203,
+      253
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (70 px)",
+     "kind": "enclosed",
+     "box": [
+      265,
+      188,
+      301,
+      231
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "body seam (14 px)",
+     "kind": "enclosed",
+     "box": [
+      214,
+      266,
+      224,
+      276
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "body seam (18 px)",
+     "kind": "enclosed",
+     "box": [
+      176,
+      197,
+      187,
+      206
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (50 px)",
+     "kind": "enclosed",
+     "box": [
+      214,
+      202,
+      248,
+      227
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "body seam (3 px)",
+     "kind": "enclosed",
+     "box": [
+      218,
+      299,
+      223,
+      306
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "hand pinhole",
+     "kind": "close",
+     "radius": 1,
+     "box": [
+      176,
+      195,
+      184,
+      203
+     ],
+     "binarize": true,
+     "why": "close pinhole/slit between hair and skin or plate (enclosed background seen in hole scan)"
+    }
+   ],
+   "leave": []
+  },
+  "girl/girl-buns/wave/hc-brown": {
+   "sites": [
+    {
+     "name": "nape seam (58 px)",
+     "kind": "enclosed",
+     "box": [
+      273,
+      181,
+      311,
+      215
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (27 px)",
+     "kind": "enclosed",
+     "box": [
+      215,
+      222,
+      234,
+      235
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "nape seam (32 px)",
+     "kind": "enclosed",
+     "box": [
+      214,
+      202,
+      237,
+      217
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "ear_l seam (13 px)",
+     "kind": "enclosed",
+     "box": [
+      187,
+      175,
+      200,
+      184
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "temple_r seam (9 px)",
+     "kind": "enclosed",
+     "box": [
+      297,
+      150,
+      304,
+      161
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "tendril pinhole",
+     "kind": "close",
+     "radius": 1,
+     "box": [
+      214,
+      223,
+      222,
+      231
+     ],
+     "binarize": true,
+     "why": "close pinhole/slit between hair and skin or plate (enclosed background seen in hole scan)"
+    }
+   ],
+   "leave": []
+  },
+  "boy/boy-short/walk/hc-brown": {
+   "sites": [
+    {
+     "name": "temple_r seam (26 px)",
+     "kind": "enclosed",
+     "box": [
+      300,
+      113,
+      311,
+      137
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "side_l seam (11 px)",
+     "kind": "enclosed",
+     "box": [
+      194,
+      161,
+      201,
+      174
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    }
+   ],
+   "leave": []
+  },
+  "boy/boy-curly/walk/hc-brown": {
+   "sites": [
+    {
+     "name": "temple_r seam (29 px)",
+     "kind": "enclosed",
+     "box": [
+      300,
+      114,
+      312,
+      140
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "ear_l seam (20 px)",
+     "kind": "enclosed",
+     "box": [
+      193,
+      166,
+      201,
+      180
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    }
+   ],
+   "leave": []
+  },
+  "boy/boy-spiky/walk/hc-brown": {
+   "sites": [
+    {
+     "name": "nape seam (24 px)",
+     "kind": "enclosed",
+     "box": [
+      231,
+      193,
+      250,
+      208
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "temple_r seam (16 px)",
+     "kind": "enclosed",
+     "box": [
+      299,
+      113,
+      311,
+      128
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    }
+   ],
+   "leave": []
+  },
+  "boy/boy-side/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/walk/hc-brown": {
+   "sites": [
+    {
+     "name": "body seam (69 px)",
+     "kind": "enclosed",
+     "box": [
+      270,
+      207,
+      298,
+      240
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "ear_l seam (76 px)",
+     "kind": "enclosed",
+     "box": [
+      196,
+      175,
+      232,
+      209
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "temple_r seam (12 px)",
+     "kind": "enclosed",
+     "box": [
+      304,
+      129,
+      311,
+      142
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "jaw-braid slit",
+     "kind": "close",
+     "radius": 2,
+     "box": [
+      268,
+      218,
+      281,
+      230
+     ],
+     "binarize": true,
+     "why": "close pinhole/slit between hair and skin or plate (enclosed background seen in hole scan)"
+    }
+   ],
+   "leave": []
+  },
+  "girl/girl-bob/walk/hc-brown": {
+   "sites": [
+    {
+     "name": "body seam (145 px)",
+     "kind": "enclosed",
+     "box": [
+      270,
+      142,
+      318,
+      228
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "collar seam (34 px)",
+     "kind": "enclosed",
+     "box": [
+      229,
+      222,
+      249,
+      233
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    },
+    {
+     "name": "temple_r seam (15 px)",
+     "kind": "enclosed",
+     "box": [
+      301,
+      125,
+      310,
+      139
+     ],
+     "why": "auto candidate: enclosed hair-to-body seam showing background"
+    }
+   ],
+   "leave": []
+  }
+ },
+ "leave": [
+  {
+   "case": "girl/girl-ponytail/wave/hc-brown",
+   "box": [
+    180,
+    209,
+    194,
+    234
+   ],
+   "why": "jaw-to-lock pocket (24-46 px) is wider than a seam; a radius-2 close left a round hole that looked worse than the original sliver. Intent unresolved, left as published."
+  },
+  {
+   "case": "girl/girl-curly/front/hc-brown",
+   "box": [
+    209,
+    247,
+    217,
+    255
+   ],
+   "why": "1-px collar pinhole; a radius-1 close only moved it by one pixel. Left as published."
+  },
+  {
+   "case": "girl/girl-curly/*",
+   "why": "fully hair-bordered loops (6-58 px) are curl openings and are preserved"
+  },
+  {
+   "case": "girl/girl-braids/*",
+   "why": "115-166 px pockets between braids and neck are intended open space"
+  }
+ ]
+}

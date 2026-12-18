@@ -1,0 +1,48 @@
+{
+  "_doc": "buns contour trial",
+  "shade": 0.85,
+  "cases": {
+    "girl/girl-buns/walk/hc-brown": {
+      "sites": [
+        {
+          "name": "ear notch contour",
+          "kind": "close",
+          "radius": 3,
+          "box": [
+            192,
+            179,
+            202,
+            190
+          ],
+          "why": "close the pocket where the crescent meets the hair-lock end",
+          "binarize": true
+        },
+        {
+          "name": "side-of-head slit contour",
+          "kind": "close",
+          "radius": 3,
+          "box": [
+            178,
+            144,
+            192,
+            162
+          ],
+          "why": "close the thin slit inside the hair edge"
+        },
+        {
+          "name": "tendril root contour",
+          "kind": "close",
+          "radius": 3,
+          "box": [
+            206,
+            200,
+            230,
+            212
+          ],
+          "why": "join the tendril root to the hair at the jaw"
+        }
+      ],
+      "leave": []
+    }
+  }
+}
