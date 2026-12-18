@@ -1,5 +1,5 @@
 {
- "_doc": "front-layer batch f1: localized front hair corrections (private prototypes; picture-first review) | f2 revision: see per-case why. | C2: F2 recipes + Buns/Bob/Braids wave far-temple follow-ups + colour-specific D-07 dered on every look; applied to all eight colours via hq_proto_front.py --spec-case <brown id> (alpha-identical looks only). | C3: localized refinements after the C2 review (see per-op why); C2 ops kept unchanged and in order; ops with a `colours` list run only for those colours. C3 r2: re-inspection follow-ups: Curly walk sideburn tips broadened (sawtooth regression) + light-colour shading lift (new 'tone' op, colours-restricted); Curly wave lower speck; Wavy wave fringe-dot ring; the Buzz walk crown 'nub' dematte op removed (it changed 25 px without a visible effect: the raised crown plateau is opaque art in a light highlight tone, so its status is UNRESOLVED rather than repaired). Also r2: Spiky front faint brow-tail fleck; Long wave collar-corner pinhole. Also r2: Curly walk temple slit fill colour (despeckle). | C4 (c4): localized artwork redraws of the 64 open inspection sites (SITES_C4.json), appended per look after the unchanged C3 ops; new ops occlude/transplant/behind_plates/shield_remove_only (see hq_proto_front.py). Proposed new art; intent UNRESOLVED. C4 r2: fixes for the C3->C4 automated regressions found in the first full C4 build (ponytail wave hairline scallop; wavy front and bob walk neck tucks behind the plates; long front and short wave light-colour edge passes); op names start 'C4 r2'. C4 r3: short wave light-colour temple column (despeckle with min_alpha). C4 r3: second redraw round after the full C4 inspection (jaw/neck: wavy + spiky; braids ear + bob walk; ponytail/long neck and ear; light-colour stubble haze and fuzzy edges); r3 op names start 'C4 r3'; replaced C4 ops are listed in the package (sites/r3_reports).",
+ "_doc": "front-layer batch f1: localized front hair corrections (private prototypes; picture-first review) | f2 revision: see per-case why. | C2: F2 recipes + Buns/Bob/Braids wave far-temple follow-ups + colour-specific D-07 dered on every look; applied to all eight colours via hq_proto_front.py --spec-case <brown id> (alpha-identical looks only). | C3: localized refinements after the C2 review (see per-op why); C2 ops kept unchanged and in order; ops with a `colours` list run only for those colours. C3 r2: re-inspection follow-ups: Curly walk sideburn tips broadened (sawtooth regression) + light-colour shading lift (new 'tone' op, colours-restricted); Curly wave lower speck; Wavy wave fringe-dot ring; the Buzz walk crown 'nub' dematte op removed (it changed 25 px without a visible effect: the raised crown plateau is opaque art in a light highlight tone, so its status is UNRESOLVED rather than repaired). Also r2: Spiky front faint brow-tail fleck; Long wave collar-corner pinhole. Also r2: Curly walk temple slit fill colour (despeckle). | C4 (c4): localized artwork redraws of the 64 open inspection sites (SITES_C4.json), appended per look after the unchanged C3 ops; new ops occlude/transplant/behind_plates/shield_remove_only (see hq_proto_front.py). Proposed new art; intent UNRESOLVED. C4 r2: fixes for the C3->C4 automated regressions found in the first full C4 build (ponytail wave hairline scallop; wavy front and bob walk neck tucks behind the plates; long front and short wave light-colour edge passes); op names start 'C4 r2'. C4 r3: short wave light-colour temple column (despeckle with min_alpha). C4 r3: second redraw round after the full C4 inspection (jaw/neck: wavy + spiky; braids ear + bob walk; ponytail/long neck and ear; light-colour stubble haze and fuzzy edges); r3 op names start 'C4 r3'; replaced C4 ops are listed in the package (sites/r3_reports). C4 r4: wavy front hanging-lock exterior edges take the lock colour (dematte, both sides) after the r3 redraw left a light tip fringe (light fringe 2->47 px in lightbrown).",
  "cases": {
   "boy/boy-wavy/front/hc-brown": {
    "ops": [
@@ -2190,6 +2190,32 @@
      "min_under": 0.05,
      "span": 3,
      "why": "C4 r3: same contact seam on the right."
+    },
+    {
+     "op": "dematte",
+     "name": "C4 r4 hanging-lock exterior edge takes the lock colour (L)",
+     "box": [
+      188,
+      180,
+      252,
+      218
+     ],
+     "max_alpha": 0.95,
+     "dl": 0.08,
+     "why": "C4 r4: after the r3 lock redraw the semi-transparent exterior tip pixels were lighter than the toned lock (light fringe on dark backgrounds; HQ-10/V2-HQ-10 light fringe 2->47 px in lightbrown). Exterior pixels >0.08 lighter than the nearest opaque hair take that colour; alpha unchanged."
+    },
+    {
+     "op": "dematte",
+     "name": "C4 r4 hanging-lock exterior edge takes the lock colour (R)",
+     "box": [
+      263,
+      180,
+      327,
+      218
+     ],
+     "max_alpha": 0.95,
+     "dl": 0.08,
+     "why": "C4 r4: after the r3 lock redraw the semi-transparent exterior tip pixels were lighter than the toned lock (light fringe on dark backgrounds; HQ-10/V2-HQ-10 light fringe 2->47 px in lightbrown). Exterior pixels >0.08 lighter than the nearest opaque hair take that colour; alpha unchanged."
     }
    ]
   },
