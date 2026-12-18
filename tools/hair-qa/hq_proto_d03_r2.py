@@ -188,6 +188,8 @@ def main(argv=None):
     ap.add_argument('--sites-file', help='alternative site file (default proto_d03_sites_r2.json)')
     ap.add_argument('--revision', default='r2')
     ap.add_argument('--front', help='a modified COPY of the front layer (e.g. hq_proto_debris output) to use after')
+    ap.add_argument('--over-back', help='hair moved from the front to the back plane (hq_proto_front.py `to_back`, '
+                    'behind_plates.png): composited OVER the back layer, under the plates')
     a = ap.parse_args(argv)
     global SITES
     if a.sites_file:
@@ -245,6 +247,7 @@ def main(argv=None):
     P = np.where(Rnew[..., None], Pn, P)
     P = q8(P)
     R = P[..., 3] > 0
+    OB = np.asarray(Image.open(a.over_back).convert('RGBA')).astype(np.float32) / 255 if a.over_back else None
     if not R.any() and B0 is None and not a.front:
         # every site was rejected or empty: no layer is written and the case stays as published
         write_json(out / 'PROTO_QA.json', {'case': c['id'], 'revision': a.revision, 'no_change': True,
@@ -252,6 +255,8 @@ def main(argv=None):
         print(json.dumps({'no_change': True, 'rejected_sites': rejected}))
         return 0
     newback = q8(composite([P, B0])) if B0 is not None else P
+    if OB is not None:
+        newback = q8(composite([newback, OB]))
     tag = f"hair-{c['style']}-{c['color']}-back-d03proto-{a.revision}"
     for ext, kw in (('png', {}), ('webp', dict(lossless=True, exact=True, quality=100, method=6))):
         Image.fromarray((newback * 255).round().astype(np.uint8), 'RGBA').save(out / f'{tag}.{ext}', **kw)
@@ -264,7 +269,7 @@ def main(argv=None):
     front_changed = np.abs(Fa - F).max(-1) > 0.5 / 255
     # a front-only run on a look without a back layer writes an empty layer file, but measures the look as it
     # would ship: with no back plane (an empty plane would otherwise read as OCCLUDED under v2-HQ-09)
-    Nq = Nb if (B0 is not None or R.any()) else None
+    Nq = Nb if (B0 is not None or R.any() or OB is not None) else None
     t = run_case(ctx, c, Fa, Nq)
     before = composite(([B0] if B0 is not None else []) + [sk, of, F]); after = composite(([Nq] if Nq is not None else []) + [sk, of, Fa])
     pm = lambda x: np.concatenate([x[..., :3] * x[..., 3:], x[..., 3:]], -1)
@@ -294,7 +299,8 @@ def main(argv=None):
           'published_layers_unchanged': hashes,
           'patch': {'px': int(R.sum()), 'from_base_patch_px': int(Rbase.sum()), 'new_px': int(Rnew.sum()), 'tapered_end_px': int(taper.sum()), 'bbox': bbox(R) if R.any() else None,
                     'webp_sha256': sha((out / f'{tag}.webp').read_bytes()), 'lossless_roundtrip_exact': True,
-                    'empty_back_not_used': Nq is None},
+                    'empty_back_not_used': Nq is None,
+                    'over_back_px': int((OB[..., 3] > 0).sum()) if OB is not None else 0},
           'sites': site_rows, 'rejected_sites': rejected, 'left_unfilled': leave_rows,
           'composite_change': {'pixels_changed': int(changed.sum()), 'changed_outside_mask': int((changed & ~R & ~front_changed).sum()),
                                'front_copy_px_changed': int(front_changed.sum()), 'front_copy': a.front and Path(a.front).name},

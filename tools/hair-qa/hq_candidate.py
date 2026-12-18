@@ -53,7 +53,7 @@ def one(c, plan, out, variant=None):
     log, rec = [], {'case': c['id'], 'variant': variant, 'source_recipe': sid,
                     'published': {'front': {'path': c['front'], 'sha256': sha(ROOT / c['front'])},
                                   'back': ({'path': c['back'], 'sha256': sha(ROOT / c['back'])} if c['back'] else None)}}
-    front = None
+    front = None; over_back = None
     if (sid + (f'#{variant}' if variant else '')) in spec:
         fo = out / 'front' / slug
         cmd = ['python3', '-I', 'hq_proto_front.py', '--spec', plan['front_spec'], '--case', c['id'], '--spec-case', sid,
@@ -73,6 +73,9 @@ def one(c, plan, out, variant=None):
             rec['front'] = {'path': str(Path(front).relative_to(out)), 'sha256': sha(front), 'px_changed': fq['front_px_changed'],
                             'px_changed_outside_op_boxes': fq['front_px_changed_outside_op_boxes'],
                             'shield_reverted_px': sum(o['reverted_on_eye_brow_shield_px'] for o in fq['ops'])}
+            if fq.get('behind_plates_px'):   # `to_back` hair: goes over the back layer, under the plates
+                over_back = str(fo / fq['behind_plates'])
+                rec['behind_plates'] = {'path': str(Path(over_back).relative_to(out)), 'sha256': sha(over_back), 'px': fq['behind_plates_px']}
     patch = None
     src_patch = plan['patches'].get(sid)
     if src_patch and (np.asarray(Image.open(src_patch).convert('RGBA'))[..., 3] > 0).any():
@@ -87,7 +90,7 @@ def one(c, plan, out, variant=None):
     qo = out / 'qa' / slug
     cmd = ['python3', '-I', 'hq_proto_d03_r2.py', '--sites-file', plan['sites'], '--case', c['id'], '--revision',
            rev + (f'-{variant}' if variant else ''), '--out', qo] + (['--front', front] if front else []) + \
-          (['--base-patch', patch] if patch else [])
+          (['--base-patch', patch] if patch else []) + (['--over-back', over_back] if over_back else [])
     if run(cmd, log):
         rec['disposition'] = 'blocked'; rec['blocked_at'] = 'qa'; return rec, log
     q = json.loads((qo / 'PROTO_QA.json').read_text())
@@ -95,7 +98,7 @@ def one(c, plan, out, variant=None):
         rec['composite_px_changed'] = 0
     else:
         backs = glob.glob(f'{qo}/*back*-{rev}*.webp')
-        if backs and patch:
+        if backs and (patch or over_back):
             rec['back'] = {'path': str(Path(backs[0]).relative_to(out)), 'sha256': sha(backs[0])}
         rec['composite_px_changed'] = q['composite_change']['pixels_changed']
     rec['identity'] = identity(c, rec, out)

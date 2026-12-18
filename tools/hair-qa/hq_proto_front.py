@@ -49,6 +49,13 @@ Operations (spec["cases"][id]["ops"], applied in order):
   Any op may carry `shield_remove_only: true`: on the eye/brow shield it may then REMOVE hair alpha (a detached
                 hair speck lying on the brow art; hair RGB kept, plate untouched, never adds hair); reported per op.
   Any op may carry `colours: [..]`: it is then applied only to those hair colours (skipped and reported otherwise).
+  Any plate-attenuating op (occlude, or behind_plates on contour/transplant) may carry `to_back: true` (C5): the hair
+                it puts behind the head/neck is then MOVED to the back plane instead of being left in the front at alpha
+                a*(1-p). Front-plane attenuation is not equivalent to a back plane where the plate is partly transparent
+                (plate rim, 0<p<1): composite alpha p + a(1-p) - a*p*(1-p) instead of p + a(1-p), so background shows
+                through at the rim (opaque hair, p=0.5: 0.75 instead of 1). With `to_back` the intended-behind hair (alpha a,
+                this colour's own RGB, later cuts applied) is written to behind_plates.png and subtracted from the front
+                (front alpha - a*(1-p)); hq_candidate.py composites it OVER the back layer (it was front hair), under the plates.
   edge          Re-render a fuzzy edge inside `box`: alpha is rebuilt from a smoothed (gaussian sigma) solid
                 mask as a 1-px anti-aliased rim. It can both add and remove alpha; every changed pixel is
                 reported. Colour of newly covered rim pixels comes from the nearest opaque hair.
@@ -354,7 +361,8 @@ def op_transplant(F, op):
     multiplied by the coverage. `mode` 'under' (default) adds the new hair behind what is there (alpha = max),
     'replace' replaces the region (hair outside `keep_polygon`, if given, is cut first). `behind_plates`: the new
     pixels are hidden by the skin/undershirt plates (alpha x (1 - plate alpha)), i.e. drawn behind the head/neck.
-    `rim_px`/`rim_shade` darken the last px toward the new outer edge (cartoon lock tips)."""
+    `rim_px`/`rim_shade` darken the last px toward the new outer edge (cartoon lock tips). `blend: "over"` (C5) uses the
+    normalised source-over in 'replace' mode (see below); without it the C4 formula is kept for reproducibility."""
     H, W = F.shape[:2]
     bm = boxmask((H, W), op['box'])
     cov = poly_coverage((H, W), op['polygon']) * bm
@@ -371,7 +379,16 @@ def op_transplant(F, op):
     if op.get('behind_plates'):
         an = an * (1 - op['_plate'])
     out = F.copy()
-    if op.get('mode', 'under') == 'replace':
+    if op.get('mode', 'under') == 'replace' and op.get('blend') == 'over':
+        # C5: normalised source-over of the copied strands on the remaining hair (premultiplied weights sum to the
+        # new alpha), so overlapping partial contributions neither over-brighten (clip) nor lose alpha
+        m = cov > 0
+        old = a0 * (1 - cov)
+        na = np.where(m, an + old * (1 - an), a0)
+        rgb = np.where(m[..., None], (S[..., :3] * an[..., None] + F[..., :3] * (old * (1 - an))[..., None]) / np.maximum(na, 1e-6)[..., None], F[..., :3])
+    elif op.get('mode', 'under') == 'replace':
+        # C4 formula (kept so C4 rebuilds byte-identically): colour weights an + a0(1-cov) divided by max(an, a0(1-cov));
+        # where both contributions are partial the weights exceed the alpha and RGB can over-brighten/clip
         m = cov > 0
         na = np.where(m, np.maximum(an, a0 * (1 - cov)), a0)
         rgb = np.where(m[..., None], (S[..., :3] * an[..., None] + F[..., :3] * (a0 * (1 - cov))[..., None]) / np.maximum(na, 1e-6)[..., None], F[..., :3])
@@ -443,6 +460,8 @@ def main(argv=None):
     # eye and brow art is never re-exposed or re-covered: hair over an eye/brow core pixel (or its 1-px ring)
     # keeps its published value whatever an op asks; reverted pixels are reported
     shield = ndimage.binary_dilation(M['eye_core'] | M['brow_core'], disk(1))
+    plate = 1 - (1 - sk[..., 3]) * (1 - of[..., 3])
+    behind = np.zeros_like(F)   # `to_back` hair: straight RGBA, composited over the back layer
     for op in ops:
         if op.get('colours') and c['color'] not in op['colours']:
             # colour-restricted op (e.g. a shading lift for the light colours only): not applied to this colour
@@ -478,6 +497,28 @@ def main(argv=None):
             Fn[sh_removed, :3] = F[sh_removed, :3]
             rev = rev & ~sh_removed
         Fn[rev] = F[rev]
+        moved = 0
+        attenuating = op['op'] == 'occlude' or (op['op'] in ('contour', 'transplant') and op.get('behind_plates'))
+        if attenuating or behind[..., 3].any():
+            if attenuating:
+                # the same op with no plate: what the hair would be with nothing in front of it
+                F0p = F if op['op'] == 'occlude' else q8(OPS[op['op']](F, {**op, '_plate': np.zeros_like(plate)}))
+                F0p = np.where(rev[..., None], F, F0p)
+            else:
+                F0p = Fn
+            if behind[..., 3].any():   # cuts (by this op or a later one) also cut the hair already moved behind
+                cut = F0p[..., 3] < F[..., 3] - 1 / 255
+                ratio = np.clip(F0p[..., 3] / np.maximum(F[..., 3], 1e-9), 0, 1)
+                behind[..., 3] = np.where(cut, behind[..., 3] * ratio, behind[..., 3])
+            if attenuating and op.get('to_back'):
+                lost = np.clip(F0p[..., 3] - Fn[..., 3], 0, 1)
+                z = lost > 1 / 255
+                ia = np.where(z, Fn[..., 3] + lost, 0)
+                hb = np.concatenate([F0p[..., :3], ia[..., None]], -1) * z[..., None]
+                ab = behind[..., 3:]; at = hb[..., 3:]; aa = at + ab * (1 - at)
+                rgb = (hb[..., :3] * at + behind[..., :3] * ab * (1 - at)) / np.maximum(aa, 1e-9)
+                behind = np.concatenate([np.where(aa > 0, rgb, 0), aa], -1)
+                moved = int(z.sum())
         ch = np.abs(Fn - F).max(-1) > 0
         bm = boxmask(F.shape[:2], op['box']); allbox |= bm
         rows.append({'op': op['op'], 'name': op.get('name', ''), 'box': op['box'], 'why': op.get('why', ''),
@@ -485,8 +526,20 @@ def main(argv=None):
                      'reverted_on_eye_brow_shield_px': int(rev.sum()),
                      'hair_alpha_removed_on_eye_brow_shield_px': int(sh_removed.sum()),
                      'alpha_added_px': int((Fn[..., 3] > F[..., 3] + 1 / 255).sum()),
-                     'alpha_removed_px': int((Fn[..., 3] < F[..., 3] - 1 / 255).sum())})
+                     'alpha_removed_px': int((Fn[..., 3] < F[..., 3] - 1 / 255).sum()),
+                     **({'moved_to_back_px': moved} if op.get('to_back') else {})})
         F = Fn
+    behind_px = 0
+    if behind[..., 3].any():
+        # moved hair carries the FINAL front colour of that pixel (later recolouring ops, e.g. tone/dematte/even or a
+        # transplant over it, apply to it too); its own recorded colour is kept where the final front is empty
+        behind[..., :3] = np.where((F[..., 3] > 1 / 255)[..., None], F[..., :3], behind[..., :3])
+    behind = q8(behind)
+    if behind[..., 3].any():
+        # the moved hair leaves the front: front alpha - a*(1-p) (what the attenuation had left there)
+        z = behind[..., 3] > 0
+        F = F.copy(); F[..., 3] = np.where(z, np.clip(F[..., 3] - behind[..., 3] * (1 - plate), 0, 1), F[..., 3]); F = q8(F)
+        behind_px = int(z.sum())
     ch = np.abs(F - F0).max(-1) > 0
     prot = M['eye_core'] | M['brow_core']
     tag = f"hair-{c['style']}-{c['color']}-front-{a.revision}proto"
@@ -495,10 +548,13 @@ def main(argv=None):
     rt = np.asarray(Image.open(out / f'{tag}.webp').convert('RGBA')).astype(np.float32) / 255
     assert np.array_equal(rt, F), 'lossless WebP round trip changed the front copy'
     Image.fromarray((ch * 255).astype(np.uint8)).save(out / 'front_change_mask.png')
+    if behind_px:
+        Image.fromarray((behind * 255).round().astype(np.uint8), 'RGBA').save(out / 'behind_plates.png')
     qa = {'case': a.case, 'spec_entry': key, 'revision': a.revision, 'front_copy': f'{tag}.webp',
           'published_front': {'path': c['front'], 'sha256': hashlib.sha256((ROOT / c['front']).read_bytes()).hexdigest()},
           'ops': rows, 'front_px_changed': int(ch.sum()), 'front_px_changed_outside_op_boxes': int((ch & ~allbox).sum()),
           'eye_brow_core_px_under_changed_front': int((ch & prot).sum()),
+          'behind_plates_px': behind_px, 'behind_plates': 'behind_plates.png' if behind_px else None,
           'alpha_added_px': int((F[..., 3] > F0[..., 3] + 1 / 255).sum()), 'alpha_removed_px': int((F[..., 3] < F0[..., 3] - 1 / 255).sum()),
           'intent': 'UNRESOLVED: no trusted contour reference; every change is proposed new art for picture-first review',
           'not_cleared': 'held v1 flags, legacy straight-edge flags, HQ-14 and HQ-19 stay held; no automated result is acceptance'}
