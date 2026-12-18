@@ -189,13 +189,18 @@ def op_edge(F, op):
 
 def op_despeckle(F, op):
     """Opaque hair pixels inside `box` whose colour is further than `thr` (0..1 RGB distance) from the median of
-    their 5x5 opaque-hair neighbourhood become that median (stray skin-tinted or bright specks); alpha unchanged."""
+    their 5x5 opaque-hair neighbourhood become that median (stray skin-tinted or bright specks); alpha unchanged.
+    Optional `min_alpha` (default 0.98) also treats semi-opaque edge pixels with alpha >= min_alpha as candidates
+    (the reference median still comes from opaque hair only)."""
     bm = boxmask(F.shape[:2], op['box'])
     solid = F[..., 3] >= 0.98
+    cand = F[..., 3] >= op.get('min_alpha', 0.98)
     r = op.get('radius', 2); out = F.copy(); n = 0
-    for y, x in zip(*np.nonzero(bm & solid)):
+    for y, x in zip(*np.nonzero(bm & cand)):
         y0, y1, x0, x1 = max(y - r, 0), y + r + 1, max(x - r, 0), x + r + 1
         nb = F[y0:y1, x0:x1][solid[y0:y1, x0:x1]][:, :3]
+        if not len(nb):
+            continue
         med = np.median(nb, 0)
         if np.linalg.norm(F[y, x, :3] - med) > op.get('thr', 0.12):
             out[y, x, :3] = med; n += 1

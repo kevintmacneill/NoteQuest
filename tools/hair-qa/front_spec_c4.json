@@ -1,5 +1,5 @@
 {
- "_doc": "front-layer batch f1: localized front hair corrections (private prototypes; picture-first review) | f2 revision: see per-case why. | C2: F2 recipes + Buns/Bob/Braids wave far-temple follow-ups + colour-specific D-07 dered on every look; applied to all eight colours via hq_proto_front.py --spec-case <brown id> (alpha-identical looks only). | C3: localized refinements after the C2 review (see per-op why); C2 ops kept unchanged and in order; ops with a `colours` list run only for those colours. C3 r2: re-inspection follow-ups: Curly walk sideburn tips broadened (sawtooth regression) + light-colour shading lift (new 'tone' op, colours-restricted); Curly wave lower speck; Wavy wave fringe-dot ring; the Buzz walk crown 'nub' dematte op removed (it changed 25 px without a visible effect: the raised crown plateau is opaque art in a light highlight tone, so its status is UNRESOLVED rather than repaired). Also r2: Spiky front faint brow-tail fleck; Long wave collar-corner pinhole. Also r2: Curly walk temple slit fill colour (despeckle). | C4 (c4): localized artwork redraws of the 64 open inspection sites (SITES_C4.json), appended per look after the unchanged C3 ops; new ops occlude/transplant/behind_plates/shield_remove_only (see hq_proto_front.py). Proposed new art; intent UNRESOLVED. C4 r2: fixes for the C3->C4 automated regressions found in the first full C4 build (ponytail wave hairline scallop; wavy front and bob walk neck tucks behind the plates; long front and short wave light-colour edge passes); op names start 'C4 r2'.",
+ "_doc": "front-layer batch f1: localized front hair corrections (private prototypes; picture-first review) | f2 revision: see per-case why. | C2: F2 recipes + Buns/Bob/Braids wave far-temple follow-ups + colour-specific D-07 dered on every look; applied to all eight colours via hq_proto_front.py --spec-case <brown id> (alpha-identical looks only). | C3: localized refinements after the C2 review (see per-op why); C2 ops kept unchanged and in order; ops with a `colours` list run only for those colours. C3 r2: re-inspection follow-ups: Curly walk sideburn tips broadened (sawtooth regression) + light-colour shading lift (new 'tone' op, colours-restricted); Curly wave lower speck; Wavy wave fringe-dot ring; the Buzz walk crown 'nub' dematte op removed (it changed 25 px without a visible effect: the raised crown plateau is opaque art in a light highlight tone, so its status is UNRESOLVED rather than repaired). Also r2: Spiky front faint brow-tail fleck; Long wave collar-corner pinhole. Also r2: Curly walk temple slit fill colour (despeckle). | C4 (c4): localized artwork redraws of the 64 open inspection sites (SITES_C4.json), appended per look after the unchanged C3 ops; new ops occlude/transplant/behind_plates/shield_remove_only (see hq_proto_front.py). Proposed new art; intent UNRESOLVED. C4 r2: fixes for the C3->C4 automated regressions found in the first full C4 build (ponytail wave hairline scallop; wavy front and bob walk neck tucks behind the plates; long front and short wave light-colour edge passes); op names start 'C4 r2'. C4 r3: short wave light-colour temple column (despeckle with min_alpha).",
  "cases": {
   "boy/boy-wavy/front/hc-brown": {
    "ops": [
@@ -8307,6 +8307,24 @@
       "hc-platinum"
      ],
      "why": "C4 r2 (C3->C4 V2-HQ-10, platinum 29->31): the remaining part of the near-white edge strand sits on semi-opaque edge pixels (alpha 0.57-0.94, x 202-204, y 122-144) that the despeckle (opaque only) and dematte (outer rim only) passes do not reach. Its mean colour moves 75% toward the adjacent hair; texture and alpha are kept; light colours only."
+    },
+    {
+     "op": "despeckle",
+     "name": "C4 r3 S03 left temple: dotted cream column on the semi-opaque edge (light colours)",
+     "box": [
+      199,
+      118,
+      206,
+      146
+     ],
+     "radius": 2,
+     "thr": 0.08,
+     "min_alpha": 0.45,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "C4 r3 (contamination review UNCERTAIN, confirmed by Claude at 8x): after the tone pass the semi-opaque edge column (alpha 0.45-0.94, x 200-204) still alternates cream and tan pixels, a dotted line at zoom. Each such pixel that differs from the median of its 5x5 opaque-hair neighbourhood takes that median; alpha unchanged; light colours only."
     }
    ],
    "why_c4": "C4: C3 ops kept verbatim, C4 ops appended (names start with \"C4 <site>\")"
