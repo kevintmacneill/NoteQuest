@@ -40,6 +40,7 @@ Automated triage for the 288 published hairstyle combinations (12 styles × 3 po
 | `hq_v2.back_role_ledger`, `hq_v2_backrole_test.py` | expected-role / source-ledger gate for a PROPOSED back layer: the published look fixes the role (rear hair required, or none); every published back pixel must survive (else REAR_HAIR_LOST) and every added pixel that shows must lie within 3 px of solid published hair and of the plate (else REMOTE_VISIBLE_ADDITION). Retained rear pixels are also checked in premultiplied RGB (REAR_HAIR_ALTERED), and the band always comes from the published front. Eleven explicit-oracle fixtures. Must hold before V2-HQ-09 is used in any acceptance decision |
 | `plate_landmarks_v1.json` | hand-calibrated ear boxes on the six skin plates |
 | `hq_proto_front.py` despeckle `min_alpha` (C4 r3) | optional: semi-opaque edge pixels with alpha >= `min_alpha` are also despeckle candidates (median from opaque hair only); default 0.98 keeps the old behaviour |
+| `hq_proto_front.py` op `even` (C4 r3) | stubble/fade colour evening: semi-opaque pixels keep their alpha, RGB moves toward the local median (`radius`, `keep`, `shade`); for light-colour stubble that reads as a whitish veil; use with `colours` |
 
 v2 is fail-safe triage. A v2 PASS under a threshold is thresholded triage, never intent clearance: it does not clear a v1 flag, approve a case or say a shape is intended (`clears_v1` is always false). A v1 FAIL with a v2 PASS is HELD until a person adjudicates it.
 

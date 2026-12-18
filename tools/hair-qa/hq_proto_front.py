@@ -390,7 +390,27 @@ def op_transplant(F, op):
     return out
 
 
-OPS = {'dered': op_dered, 'pinholes': op_pinholes, 'islands': op_islands, 'dematte': op_dematte, 'levels': op_levels, 'despeckle': op_despeckle, 'contour': op_contour, 'decontaminate': op_decontaminate, 'edge': op_edge, 'seal': op_seal, 'tone': op_tone, 'occlude': op_occlude, 'transplant': op_transplant}
+def op_even(F, op):
+    """Stubble/fade colour evening (artwork, not a fill): inside `box` (& `polygon`), every pixel with alpha in
+    [`amin`, `amax`] keeps its alpha (the stipple pattern) but its RGB moves toward the median RGB of the hair pixels
+    (alpha >= amin) within `radius` px: rgb' = (med + (rgb - med) * keep) * shade. Removes blotchy light/dark outliers
+    that read as dirt or a whitish veil in light colours, without changing coverage. Use with `colours`."""
+    bm = boxmask(F.shape[:2], op['box'])
+    if op.get('polygon'):
+        bm &= poly_coverage(F.shape[:2], op['polygon']) >= 0.5
+    a = F[..., 3]; amin, amax = op.get('amin', 0.02), op.get('amax', 0.95)
+    hair = a >= amin; tgt = bm & hair & (a <= amax)
+    r = op.get('radius', 2); keep = op.get('keep', 0.35); shade = op.get('shade', 1.0)
+    out = F.copy()
+    for y, x in zip(*np.nonzero(tgt)):
+        y0, y1, x0, x1 = max(y - r, 0), y + r + 1, max(x - r, 0), x + r + 1
+        nb = F[y0:y1, x0:x1][hair[y0:y1, x0:x1]][:, :3]
+        med = np.median(nb, 0)
+        out[y, x, :3] = np.clip((med + (F[y, x, :3] - med) * keep) * shade, 0, 1)
+    return out
+
+
+OPS = {'dered': op_dered, 'pinholes': op_pinholes, 'islands': op_islands, 'dematte': op_dematte, 'levels': op_levels, 'despeckle': op_despeckle, 'contour': op_contour, 'decontaminate': op_decontaminate, 'edge': op_edge, 'seal': op_seal, 'tone': op_tone, 'occlude': op_occlude, 'transplant': op_transplant, 'even': op_even}
 
 
 def main(argv=None):
