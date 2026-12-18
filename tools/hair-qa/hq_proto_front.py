@@ -41,6 +41,13 @@ Operations (spec["cases"][id]["ops"], applied in order):
                 px on both sides along some axis), so the outer silhouette keeps its anti-aliasing; never removes alpha.
   tone          Shading lift: the mean RGB of the alpha>=0.5 pixels in `box` (& `polygon`) moves a fraction `k` toward
                 the mean of opaque hair in `ref_box`, keeping per-pixel texture and alpha (ramped in over `ramp` px).
+  occlude       Layer-order fix: hair drawn in front of the skin/undershirt plates that belongs behind the head or neck;
+                inside `box` (& `polygon`) front alpha x (1 - plate alpha). Only removes alpha.
+  transplant    Redraw a region with this layer's own strand texture: `polygon` is filled from the same layer at
+                `src_offset` (optionally mirrored, `flip_x`/`flip_cx`); `mode` under|replace, `keep_polygon` cut,
+                `behind_plates` (new hair hidden by the plates, i.e. behind the head/neck), `rim_px`/`rim_shade`.
+  Any op may carry `shield_remove_only: true`: on the eye/brow shield it may then REMOVE hair alpha (a detached
+                hair speck lying on the brow art; hair RGB kept, plate untouched, never adds hair); reported per op.
   Any op may carry `colours: [..]`: it is then applied only to those hair colours (skipped and reported otherwise).
   edge          Re-render a fuzzy edge inside `box`: alpha is rebuilt from a smoothed (gaussian sigma) solid
                 mask as a 1-px anti-aliased rim. It can both add and remove alpha; every changed pixel is
@@ -102,7 +109,10 @@ def op_contour(F, op):
         gcov = poly_coverage((H, W), op['grow_polygon'])
         if '_brow_dist' in op:   # keep `avoid_brow_px` of soft clearance from the eyebrow art
             gcov = gcov * np.clip(op['_brow_dist'] - op['avoid_brow_px'], 0, 1)
-        new_a = np.where(bm, np.maximum(new_a, gcov), new_a)         # grow: the polygon becomes hair
+        grown = np.where(bm, np.maximum(new_a, gcov), new_a)         # grow: the polygon becomes hair
+        if op.get('behind_plates'):   # new hair sits behind the head/neck: the plates hide it
+            grown = new_a + np.clip(grown - new_a, 0, 1) * (1 - op['_plate'])
+        new_a = grown
     out = F.copy(); out[..., 3] = new_a
     grow = new_a > a0 + 1 / 255
     if grow.any():
@@ -319,7 +329,63 @@ def op_dered(F, op):
     return out
 
 
-OPS = {'dered': op_dered, 'pinholes': op_pinholes, 'islands': op_islands, 'dematte': op_dematte, 'levels': op_levels, 'despeckle': op_despeckle, 'contour': op_contour, 'decontaminate': op_decontaminate, 'edge': op_edge, 'seal': op_seal, 'tone': op_tone}
+def op_occlude(F, op):
+    """Layer-order correction: hair that is drawn in FRONT of the skin/undershirt plates but belongs BEHIND the head or
+    neck (e.g. back hair hanging along the jaw). Inside `box` (& `polygon`), front alpha is multiplied by
+    (1 - plate alpha) (`_plate`: skin + undershirt), so the plate now hides it exactly as a back plane would;
+    on open background nothing changes. Only removes alpha; RGB is kept."""
+    bm = boxmask(F.shape[:2], op['box']).astype(np.float32)
+    if op.get('polygon'):
+        bm = bm * poly_coverage(F.shape[:2], op['polygon'])
+    out = F.copy()
+    out[..., 3] = F[..., 3] * (1 - bm * op['_plate'])
+    return out
+
+
+def op_transplant(F, op):
+    """Redraw a region with this layer's OWN strand texture (so every colour keeps its own hair colour and texture):
+    inside `polygon` (anti-aliased coverage) the pixels are copied from the same layer at offset `src_offset`
+    [dx, dy] (optionally mirrored: `flip_x` = source column 2*cx - x, cx = `flip_cx`), and the copied alpha is
+    multiplied by the coverage. `mode` 'under' (default) adds the new hair behind what is there (alpha = max),
+    'replace' replaces the region (hair outside `keep_polygon`, if given, is cut first). `behind_plates`: the new
+    pixels are hidden by the skin/undershirt plates (alpha x (1 - plate alpha)), i.e. drawn behind the head/neck.
+    `rim_px`/`rim_shade` darken the last px toward the new outer edge (cartoon lock tips)."""
+    H, W = F.shape[:2]
+    bm = boxmask((H, W), op['box'])
+    cov = poly_coverage((H, W), op['polygon']) * bm
+    dx, dy = op.get('src_offset', [0, 0])
+    yy, xx = np.mgrid[0:H, 0:W]
+    sx = (2 * op['flip_cx'] - xx if op.get('flip_x') else xx) + dx
+    sy = yy + dy
+    sx = np.clip(np.round(sx).astype(int), 0, W - 1); sy = np.clip(np.round(sy).astype(int), 0, H - 1)
+    S = F[sy, sx]
+    a0 = F[..., 3].copy()
+    if op.get('keep_polygon'):
+        a0 = np.where(bm, np.minimum(a0, poly_coverage((H, W), op['keep_polygon'])), a0)
+    an = S[..., 3] * cov * op.get('alpha', 1.0)
+    if op.get('behind_plates'):
+        an = an * (1 - op['_plate'])
+    out = F.copy()
+    if op.get('mode', 'under') == 'replace':
+        m = cov > 0
+        na = np.where(m, np.maximum(an, a0 * (1 - cov)), a0)
+        rgb = np.where(m[..., None], (S[..., :3] * an[..., None] + F[..., :3] * (a0 * (1 - cov))[..., None]) / np.maximum(na, 1e-6)[..., None], F[..., :3])
+    else:
+        na = np.maximum(a0, an)
+        add = np.clip(na - a0, 0, 1)
+        rgb = (F[..., :3] * a0[..., None] + S[..., :3] * add[..., None]) / np.maximum(na, 1e-6)[..., None]
+        rgb = np.where((na > 0)[..., None], rgb, F[..., :3])
+    out[..., :3] = np.clip(rgb, 0, 1); out[..., 3] = na
+    rp = op.get('rim_px', 0)
+    if rp:
+        d = ndimage.distance_transform_edt(na >= 0.5)
+        rim = bm & (cov > 0) & (na > 0) & (d <= rp)
+        f = 1 - (1 - op.get('rim_shade', 0.85)) * np.clip((rp + 1 - d) / (rp + 1), 0, 1)
+        out[..., :3] = np.where(rim[..., None], out[..., :3] * f[..., None], out[..., :3])
+    return out
+
+
+OPS = {'dered': op_dered, 'pinholes': op_pinholes, 'islands': op_islands, 'dematte': op_dematte, 'levels': op_levels, 'despeckle': op_despeckle, 'contour': op_contour, 'decontaminate': op_decontaminate, 'edge': op_edge, 'seal': op_seal, 'tone': op_tone, 'occlude': op_occlude, 'transplant': op_transplant}
 
 
 def main(argv=None):
@@ -373,16 +439,26 @@ def main(argv=None):
             if a.under_patch:
                 Bu = np.maximum(Bu, np.asarray(Image.open(a.under_patch).convert('RGBA'))[..., 3].astype(np.float32) / 255)
             op['_under'] = 1 - (1 - Bu) * (1 - sk[..., 3]) * (1 - of[..., 3])
+        if op['op'] in ('occlude', 'transplant') or op.get('behind_plates'):
+            op['_plate'] = 1 - (1 - sk[..., 3]) * (1 - of[..., 3])
         if op.get('avoid_brow_px'):
             op['_brow_dist'] = ndimage.distance_transform_edt(~M['brow'])
         Fn = q8(OPS[op['op']](F, op))
         rev = shield & (np.abs(Fn - F).max(-1) > 0)
+        sh_removed = np.zeros_like(rev)
+        if op.get('shield_remove_only'):
+            # reviewed exception: a detached hair speck lying ON the eye/brow art may be REMOVED (hair alpha only goes
+            # down; the hair RGB is kept), which re-exposes the plate's own brow pixels; hair is never added there
+            sh_removed = rev & (Fn[..., 3] < F[..., 3] - 1 / 255)
+            Fn[sh_removed, :3] = F[sh_removed, :3]
+            rev = rev & ~sh_removed
         Fn[rev] = F[rev]
         ch = np.abs(Fn - F).max(-1) > 0
         bm = boxmask(F.shape[:2], op['box']); allbox |= bm
         rows.append({'op': op['op'], 'name': op.get('name', ''), 'box': op['box'], 'why': op.get('why', ''),
                      'px_changed': int(ch.sum()), 'px_changed_outside_box': int((ch & ~bm).sum()),
                      'reverted_on_eye_brow_shield_px': int(rev.sum()),
+                     'hair_alpha_removed_on_eye_brow_shield_px': int(sh_removed.sum()),
                      'alpha_added_px': int((Fn[..., 3] > F[..., 3] + 1 / 255).sum()),
                      'alpha_removed_px': int((Fn[..., 3] < F[..., 3] - 1 / 255).sum())})
         F = Fn

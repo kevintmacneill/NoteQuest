@@ -107,7 +107,7 @@ def category(check, status, cells):
     if cells and all(s == 'PLATE' for s in sts):
         return 'NOT_HAIR', 'regions show only plate art (skin-plate record)'
     return 'NO_VISIBLE_DEFECT', ('regions inspected with no defect seen (' + '; '.join(sorted(set(srcs))) +
-                                 '): candidate false positive of the threshold, demonstrated only to that zoom; 8x 7-background strip attached')
+                                 '): candidate false positive of the threshold, demonstrated only to that zoom; 7-background strip attached')
 
 
 def flat_boxes(bx):
@@ -203,6 +203,8 @@ def one_look(job):
                     png.parent.mkdir(parents=True, exist_ok=True)
                     row['strip'], row['strip_zoom'] = strip(C, bx, png, f'{cid} {chk} {stv}')
                     row['strip_png'] = str(png.relative_to(out))
+                    # the strip zoom adapts to the box size (2x-8x): state the actual zoom in the reason
+                    row['reason'] = row['reason'].replace('7-background strip attached', f"{row['strip_zoom']}x 7-background strip attached")
             rows.append(row)
         rows.append({'case': cid, 'check': 'legacy-proxy', 'status': 'INFO',
                      'why': why1.get('legacy_straight_edge_proxy', ''), 'category': 'HELD',
