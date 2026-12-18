@@ -4,7 +4,7 @@
 Works on a COPY of a published front layer. Every operation is confined to its own box and is explicit new
 art for review: intent is UNRESOLVED and no automated result clears anything.
 
-    python3 -I tools/hair-qa/hq_proto_front.py --spec <front_spec.json> --case <id> --out <dir> [--revision f1]
+    python3 -I tools/hair-qa/hq_proto_front.py --spec <front_spec.json> --case <id> --out <dir> [--revision f1] [--spec-case <reviewed id>]
 
 Operations (spec["cases"][id]["ops"], applied in order):
   contour       Re-draw a hair outline inside `box`. Coverage is supersampled 8x8 so new rims are anti-aliased.
@@ -25,6 +25,12 @@ Operations (spec["cases"][id]["ops"], applied in order):
                 hair at >= `thr`, in components of at most `max_px` pixels (default 6), take the mean colour and
                 median alpha of their enclosing ring. Use only on holes checked by eye (curl loops and real strand
                 openings are larger or open to the outside and are left).
+  dered         D-07 reddish crumbs inside opaque hair (the hq_hue_specks.py detector: CIE a* >= `da` (10) above the
+                11x11 opaque-hair mean, components <= `max_px` (40), bows excluded), detected on THIS layer so the
+                change is colour-specific: each speck keeps its L* and b* and its a* is capped at this layer's own
+                median a* for that lightness (+`slack`, 2), so only the red excess goes and no foreign hue comes in.
+                Bows (colour-invariant across the eight colours) plus a `bow_margin` (5 px) ring are excluded.
+                Alpha is unchanged.
   dematte       Exterior rim pixels inside `box` (alpha in (0, max_alpha], touching fully transparent pixels) whose
                 luminance exceeds the nearest opaque hair by more than `dl` take that hair colour (alpha kept):
                 a light matte fringe on dark backgrounds. Opaque highlights are not touched.
@@ -231,7 +237,35 @@ def op_pinholes(F, op):
     return out
 
 
-OPS = {'pinholes': op_pinholes, 'islands': op_islands, 'dematte': op_dematte, 'levels': op_levels, 'despeckle': op_despeckle, 'contour': op_contour, 'decontaminate': op_decontaminate, 'edge': op_edge}
+def op_dered(F, op):
+    # D-07: reddish crumbs inside opaque hair (the hq_hue_specks.py detector, run on THIS layer so the
+    # result is colour-specific). Bows are excluded via `_bows`.
+    from skimage.color import rgb2lab, lab2rgb
+    bm = boxmask(F.shape[:2], op['box'])
+    opq = (F[..., 3] >= 0.9) & ~op.get('_bows', np.zeros(F.shape[:2], bool))
+    lab = rgb2lab(F[..., :3])
+    w = ndimage.uniform_filter(opq.astype(np.float32), 11)
+    mean_a = ndimage.uniform_filter(np.where(opq, lab[..., 1], 0).astype(np.float32), 11) / np.maximum(w, 1e-6)
+    cand = opq & (lab[..., 1] - mean_a >= op.get('da', 10))
+    labc, n = ndimage.label(cand, np.ones((3, 3)))
+    sizes = ndimage.sum(cand, labc, range(1, n + 1)) if n else []
+    sp = np.isin(labc, [i + 1 for i, s_ in enumerate(sizes) if s_ <= op.get('max_px', 40)]) & bm
+    # reference: this layer's own median a* at the same lightness (opaque hair, bows and specks excluded),
+    # so a dark speck keeps a dark-shade hue of this colour; only the red EXCESS is removed (a* capped, b* kept)
+    good = opq & ~sp
+    Lb = np.clip((lab[..., 0] // 5).astype(int), 0, 20)
+    med_a = np.full(21, np.nan)
+    for k in range(21):
+        v = lab[..., 1][good & (Lb == k)]
+        if v.size >= 20: med_a[k] = np.median(v)
+    ok = ~np.isnan(med_a); med_a = np.interp(np.arange(21), np.nonzero(ok)[0], med_a[ok]) if ok.any() else np.zeros(21)
+    cap = med_a[Lb] + op.get('slack', 2.0)
+    new = lab.copy(); new[..., 1] = np.where(sp, np.minimum(lab[..., 1], cap), lab[..., 1])
+    out = F.copy(); out[..., :3] = np.where(sp[..., None], np.clip(lab2rgb(new), 0, 1), F[..., :3])
+    return out
+
+
+OPS = {'dered': op_dered, 'pinholes': op_pinholes, 'islands': op_islands, 'dematte': op_dematte, 'levels': op_levels, 'despeckle': op_despeckle, 'contour': op_contour, 'decontaminate': op_decontaminate, 'edge': op_edge}
 
 
 def main(argv=None):
@@ -239,12 +273,21 @@ def main(argv=None):
     ap.add_argument('--spec', required=True); ap.add_argument('--case', required=True)
     ap.add_argument('--out', required=True); ap.add_argument('--revision', default='f1')
     ap.add_argument('--variant', help='use spec entry <case>#<variant> (an alternative for side-by-side review)')
+    ap.add_argument('--spec-case', help='take the ops of this spec entry (e.g. the reviewed hc-brown recipe) and apply them '
+                    'to --case; refused unless both are the same style/pose/body with byte-identical front alpha')
     ap.add_argument('--start-front', help='start from an earlier front COPY instead of the published layer')
     a = ap.parse_args(argv)
     spec = json.loads((HERE / a.spec).read_text() if (HERE / a.spec).exists() else Path(a.spec).read_text())
-    ops = spec['cases'][a.case + (f'#{a.variant}' if a.variant else '')]['ops']
+    key = (a.spec_case or a.case) + (f'#{a.variant}' if a.variant else '')
+    ops = spec['cases'][key]['ops']
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    ctx = Ctx(); c = next(x for x in cases_from_manifest(ctx.m) if x['id'] == a.case)
+    ctx = Ctx(); cs = {x['id']: x for x in cases_from_manifest(ctx.m)}; c = cs[a.case]
+    if a.spec_case and a.spec_case != a.case:
+        s0 = cs[a.spec_case]
+        if (s0['style'], s0['pose'], s0['body']) != (c['style'], c['pose'], c['body']):
+            sys.exit('--spec-case is a different style/pose/body')
+        if not np.array_equal(load_rgba(s0['front'])[0][..., 3], load_rgba(c['front'])[0][..., 3]):
+            sys.exit('front alpha differs from the --spec-case look: derive the recipe for this colour instead')
     M, lm, sk, of, ref = ctx.plate(c['pose'], c['body'])
     F0 = load_rgba(c['front'])[0]
     F = F0 if not a.start_front else np.asarray(Image.open(a.start_front).convert('RGBA')).astype(np.float32) / 255
@@ -254,6 +297,13 @@ def main(argv=None):
     # keeps its published value whatever an op asks; reverted pixels are reported
     shield = ndimage.binary_dilation(M['eye_core'] | M['brow_core'], disk(1))
     for op in ops:
+        if op['op'] == 'dered':
+            # colour-invariant bow pixels of this look (as hq_hue_specks.py): the same in all eight colours
+            from hq_common import COLORS, load_manifest
+            hm = load_manifest()[0]['poses'][c['pose']]['bodies'][c['body']]['hair'][c['style']]
+            arr = np.stack([load_rgba(hm[col]['front'])[0] for col in COLORS])
+            spread = (arr[..., :3].max(0) - arr[..., :3].min(0)).max(-1)
+            op['_bows'] = ndimage.binary_dilation((spread < 24 / 255) & (arr[..., 3] >= .5).all(0), iterations=op.get('bow_margin', 5))
         if op.get('avoid_brow_px'):
             op['_brow_dist'] = ndimage.distance_transform_edt(~M['brow'])
         Fn = q8(OPS[op['op']](F, op))
@@ -275,7 +325,7 @@ def main(argv=None):
     rt = np.asarray(Image.open(out / f'{tag}.webp').convert('RGBA')).astype(np.float32) / 255
     assert np.array_equal(rt, F), 'lossless WebP round trip changed the front copy'
     Image.fromarray((ch * 255).astype(np.uint8)).save(out / 'front_change_mask.png')
-    qa = {'case': a.case, 'revision': a.revision, 'front_copy': f'{tag}.webp',
+    qa = {'case': a.case, 'spec_entry': key, 'revision': a.revision, 'front_copy': f'{tag}.webp',
           'published_front': {'path': c['front'], 'sha256': hashlib.sha256((ROOT / c['front']).read_bytes()).hexdigest()},
           'ops': rows, 'front_px_changed': int(ch.sum()), 'front_px_changed_outside_op_boxes': int((ch & ~allbox).sum()),
           'eye_brow_core_px_under_changed_front': int((ch & prot).sum()),

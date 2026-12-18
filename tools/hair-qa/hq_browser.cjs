@@ -1,5 +1,6 @@
 // NoteQuest hair QA v1 — real-browser compositor evidence (HQ-15, HQ-18).
-// usage: node tools/hair-qa/hq_browser.cjs <repo-root> <out-dir> [--cases all|brown]
+// usage: node tools/hair-qa/hq_browser.cjs <repo-root> <out-dir> [--cases all|brown|all-viewports]
+// (all: every case on desktop, brown on tablet/phone; all-viewports: every case on all three)
 // Serves the repo read-only, loads the real index.html, builds the REAL art factory with the
 // published manifest and the page's own catalog, and for every case records:
 //   factory.layers() path list (proves no pose fallback / order),
@@ -45,7 +46,7 @@ function serve() {
       return { ready: window.__art.ready(window.__c), errors: window.__art.errors };
     });
     summary.viewports[vp] = { ...opt, factory: ok, userAgent: await page.evaluate(() => navigator.userAgent) };
-    const list = which === 'brown' || vp !== 'desktop' ? matrixCases.filter(c => c.color === 'hc-brown') : matrixCases;
+    const list = which === 'brown' || (vp !== 'desktop' && which !== 'all-viewports') ? matrixCases.filter(c => c.color === 'hc-brown') : matrixCases;
     const dir = path.join(out, vp); fs.mkdirSync(dir, { recursive: true });
     for (const c of list) {
       const r = await page.evaluate(async c => {
