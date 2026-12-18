@@ -221,6 +221,35 @@ def back_visibility(back, front, ref, planes):
     return 'VISIBLE', info
 
 
+def back_role_ledger(back_pub, back_new, front, ref, seam_px=3):
+    """Expected-role / source-ledger gate for a PROPOSED back layer (complements v2-HQ-09, which only says what
+    a back plane contributes). The published case fixes the role:
+      rear_hair_required  the published look has a back layer: every published back pixel must survive
+                          (new alpha >= published alpha - 1/255); a lost pixel is REAR_HAIR_LOST
+      none                the published look has no back layer: the proposal may only add seam pixels
+    For both roles, every ADDED pixel that shows (visible contribution > 0.5/255) must lie in the seam band
+    (within seam_px of solid published hair, front or back, AND of the solid plate); otherwise REMOTE_VISIBLE_ADDITION.
+    Returns (verdict, info); verdict is PASS, REAR_HAIR_LOST or REMOTE_VISIBLE_ADDITION (lost is reported first).
+    """
+    a_pub = np.zeros(front.shape[:2], np.float32) if back_pub is None else back_pub[..., 3]
+    a_new = np.zeros(front.shape[:2], np.float32) if back_new is None else back_new[..., 3]
+    above = 1 - (1 - ref['Cp']) * (1 - front[..., 3])
+    added = np.clip(a_new - a_pub, 0, 1)
+    shown_added = (added > 1 / 255) & (added * (1 - above) > 0.5 / 255)
+    hair = (front[..., 3] >= SOLID) | (a_pub >= SOLID)          # published rear hair counts as hair
+    band = ndimage.binary_dilation(hair, disk(seam_px)) & ndimage.binary_dilation(ref['Cp'] >= SOLID, disk(seam_px))
+    lost = (a_pub - a_new) > 1 / 255
+    info = {'role': 'rear_hair_required' if back_pub is not None else 'none',
+            'published_back_px': int((a_pub > 0).sum()), 'lost_px': int(lost.sum()),
+            'added_px': int((added > 1 / 255).sum()), 'added_shown_px': int(shown_added.sum()),
+            'added_shown_outside_seam_band_px': int((shown_added & ~band).sum())}
+    if info['lost_px']:
+        return 'REAR_HAIR_LOST', info
+    if info['added_shown_outside_seam_band_px']:
+        return 'REMOTE_VISIBLE_ADDITION', info
+    return 'PASS', info
+
+
 def region_counts(r, kind):
     keys = list(REGIONS) + ['other']
     return {n: r[f'v2_{kind}_px_{n}'] for n in keys}
