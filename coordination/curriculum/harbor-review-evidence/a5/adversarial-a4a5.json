@@ -1,0 +1,346 @@
+[
+ {
+  "suite": "A5",
+  "id": "dup-id",
+  "expect": "REJECT",
+  "outcome": "REJECTED",
+  "note": "",
+  "detail": "duplicate A5/U01-S01/T1/find-two/01"
+ },
+ {
+  "suite": "A5",
+  "id": "premature-qualified",
+  "expect": "REJECT",
+  "outcome": "REJECTED",
+  "note": "",
+  "detail": "eligibility A5/U01-S01/T1/find-two/01"
+ },
+ {
+  "suite": "A5",
+  "id": "signature-tamper",
+  "expect": "REJECT",
+  "outcome": "REJECTED",
+  "note": "",
+  "detail": "signature A5/U01-S01/T1/find-two/01"
+ },
+ {
+  "suite": "A5",
+  "id": "wrong-exact-pitch",
+  "expect": "REJECT",
+  "outcome": "SILENT",
+  "note": "A5/U06-S01/T1/g01/02 D near C4 answer 63 (D#4)",
+  "detail": ""
+ },
+ {
+  "suite": "A5",
+  "id": "substituted-echo-note",
+  "expect": "REJECT",
+  "outcome": "SILENT",
+  "note": "A5/U03-S01/T1/g05/01 expected answer differs from heard model",
+  "detail": ""
+ },
+ {
+  "suite": "A5",
+  "id": "omitted-echo-note",
+  "expect": "REJECT",
+  "outcome": "SILENT",
+  "note": "A5/U03-S03/T1/g02/01",
+  "detail": ""
+ },
+ {
+  "suite": "A5",
+  "id": "extra-echo-note",
+  "expect": "REJECT",
+  "outcome": "SILENT",
+  "note": "A5/U03-S01/T1/g05/01",
+  "detail": ""
+ },
+ {
+  "suite": "A5",
+  "id": "wrong-staff-letter",
+  "expect": "REJECT",
+  "outcome": "SILENT",
+  "note": "A5/U10-S02/T1/g01/01 C notehead answered D",
+  "detail": ""
+ },
+ {
+  "suite": "A5",
+  "id": "wrong-direction",
+  "expect": "REJECT",
+  "outcome": "SILENT",
+  "note": "A5/U03-S01/T1/g01/01",
+  "detail": ""
+ },
+ {
+  "suite": "A5",
+  "id": "wrong-finger-number",
+  "expect": "REJECT",
+  "outcome": "SILENT",
+  "note": "A5/U09-S01/T1/g01/01",
+  "detail": ""
+ },
+ {
+  "suite": "A5",
+  "id": "conjunction-parts-disagree",
+  "expect": "REJECT",
+  "outcome": "SILENT",
+  "note": "A5/U10-S02/T3/g01/02 says C but plays D",
+  "detail": ""
+ },
+ {
+  "suite": "A5",
+  "id": "pitch-out-of-range",
+  "expect": "REJECT",
+  "outcome": "REJECTED",
+  "note": "A5/U01-S01/T1/named-position/01",
+  "detail": "pitch A5/U01-S01/T1/named-position/01"
+ },
+ {
+  "suite": "A5",
+  "id": "staff-diatonic-wrong",
+  "expect": "REJECT",
+  "outcome": "REJECTED",
+  "note": "A5/U10-S02/T1/g01/01",
+  "detail": "staff A5/U10-S02/T1/g01/01"
+ },
+ {
+  "suite": "A5",
+  "id": "measure-sum-wrong",
+  "expect": "REJECT",
+  "outcome": "REJECTED",
+  "note": "A5/U08-S04/T1/g02/01",
+  "detail": "measure A5/U08-S04/T1/g02/01"
+ },
+ {
+  "suite": "A5",
+  "id": "repeat-not-expanded",
+  "expect": "REJECT",
+  "outcome": "REJECTED",
+  "note": "A5/U08-S04/T1/g02/01",
+  "detail": "expanded events A5/U08-S04/T1/g02/01"
+ },
+ {
+  "suite": "A5",
+  "id": "pulse-bpm-out-of-tier",
+  "expect": "REJECT",
+  "outcome": "REJECTED",
+  "note": "A5/U03-S02/T1/with-click/01",
+  "detail": "pulse A5/U03-S02/T1/with-click/01"
+ },
+ {
+  "suite": "A5",
+  "id": "onset-tolerance-widened",
+  "expect": "REJECT",
+  "outcome": "SILENT",
+  "note": "A5/U03-S02/T3/with-click/01 T3 tolerance 1000 ms",
+  "detail": ""
+ },
+ {
+  "suite": "A5",
+  "id": "compound-rhythm-tolerance-widened",
+  "expect": "REJECT",
+  "outcome": "SILENT",
+  "note": "A5/U06-S03/T3/g04/02",
+  "detail": ""
+ },
+ {
+  "suite": "A5",
+  "id": "invalid-mode-token",
+  "expect": "REJECT",
+  "outcome": "SILENT",
+  "note": "mode Q",
+  "detail": ""
+ },
+ {
+  "suite": "A5",
+  "id": "mode-P-on-screen-only-kind",
+  "expect": "REJECT",
+  "outcome": "SILENT",
+  "note": "A5/U02-S01/T1/posture-picture/01 posture picture marked real-piano",
+  "detail": ""
+ },
+ {
+  "suite": "A5",
+  "id": "invalid-tier-4-row",
+  "expect": "REJECT",
+  "outcome": "CHANGED",
+  "note": "",
+  "detail": "{\"references\":2265,\"pools\":325,\"plans\":97,\"conditionalPassWindows\":88,\"blockedWindows\":9,\"conditionalAssemblies\":8800,\"blockedAssemblies\":900,\"actualEligibilityBlocked\":9700,\"noPianoBlocked\":2700,\"missingCategoryBlocked\":9700}"
+ },
+ {
+  "suite": "A5",
+  "id": "unknown-skill-row",
+  "expect": "REJECT",
+  "outcome": "CHANGED",
+  "note": "",
+  "detail": "{\"references\":2265,\"pools\":325,\"plans\":97,\"conditionalPassWindows\":88,\"blockedWindows\":9,\"conditionalAssemblies\":8800,\"blockedAssemblies\":900,\"actualEligibilityBlocked\":9700,\"noPianoBlocked\":2700,\"missingCategoryBlocked\":9700}"
+ },
+ {
+  "suite": "A5",
+  "id": "cosmetic-duplicate-unlisted-key",
+  "expect": "REJECT",
+  "outcome": "CHANGED",
+  "note": "same task, extra cosmetic key",
+  "detail": "{\"references\":2265,\"pools\":324,\"plans\":97,\"conditionalPassWindows\":88,\"blockedWindows\":9,\"conditionalAssemblies\":8800,\"blockedAssemblies\":900,\"actualEligibilityBlocked\":9700,\"noPianoBlocked\":2700,\"missingCategoryBlocked\":9700}"
+ },
+ {
+  "suite": "A5",
+  "id": "cosmetic-duplicate-listed-key",
+  "expect": "REJECT",
+  "outcome": "REJECTED",
+  "note": "",
+  "detail": "duplicate normalized signature U03-S01/T1/g05"
+ },
+ {
+  "suite": "A5",
+  "id": "posture-hand-not-in-signature",
+  "expect": "INFO",
+  "outcome": "REJECTED",
+  "note": "",
+  "detail": "duplicate normalized signature U05-S01/T1/anchored-play"
+ },
+ {
+  "suite": "A5",
+  "id": "U08-S04-line-out-of-domain",
+  "expect": "REJECT",
+  "outcome": "SILENT",
+  "note": "A5/U08-S04/T1/g02/01 C6 in RH C-position line",
+  "detail": ""
+ },
+ {
+  "suite": "A5",
+  "id": "plan-category-dropped",
+  "expect": "REJECT",
+  "outcome": "SILENT",
+  "note": "U01-S01 T1 echo-in-group removed from plan",
+  "detail": ""
+ },
+ {
+  "suite": "A5",
+  "id": "t3-piano-quota-zeroed",
+  "expect": "REJECT",
+  "outcome": "CHANGED",
+  "note": "U01-S01 T3 piano quota zeroed",
+  "detail": "{\"references\":2264,\"pools\":324,\"plans\":97,\"conditionalPassWindows\":88,\"blockedWindows\":9,\"conditionalAssemblies\":8800,\"blockedAssemblies\":900,\"actualEligibilityBlocked\":9700,\"noPianoBlocked\":2600,\"missingCategoryBlocked\":9700}"
+ },
+ {
+  "suite": "A5",
+  "id": "piano-exceeds-count",
+  "expect": "REJECT",
+  "outcome": "REJECTED",
+  "note": "U01-S01 T3 find-two",
+  "detail": "Invalid array length"
+ },
+ {
+  "suite": "A5",
+  "id": "duplicate-plan",
+  "expect": "REJECT",
+  "outcome": "CHANGED",
+  "note": "",
+  "detail": "{\"references\":2264,\"pools\":324,\"plans\":98,\"conditionalPassWindows\":89,\"blockedWindows\":9,\"conditionalAssemblies\":8900,\"blockedAssemblies\":900,\"actualEligibilityBlocked\":9800,\"noPianoBlocked\":2700,\"missingCategoryBlocked\":9800}"
+ },
+ {
+  "suite": "A5",
+  "id": "plan-unknown-tier",
+  "expect": "REJECT",
+  "outcome": "CHANGED",
+  "note": "",
+  "detail": "{\"references\":2264,\"pools\":324,\"plans\":98,\"conditionalPassWindows\":88,\"blockedWindows\":10,\"conditionalAssemblies\":8800,\"blockedAssemblies\":1000,\"actualEligibilityBlocked\":9800,\"noPianoBlocked\":2700,\"missingCategoryBlocked\":9800}"
+ },
+ {
+  "suite": "A5",
+  "id": "plan-length-11",
+  "expect": "REJECT",
+  "outcome": "REJECTED",
+  "note": "",
+  "detail": "plan length U01-S01"
+ },
+ {
+  "suite": "A5",
+  "id": "category-count-1",
+  "expect": "REJECT",
+  "outcome": "REJECTED",
+  "note": "",
+  "detail": "category quota U01-S01"
+ },
+ {
+  "suite": "A5",
+  "id": "missing-category-test-nonfirst",
+  "expect": "INFO",
+  "outcome": "SILENT",
+  "note": "missingCategory negative test only removes Object.keys(counts)[0]; see code",
+  "detail": ""
+ },
+ {
+  "suite": "A4",
+  "id": "dup-id",
+  "expect": "REJECT",
+  "outcome": "REJECTED",
+  "note": "",
+  "detail": "duplicate ID A4/U05-S03/T1/g01/01"
+ },
+ {
+  "suite": "A4",
+  "id": "premature-qualified",
+  "expect": "REJECT",
+  "outcome": "REJECTED",
+  "note": "",
+  "detail": "unexpected eligibility A4/U05-S03/T1/g01/01"
+ },
+ {
+  "suite": "A4",
+  "id": "wrong-sweep-member",
+  "expect": "REJECT",
+  "outcome": "REJECTED",
+  "note": "A4/U05-S02/T3/g04/01",
+  "detail": "incomplete sweep A4/U05-S02/T3/g04/01"
+ },
+ {
+  "suite": "A4",
+  "id": "wrong-keyboard-target",
+  "expect": "REJECT",
+  "outcome": "SILENT",
+  "note": "A4/U05-S02/T1/g01/01 Middle C answer moved to D4",
+  "detail": ""
+ },
+ {
+  "suite": "A4",
+  "id": "substituted-letter-pattern",
+  "expect": "REJECT",
+  "outcome": "SILENT",
+  "note": "A4/U07-S02/T1/g01/01",
+  "detail": ""
+ },
+ {
+  "suite": "A4",
+  "id": "t3-piano-quota-zeroed",
+  "expect": "REJECT",
+  "outcome": "REJECTED",
+  "note": "U05-S03",
+  "detail": "assembly failure U05-S03 T3 seed 1"
+ },
+ {
+  "suite": "A4",
+  "id": "plan-category-dropped",
+  "expect": "REJECT",
+  "outcome": "REJECTED",
+  "note": "U05-S03 T1 dropped g02",
+  "detail": "assembly failure U05-S03 T1 seed 1"
+ },
+ {
+  "suite": "A4",
+  "id": "mf-scored",
+  "expect": "REJECT",
+  "outcome": "REJECTED",
+  "note": "",
+  "detail": "mf scored A4/U07-S04/T3/g03/01"
+ },
+ {
+  "suite": "A4",
+  "id": "finite-repeat-on-non-finite-plan",
+  "expect": "REJECT",
+  "outcome": "SILENT",
+  "note": "U05-S03 T1 (no effect unless pool short)",
+  "detail": ""
+ }
+]

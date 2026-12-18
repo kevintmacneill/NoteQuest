@@ -1,0 +1,593 @@
+{
+ "songs": {
+  "hcb": {
+   "pinnedEvents": 13,
+   "fixtureEvents": 13,
+   "identical": true
+  },
+  "mary": {
+   "pinnedEvents": 26,
+   "fixtureEvents": 26,
+   "identical": true
+  },
+  "ode": {
+   "pinnedEvents": 28,
+   "fixtureEvents": 28,
+   "identical": true
+  },
+  "hcb-black": {
+   "fixtureEvents": 13,
+   "inPinnedCatalogue": false
+  }
+ },
+ "recital": [
+  {
+   "song": "hcb-black",
+   "N": 13,
+   "probe": "tempo x0.95",
+   "note": "whole performance uniformly faster than synthetic grid",
+   "status": "CONDITIONAL_MISS",
+   "correct": 3,
+   "substitutions": 0,
+   "extras": 10,
+   "omissions": 10,
+   "denominator": 23
+  },
+  {
+   "song": "hcb-black",
+   "N": 13,
+   "probe": "tempo x1.05",
+   "note": "whole performance uniformly slower than synthetic grid",
+   "status": "CONDITIONAL_MISS",
+   "correct": 3,
+   "substitutions": 0,
+   "extras": 10,
+   "omissions": 10,
+   "denominator": 23
+  },
+  {
+   "song": "hcb-black",
+   "N": 13,
+   "probe": "tempo x1.1",
+   "note": "whole performance uniformly slower than synthetic grid",
+   "status": "CONDITIONAL_MISS",
+   "correct": 3,
+   "substitutions": 2,
+   "extras": 8,
+   "omissions": 8,
+   "denominator": 21
+  },
+  {
+   "song": "hcb-black",
+   "N": 13,
+   "probe": "constant +120 ms (uncompensated latency)",
+   "note": "every note 120 ms after grid",
+   "status": "CONDITIONAL_MISS",
+   "correct": 0,
+   "substitutions": 0,
+   "extras": 13,
+   "omissions": 13,
+   "denominator": 26
+  },
+  {
+   "song": "hcb-black",
+   "N": 13,
+   "probe": "one wrong pitch on time",
+   "note": "substitution",
+   "status": "CONDITIONAL_PASS",
+   "correct": 12,
+   "substitutions": 1,
+   "extras": 0,
+   "omissions": 0,
+   "denominator": 13
+  },
+  {
+   "song": "hcb-black",
+   "N": 13,
+   "probe": "one wrong pitch 109 ms late",
+   "note": "",
+   "status": "CONDITIONAL_PASS",
+   "correct": 12,
+   "substitutions": 1,
+   "extras": 0,
+   "omissions": 0,
+   "denominator": 13
+  },
+  {
+   "song": "hcb-black",
+   "N": 13,
+   "probe": "one wrong pitch 111 ms late",
+   "note": "",
+   "status": "CONDITIONAL_MISS",
+   "correct": 12,
+   "substitutions": 0,
+   "extras": 1,
+   "omissions": 1,
+   "denominator": 14
+  },
+  {
+   "song": "hcb-black",
+   "N": 13,
+   "probe": "one correct pitch 111 ms late",
+   "note": "rhythm error only",
+   "status": "CONDITIONAL_MISS",
+   "correct": 12,
+   "substitutions": 0,
+   "extras": 1,
+   "omissions": 1,
+   "denominator": 14
+  },
+  {
+   "song": "hcb-black",
+   "N": 13,
+   "probe": "one correct pitch 111 ms early",
+   "note": "rhythm error only",
+   "status": "CONDITIONAL_MISS",
+   "correct": 12,
+   "substitutions": 0,
+   "extras": 1,
+   "omissions": 1,
+   "denominator": 14
+  },
+  {
+   "song": "hcb-black",
+   "N": 13,
+   "probe": "one skipped note",
+   "note": "omission",
+   "status": "CONDITIONAL_PASS",
+   "correct": 12,
+   "substitutions": 0,
+   "extras": 0,
+   "omissions": 1,
+   "denominator": 13
+  },
+  {
+   "song": "hcb",
+   "N": 13,
+   "probe": "tempo x0.95",
+   "note": "whole performance uniformly faster than synthetic grid",
+   "status": "CONDITIONAL_MISS",
+   "correct": 3,
+   "substitutions": 0,
+   "extras": 10,
+   "omissions": 10,
+   "denominator": 23
+  },
+  {
+   "song": "hcb",
+   "N": 13,
+   "probe": "tempo x1.05",
+   "note": "whole performance uniformly slower than synthetic grid",
+   "status": "CONDITIONAL_MISS",
+   "correct": 3,
+   "substitutions": 0,
+   "extras": 10,
+   "omissions": 10,
+   "denominator": 23
+  },
+  {
+   "song": "hcb",
+   "N": 13,
+   "probe": "tempo x1.1",
+   "note": "whole performance uniformly slower than synthetic grid",
+   "status": "CONDITIONAL_MISS",
+   "correct": 3,
+   "substitutions": 2,
+   "extras": 8,
+   "omissions": 8,
+   "denominator": 21
+  },
+  {
+   "song": "hcb",
+   "N": 13,
+   "probe": "constant +120 ms (uncompensated latency)",
+   "note": "every note 120 ms after grid",
+   "status": "CONDITIONAL_MISS",
+   "correct": 0,
+   "substitutions": 0,
+   "extras": 13,
+   "omissions": 13,
+   "denominator": 26
+  },
+  {
+   "song": "hcb",
+   "N": 13,
+   "probe": "one wrong pitch on time",
+   "note": "substitution",
+   "status": "CONDITIONAL_PASS",
+   "correct": 12,
+   "substitutions": 1,
+   "extras": 0,
+   "omissions": 0,
+   "denominator": 13
+  },
+  {
+   "song": "hcb",
+   "N": 13,
+   "probe": "one wrong pitch 109 ms late",
+   "note": "",
+   "status": "CONDITIONAL_PASS",
+   "correct": 12,
+   "substitutions": 1,
+   "extras": 0,
+   "omissions": 0,
+   "denominator": 13
+  },
+  {
+   "song": "hcb",
+   "N": 13,
+   "probe": "one wrong pitch 111 ms late",
+   "note": "",
+   "status": "CONDITIONAL_MISS",
+   "correct": 12,
+   "substitutions": 0,
+   "extras": 1,
+   "omissions": 1,
+   "denominator": 14
+  },
+  {
+   "song": "hcb",
+   "N": 13,
+   "probe": "one correct pitch 111 ms late",
+   "note": "rhythm error only",
+   "status": "CONDITIONAL_MISS",
+   "correct": 12,
+   "substitutions": 0,
+   "extras": 1,
+   "omissions": 1,
+   "denominator": 14
+  },
+  {
+   "song": "hcb",
+   "N": 13,
+   "probe": "one correct pitch 111 ms early",
+   "note": "rhythm error only",
+   "status": "CONDITIONAL_MISS",
+   "correct": 12,
+   "substitutions": 0,
+   "extras": 1,
+   "omissions": 1,
+   "denominator": 14
+  },
+  {
+   "song": "hcb",
+   "N": 13,
+   "probe": "one skipped note",
+   "note": "omission",
+   "status": "CONDITIONAL_PASS",
+   "correct": 12,
+   "substitutions": 0,
+   "extras": 0,
+   "omissions": 1,
+   "denominator": 13
+  },
+  {
+   "song": "mary",
+   "N": 26,
+   "probe": "tempo x0.95",
+   "note": "whole performance uniformly faster than synthetic grid",
+   "status": "CONDITIONAL_MISS",
+   "correct": 5,
+   "substitutions": 3,
+   "extras": 18,
+   "omissions": 18,
+   "denominator": 44
+  },
+  {
+   "song": "mary",
+   "N": 26,
+   "probe": "tempo x1.05",
+   "note": "whole performance uniformly slower than synthetic grid",
+   "status": "CONDITIONAL_MISS",
+   "correct": 6,
+   "substitutions": 2,
+   "extras": 18,
+   "omissions": 18,
+   "denominator": 44
+  },
+  {
+   "song": "mary",
+   "N": 26,
+   "probe": "tempo x1.1",
+   "note": "whole performance uniformly slower than synthetic grid",
+   "status": "CONDITIONAL_MISS",
+   "correct": 5,
+   "substitutions": 1,
+   "extras": 20,
+   "omissions": 20,
+   "denominator": 46
+  },
+  {
+   "song": "mary",
+   "N": 26,
+   "probe": "constant +120 ms (uncompensated latency)",
+   "note": "every note 120 ms after grid",
+   "status": "CONDITIONAL_MISS",
+   "correct": 0,
+   "substitutions": 0,
+   "extras": 26,
+   "omissions": 26,
+   "denominator": 52
+  },
+  {
+   "song": "mary",
+   "N": 26,
+   "probe": "one wrong pitch on time",
+   "note": "substitution",
+   "status": "CONDITIONAL_PASS",
+   "correct": 25,
+   "substitutions": 1,
+   "extras": 0,
+   "omissions": 0,
+   "denominator": 26
+  },
+  {
+   "song": "mary",
+   "N": 26,
+   "probe": "one wrong pitch 109 ms late",
+   "note": "",
+   "status": "CONDITIONAL_PASS",
+   "correct": 25,
+   "substitutions": 1,
+   "extras": 0,
+   "omissions": 0,
+   "denominator": 26
+  },
+  {
+   "song": "mary",
+   "N": 26,
+   "probe": "one wrong pitch 111 ms late",
+   "note": "",
+   "status": "CONDITIONAL_PASS",
+   "correct": 25,
+   "substitutions": 0,
+   "extras": 1,
+   "omissions": 1,
+   "denominator": 27
+  },
+  {
+   "song": "mary",
+   "N": 26,
+   "probe": "one correct pitch 111 ms late",
+   "note": "rhythm error only",
+   "status": "CONDITIONAL_PASS",
+   "correct": 25,
+   "substitutions": 0,
+   "extras": 1,
+   "omissions": 1,
+   "denominator": 27
+  },
+  {
+   "song": "mary",
+   "N": 26,
+   "probe": "one correct pitch 111 ms early",
+   "note": "rhythm error only",
+   "status": "CONDITIONAL_PASS",
+   "correct": 25,
+   "substitutions": 0,
+   "extras": 1,
+   "omissions": 1,
+   "denominator": 27
+  },
+  {
+   "song": "mary",
+   "N": 26,
+   "probe": "one skipped note",
+   "note": "omission",
+   "status": "CONDITIONAL_PASS",
+   "correct": 25,
+   "substitutions": 0,
+   "extras": 0,
+   "omissions": 1,
+   "denominator": 26
+  },
+  {
+   "song": "ode",
+   "N": 28,
+   "probe": "tempo x0.95",
+   "note": "whole performance uniformly faster than synthetic grid",
+   "status": "CONDITIONAL_MISS",
+   "correct": 4,
+   "substitutions": 4,
+   "extras": 20,
+   "omissions": 20,
+   "denominator": 48
+  },
+  {
+   "song": "ode",
+   "N": 28,
+   "probe": "tempo x1.05",
+   "note": "whole performance uniformly slower than synthetic grid",
+   "status": "CONDITIONAL_MISS",
+   "correct": 4,
+   "substitutions": 4,
+   "extras": 20,
+   "omissions": 20,
+   "denominator": 48
+  },
+  {
+   "song": "ode",
+   "N": 28,
+   "probe": "tempo x1.1",
+   "note": "whole performance uniformly slower than synthetic grid",
+   "status": "CONDITIONAL_MISS",
+   "correct": 3,
+   "substitutions": 5,
+   "extras": 20,
+   "omissions": 20,
+   "denominator": 48
+  },
+  {
+   "song": "ode",
+   "N": 28,
+   "probe": "constant +120 ms (uncompensated latency)",
+   "note": "every note 120 ms after grid",
+   "status": "CONDITIONAL_MISS",
+   "correct": 0,
+   "substitutions": 0,
+   "extras": 28,
+   "omissions": 28,
+   "denominator": 56
+  },
+  {
+   "song": "ode",
+   "N": 28,
+   "probe": "one wrong pitch on time",
+   "note": "substitution",
+   "status": "CONDITIONAL_PASS",
+   "correct": 27,
+   "substitutions": 1,
+   "extras": 0,
+   "omissions": 0,
+   "denominator": 28
+  },
+  {
+   "song": "ode",
+   "N": 28,
+   "probe": "one wrong pitch 109 ms late",
+   "note": "",
+   "status": "CONDITIONAL_PASS",
+   "correct": 27,
+   "substitutions": 1,
+   "extras": 0,
+   "omissions": 0,
+   "denominator": 28
+  },
+  {
+   "song": "ode",
+   "N": 28,
+   "probe": "one wrong pitch 111 ms late",
+   "note": "",
+   "status": "CONDITIONAL_PASS",
+   "correct": 27,
+   "substitutions": 0,
+   "extras": 1,
+   "omissions": 1,
+   "denominator": 29
+  },
+  {
+   "song": "ode",
+   "N": 28,
+   "probe": "one correct pitch 111 ms late",
+   "note": "rhythm error only",
+   "status": "CONDITIONAL_PASS",
+   "correct": 27,
+   "substitutions": 0,
+   "extras": 1,
+   "omissions": 1,
+   "denominator": 29
+  },
+  {
+   "song": "ode",
+   "N": 28,
+   "probe": "one correct pitch 111 ms early",
+   "note": "rhythm error only",
+   "status": "CONDITIONAL_PASS",
+   "correct": 27,
+   "substitutions": 0,
+   "extras": 1,
+   "omissions": 1,
+   "denominator": 29
+  },
+  {
+   "song": "ode",
+   "N": 28,
+   "probe": "one skipped note",
+   "note": "omission",
+   "status": "CONDITIONAL_PASS",
+   "correct": 27,
+   "substitutions": 0,
+   "extras": 0,
+   "omissions": 1,
+   "denominator": 28
+  }
+ ],
+ "review": [
+  {
+   "probe": "same item evidence resubmitted under new round id",
+   "status": "CONDITIONAL_PASS",
+   "coverage": 5,
+   "due": 0,
+   "note": "replay keyed only on caller-supplied round id; item ids not consumed globally"
+  },
+  {
+   "probe": "round R2 reuses R1 item ids",
+   "status": "CONDITIONAL_PASS",
+   "due": [
+    "2@6",
+    "2@6"
+   ],
+   "note": "item-level replay not detected"
+  },
+  {
+   "probe": "device clock moved forward (real elapsed time ~minutes)",
+   "steps": [
+    {
+     "id": "F1",
+     "claimedDay": 3,
+     "status": "CONDITIONAL_PASS",
+     "due": [
+      "U01-S01:d2@3"
+     ]
+    },
+    {
+     "id": "F2",
+     "claimedDay": 6,
+     "status": "CONDITIONAL_PASS",
+     "due": [
+      "U01-S01:d3@6"
+     ]
+    }
+   ],
+   "finalMasteryExample": [
+    1,
+    3,
+    6
+   ],
+   "note": "high-water blocks rollback only; forward jumps award d2/d3 in one sitting"
+  },
+  {
+   "probe": "technical failure (firstCorrect=null)",
+   "status": "BLOCKED_INVALID_ENVELOPE",
+   "note": "no unscored/technical-failure path inside review(); must be filtered upstream"
+  },
+  {
+   "probe": "nextDue days 1,2,3,6",
+   "d2_on_day2": null,
+   "d2_on_day3": 1,
+   "d3_on_day6_given_d2_3": 2,
+   "d3_on_day5": null
+  },
+  {
+   "probe": "worldGate ignores placement flag and posture",
+   "allTrue": true
+  }
+ ],
+ "coverage": {
+  "U05-S04": {
+   "windows": 2,
+   "slots": 10,
+   "distinctInWindows": 10,
+   "required": 10,
+   "allRequiredCovered": true,
+   "extrasOutsideRequired": [],
+   "repeatedInWindows": [],
+   "posture": [],
+   "recitalOrReview": []
+  },
+  "U12-S04": {
+   "windows": 8,
+   "slots": 40,
+   "distinctInWindows": 38,
+   "required": 38,
+   "allRequiredCovered": true,
+   "extrasOutsideRequired": [],
+   "repeatedInWindows": [
+    "U01-S01",
+    "U01-S02"
+   ],
+   "posture": [],
+   "recitalOrReview": []
+  }
+ }
+}
