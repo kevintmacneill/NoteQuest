@@ -361,8 +361,8 @@ def op_transplant(F, op):
     multiplied by the coverage. `mode` 'under' (default) adds the new hair behind what is there (alpha = max),
     'replace' replaces the region (hair outside `keep_polygon`, if given, is cut first). `behind_plates`: the new
     pixels are hidden by the skin/undershirt plates (alpha x (1 - plate alpha)), i.e. drawn behind the head/neck.
-    `rim_px`/`rim_shade` darken the last px toward the new outer edge (cartoon lock tips). `blend: "over"` (C5) uses the
-    normalised source-over in 'replace' mode (see below); without it the C4 formula is kept for reproducibility."""
+    `rim_px`/`rim_shade` darken the last px toward the new outer edge (cartoon lock tips). `blend: "coverage"` (C5) uses the
+    coverage-weighted replacement in 'replace' mode (see below); without it the C4 formula is kept for reproducibility."""
     H, W = F.shape[:2]
     bm = boxmask((H, W), op['box'])
     cov = poly_coverage((H, W), op['polygon']) * bm
@@ -379,16 +379,20 @@ def op_transplant(F, op):
     if op.get('behind_plates'):
         an = an * (1 - op['_plate'])
     out = F.copy()
-    if op.get('mode', 'under') == 'replace' and op.get('blend') == 'over':
-        # C5: normalised source-over of the copied strands on the remaining hair (premultiplied weights sum to the
-        # new alpha), so overlapping partial contributions neither over-brighten (clip) nor lose alpha
+    if op.get('mode', 'under') == 'replace' and op.get('blend') in ('coverage', 'over'):
+        # C5: coverage-weighted replacement. Polygon coverage cov SPLITS the pixel between the copied strands (cov) and
+        # the remaining hair (1 - cov), so premultiplied colour and alpha are their coverage-weighted sum:
+        # alpha = an + a0*(1-cov) with an = cov * source alpha (* (1-p) behind plates), never over-composited (which
+        # would lose alpha at anti-aliased edges: two opaque halves -> 0.75) nor max-ed (C4: -> 0.5).
+        # ('over' is the C5 draft name of this option, kept as an alias.)
         m = cov > 0
         old = a0 * (1 - cov)
-        na = np.where(m, an + old * (1 - an), a0)
-        rgb = np.where(m[..., None], (S[..., :3] * an[..., None] + F[..., :3] * (old * (1 - an))[..., None]) / np.maximum(na, 1e-6)[..., None], F[..., :3])
+        na = np.where(m, np.clip(an + old, 0, 1), a0)
+        rgb = np.where(m[..., None], (S[..., :3] * an[..., None] + F[..., :3] * old[..., None]) / np.maximum(na, 1e-6)[..., None], F[..., :3])
     elif op.get('mode', 'under') == 'replace':
-        # C4 formula (kept so C4 rebuilds byte-identically): colour weights an + a0(1-cov) divided by max(an, a0(1-cov));
-        # where both contributions are partial the weights exceed the alpha and RGB can over-brighten/clip
+        # C4 formula (kept so C4 rebuilds byte-identically): alpha max(an, a0(1-cov)) and colour weights an + a0(1-cov)
+        # divided by that max: at a fractional-coverage edge alpha is lost (two opaque halves -> 0.5) and the colour
+        # weights exceed the alpha (RGB can over-brighten/clip)
         m = cov > 0
         na = np.where(m, np.maximum(an, a0 * (1 - cov)), a0)
         rgb = np.where(m[..., None], (S[..., :3] * an[..., None] + F[..., :3] * (a0 * (1 - cov))[..., None]) / np.maximum(na, 1e-6)[..., None], F[..., :3])

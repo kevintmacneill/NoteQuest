@@ -8,10 +8,10 @@ assets/; the real-layer control runs hq_proto_front.py on a COPY in a temporary 
      b) real layer (girl/girl-bob/walk/hc-brown, neck rim box): an `occlude` op without `to_back` leaves a composite
         alpha deficit on the plate rim (NEGATIVE: detected); the same op with `to_back` composites like the analytic
         back plane within 1/255 (POSITIVE).
-  2. Transplant 'replace' blend with overlapping partial contributions (copied strand alpha 0.5 over remaining hair 0.5).
-     On a half-covered column (copied alpha 0.25, remaining 0.25) the C4 formula gives alpha max = 0.25 and colour
-     weights summing to 2x the alpha (NEGATIVE: over-weighting/alpha loss detected); `blend: "over"` gives alpha
-     0.25 + 0.25 * 0.75 = 0.4375 with the exact normalised colour (POSITIVE).
+  2. Transplant 'replace' at an anti-aliased polygon edge: coverage cov splits the pixel between the copied strands and
+     the remaining hair. Opaque on both halves (cov 0.5) must stay opaque: the C4 formula gives 0.5 (NEGATIVE: alpha
+     loss detected; a source-over of the halves would give 0.75); `blend: "coverage"` gives 1.0 and the exact colour
+     (POSITIVE). With alpha 0.5 on both halves the result must be 0.5 (C4: 0.25).
 
     python3 -I tools/hair-qa/hq_c5_controls.py [--out <dir>]
 Exit 0 only if every control behaves as stated.
@@ -82,20 +82,24 @@ def main(argv=None):
     res['1b_real_layer_bob_walk'] = out; ok &= out['negative_detected'] and out['positive_exact']
 
     # 2 transplant replace overlap
-    # a half-covered column: copied red strands (alpha 0.5 x coverage 0.5) over remaining red hair (0.5 x (1-0.5))
-    F2 = np.zeros((8, 8, 4), np.float32); F2[..., 3] = 0.5; F2[:, :4, :3] = [1.0, 0.0, 0.0]; F2[:, 4:, :3] = [0.0, 0.0, 1.0]
+    # 2a half-covered column, both opaque: copied red strands (alpha 1) on half the pixel, remaining red hair (alpha 1)
+    #    on the other half: the pixel must stay opaque. C4 (max) gives 0.5; a source-over of the two halves gives 0.75.
+    F2 = np.zeros((8, 8, 4), np.float32); F2[..., 3] = 1.0; F2[:, :4, :3] = [1.0, 0.0, 0.0]; F2[:, 4:, :3] = [0.0, 0.0, 1.0]
     op2 = {'box': [0, 0, 8, 8], 'polygon': [[3.5, -1], [9, -1], [9, 9], [3.5, 9]], 'src_offset': [-4, 0], 'mode': 'replace'}
-    a4 = op_transplant(F2, op2); a5 = op_transplant(F2, {**op2, 'blend': 'over'})
-    x = 3   # half-covered column: an = 0.5*0.5, remaining = 0.5*0.5
-    an = 0.25; old = 0.25
-    exp_a = an + old * (1 - an)
-    exp_rgb = (np.array([1.0, 0, 0]) * an + np.array([1.0, 0, 0]) * old * (1 - an)) / exp_a
-    r2 = {'c4_alpha_half_cover': float(a4[4, x, 3]), 'c5_alpha_half_cover': float(a5[4, x, 3]), 'expected_over_alpha': exp_a,
-          'c4_rgb_half_cover': a4[4, x, :3].round(4).tolist(), 'c5_rgb_half_cover': a5[4, x, :3].round(4).tolist(),
-          'expected_rgb': exp_rgb.round(4).tolist(), 'c4_weight_sum_over_alpha': round(float((an + old) / max(an, old)), 3)}
-    r2['negative_detected'] = bool(abs(a4[4, x, 3] - exp_a) > 0.05 or (an + old) / max(an, old) > 1.0 + 1e-6)
-    r2['positive_exact'] = bool(abs(a5[4, x, 3] - exp_a) < 1e-4 and np.allclose(a5[4, x, :3], exp_rgb, atol=1e-4))
-    res['2_transplant_replace_overlap'] = r2; ok &= r2['negative_detected'] and r2['positive_exact']
+    a4 = op_transplant(F2, op2); a5 = op_transplant(F2, {**op2, 'blend': 'coverage'})
+    x = 3; cov = 0.5
+    exp_a = cov * 1.0 + 1.0 * (1 - cov)
+    exp_rgb = np.array([1.0, 0, 0])      # red source on the covered half, red hair (column 3) on the other half
+    over_a = cov + (1 - cov) * (1 - cov)
+    # 2b partial alphas: source 0.5, remaining 0.5, half covered: coverage-weighted alpha 0.5*0.5 + 0.5*0.5 = 0.5
+    F3 = F2.copy(); F3[..., 3] = 0.5
+    b4 = op_transplant(F3, op2); b5 = op_transplant(F3, {**op2, 'blend': 'coverage'})
+    r2 = {'opaque_half_cover': {'c4_alpha': float(a4[4, x, 3]), 'c5_coverage_alpha': float(a5[4, x, 3]), 'expected': exp_a,
+                                'source_over_alpha_would_be': over_a, 'c5_rgb': a5[4, x, :3].round(4).tolist(), 'expected_rgb': exp_rgb.tolist()},
+          'partial_half_cover': {'c4_alpha': float(b4[4, x, 3]), 'c5_coverage_alpha': float(b5[4, x, 3]), 'expected': 0.5}}
+    r2['negative_detected'] = bool(abs(a4[4, x, 3] - exp_a) > 0.05 and abs(b4[4, x, 3] - 0.5) > 0.05)
+    r2['positive_exact'] = bool(abs(a5[4, x, 3] - exp_a) < 1e-4 and np.allclose(a5[4, x, :3], exp_rgb, atol=1e-4) and abs(b5[4, x, 3] - 0.5) < 1e-4)
+    res['2_transplant_replace_coverage'] = r2; ok &= r2['negative_detected'] and r2['positive_exact']
 
     res['all_controls_behave'] = bool(ok)
     print(json.dumps(res, indent=1))
