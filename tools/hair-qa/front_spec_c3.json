@@ -1,0 +1,3901 @@
+{
+ "_doc": "front-layer batch f1: localized front hair corrections (private prototypes; picture-first review) | f2 revision: see per-case why. | C2: F2 recipes + Buns/Bob/Braids wave far-temple follow-ups + colour-specific D-07 dered on every look; applied to all eight colours via hq_proto_front.py --spec-case <brown id> (alpha-identical looks only). | C3: localized refinements after the C2 review (see per-op why); C2 ops kept unchanged and in order; ops with a `colours` list run only for those colours. C3 r2: re-inspection follow-ups: Curly walk sideburn tips broadened (sawtooth regression) + light-colour shading lift (new 'tone' op, colours-restricted); Curly wave lower speck; Wavy wave fringe-dot ring; the Buzz walk crown 'nub' dematte op removed (it changed 25 px without a visible effect: the raised crown plateau is opaque art in a light highlight tone, so its status is UNRESOLVED rather than repaired). Also r2: Spiky front faint brow-tail fleck; Long wave collar-corner pinhole. Also r2: Curly walk temple slit fill colour (despeckle).",
+ "cases": {
+  "boy/boy-wavy/front/hc-brown": {
+   "ops": [
+    {
+     "op": "contour",
+     "name": "central fringe lock tip (f2: ~2.4 px shorter)",
+     "box": [
+      234,
+      98,
+      274,
+      122
+     ],
+     "why": "the central lock ends in a hard rectangle (flat bottom y~114, vertical right edge x~271) unlike every other lock tip; taper it to a curved point that follows the curl; a small notch at x~249 separates it from the left lock, whose straight underside now rounds up into the notch f2: lower contour pulled up (tip y 118.3 -> 115.9) per review, keeping the rounded taper and clearing the brows.",
+     "keep_polygon": [
+      [
+       230,
+       88
+      ],
+      [
+       282,
+       88
+      ],
+      [
+       282,
+       101.5
+      ],
+      [
+       273,
+       102.5
+      ],
+      [
+       272,
+       103.5
+      ],
+      [
+       271.6,
+       107
+      ],
+      [
+       269.6,
+       111
+      ],
+      [
+       266.6,
+       113.66
+      ],
+      [
+       263,
+       115.11
+      ],
+      [
+       259.5,
+       115.86
+      ],
+      [
+       257,
+       115.23
+      ],
+      [
+       254.5,
+       114.07
+      ],
+      [
+       252.5,
+       112.96
+      ],
+      [
+       251.2,
+       111.2
+      ],
+      [
+       249.8,
+       109.0
+      ],
+      [
+       248.6,
+       108.6
+      ],
+      [
+       246.6,
+       110
+      ],
+      [
+       243,
+       111.5
+      ],
+      [
+       238,
+       112.3
+      ],
+      [
+       234,
+       112.6
+      ],
+      [
+       230,
+       112.6
+      ]
+     ],
+     "grow_polygon": [
+      [
+       252.5,
+       112.96
+      ],
+      [
+       254.5,
+       114.07
+      ],
+      [
+       257,
+       115.23
+      ],
+      [
+       259.5,
+       115.86
+      ],
+      [
+       263,
+       115.11
+      ],
+      [
+       266.6,
+       113.66
+      ],
+      [
+       268,
+       112.5
+      ],
+      [
+       252,
+       112.5
+      ]
+     ],
+     "fill_dir": [
+      0,
+      -1
+     ],
+     "src_gap": 3,
+     "rim_px": 2,
+     "rim_shade": 0.8
+    },
+    {
+     "op": "despeckle",
+     "name": "skin-tinted specks left inside the new tip",
+     "box": [
+      258,
+      109,
+      268,
+      117
+     ],
+     "thr": 0.12,
+     "why": "three published pixels with skin-tinted colour (about 138,72,44 vs hair 100,45,15) sat on the old square edge; inside the reshaped tip they read as a red dot"
+    },
+    {
+     "op": "dematte",
+     "name": "outer rim light matte",
+     "box": [
+      150,
+      40,
+      360,
+      280
+     ],
+     "max_alpha": 0.95,
+     "dl": 0.12,
+     "why": "Review item: semi-transparent exterior rim pixels more than 0.12 lighter than the nearest opaque hair take that hair colour; alpha unchanged, opaque highlights untouched."
+    },
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-bob/front/hc-brown": {
+   "why": "Representative girl standing hairline: flat ~35 px arch (x242-276, y~123.5) reads as a straight cap edge; parting ends on the flat line instead of seating into it.",
+   "ops": [
+    {
+     "op": "contour",
+     "name": "forehead hairline: smoothed rim + parting seat",
+     "box": [
+      228,
+      112,
+      286,
+      134
+     ],
+     "keep_polygon": [
+      [
+       224,
+       100
+      ],
+      [
+       290,
+       100
+      ],
+      [
+       290,
+       140
+      ],
+      [
+       289.5,
+       137.38
+      ],
+      [
+       288.5,
+       136.56
+      ],
+      [
+       287.5,
+       135.51
+      ],
+      [
+       286.5,
+       134.59
+      ],
+      [
+       285.5,
+       133.58
+      ],
+      [
+       284.5,
+       131.34
+      ],
+      [
+       283.5,
+       129.41
+      ],
+      [
+       282.5,
+       127.59
+      ],
+      [
+       281.5,
+       127.08
+      ],
+      [
+       280.5,
+       126.62
+      ],
+      [
+       279.5,
+       126.19
+      ],
+      [
+       278.5,
+       125.78
+      ],
+      [
+       277.5,
+       125.38
+      ],
+      [
+       276.5,
+       125.03
+      ],
+      [
+       275.5,
+       124.73
+      ],
+      [
+       274.5,
+       124.51
+      ],
+      [
+       273.5,
+       124.36
+      ],
+      [
+       272.5,
+       124.25
+      ],
+      [
+       271.5,
+       124.17
+      ],
+      [
+       270.5,
+       124.11
+      ],
+      [
+       269.5,
+       124.08
+      ],
+      [
+       268.5,
+       124.09
+      ],
+      [
+       267.5,
+       124.1
+      ],
+      [
+       266.5,
+       124.09
+      ],
+      [
+       265.5,
+       124.03
+      ],
+      [
+       264.5,
+       123.92
+      ],
+      [
+       263.5,
+       123.76
+      ],
+      [
+       262.5,
+       123.61
+      ],
+      [
+       261.5,
+       123.51
+      ],
+      [
+       260.5,
+       123.09
+      ],
+      [
+       259.5,
+       122.82
+      ],
+      [
+       258.5,
+       122.63
+      ],
+      [
+       257.5,
+       122.48
+      ],
+      [
+       256.5,
+       122.37
+      ],
+      [
+       255.5,
+       122.33
+      ],
+      [
+       254.5,
+       122.39
+      ],
+      [
+       253.5,
+       122.52
+      ],
+      [
+       252.5,
+       122.73
+      ],
+      [
+       251.5,
+       123.03
+      ],
+      [
+       250.5,
+       123.41
+      ],
+      [
+       249.5,
+       123.38
+      ],
+      [
+       248.5,
+       123.38
+      ],
+      [
+       247.5,
+       123.4
+      ],
+      [
+       246.5,
+       123.47
+      ],
+      [
+       245.5,
+       123.58
+      ],
+      [
+       244.5,
+       123.74
+      ],
+      [
+       243.5,
+       123.94
+      ],
+      [
+       242.5,
+       124.2
+      ],
+      [
+       241.5,
+       124.51
+      ],
+      [
+       240.5,
+       124.86
+      ],
+      [
+       239.5,
+       125.23
+      ],
+      [
+       238.5,
+       125.61
+      ],
+      [
+       237.5,
+       125.99
+      ],
+      [
+       236.5,
+       126.39
+      ],
+      [
+       235.5,
+       126.85
+      ],
+      [
+       234.5,
+       127.36
+      ],
+      [
+       233.5,
+       127.95
+      ],
+      [
+       232.5,
+       128.61
+      ],
+      [
+       231.5,
+       129.35
+      ],
+      [
+       230.5,
+       131.44
+      ],
+      [
+       229.5,
+       133.7
+      ],
+      [
+       228.5,
+       135.99
+      ],
+      [
+       227.5,
+       136.54
+      ],
+      [
+       226.5,
+       137.45
+      ],
+      [
+       225.5,
+       138.63
+      ],
+      [
+       224.5,
+       140.04
+      ],
+      [
+       224,
+       140
+      ]
+     ],
+     "rim_px": 2,
+     "rim_shade": 0.8,
+     "why": "The published forehead edge is a flat arch (x242-276; temples x228-286 included at y~123.5) trailing a 2-3 px band of faint, lighter semi-transparent pixels that reads as a pale fuzzy fringe. The new edge follows the published edge smoothed (gaussian 2 px), so the shape is kept, cuts the faint tail, re-darkens the lock ends over 2 px, and adds a <=1.4 px rounded seat where the middle parting meets the forehead. Cut only: no hair is grown."
+    },
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-curly/wave/hc-brown": {
+   "why": "Crown: a V between two curl mounds (x228-241, y92-97) is filled with faint, semi-transparent pixels and detached faint specks above it; on any background it reads as a hole/bite in the top of the head. Also: far temple / brow junction (wave review).",
+   "ops": [
+    {
+     "op": "contour",
+     "name": "crown dip between curls",
+     "box": [
+      218,
+      86,
+      243,
+      99
+     ],
+     "keep_polygon": [
+      [
+       218,
+       93.8
+      ],
+      [
+       220,
+       93.6
+      ],
+      [
+       222,
+       93.5
+      ],
+      [
+       224,
+       93.6
+      ],
+      [
+       226,
+       93.9
+      ],
+      [
+       228,
+       94.3
+      ],
+      [
+       230,
+       94.9
+      ],
+      [
+       232,
+       95.5
+      ],
+      [
+       233.5,
+       95.7
+      ],
+      [
+       235,
+       95.4
+      ],
+      [
+       236.5,
+       94.7
+      ],
+      [
+       238,
+       93.8
+      ],
+      [
+       239.5,
+       92.9
+      ],
+      [
+       241,
+       92.1
+      ],
+      [
+       243,
+       91.2
+      ],
+      [
+       243,
+       70
+      ],
+      [
+       262,
+       70
+      ],
+      [
+       262,
+       110
+      ],
+      [
+       218,
+       110
+      ]
+     ],
+     "grow_polygon": [
+      [
+       226,
+       93.9
+      ],
+      [
+       228,
+       94.3
+      ],
+      [
+       230,
+       94.9
+      ],
+      [
+       232,
+       95.5
+      ],
+      [
+       233.5,
+       95.7
+      ],
+      [
+       235,
+       95.4
+      ],
+      [
+       236.5,
+       94.7
+      ],
+      [
+       238,
+       93.8
+      ],
+      [
+       239.5,
+       92.9
+      ],
+      [
+       239.5,
+       99
+      ],
+      [
+       226,
+       99
+      ]
+     ],
+     "fill_dir": [
+      0,
+      1
+     ],
+     "src_gap": 2,
+     "rim_px": 1,
+     "rim_shade": 0.85,
+     "why": "One smooth rounded dip between the two curls (lowest point y~95.7) replaces the faint V and the detached specks above it; grown pixels take colour from the curl directly below."
+    },
+    {
+     "op": "contour",
+     "name": "far temple: rounded brow-clearance corner",
+     "box": [
+      286,
+      131,
+      299,
+      143
+     ],
+     "grow_polygon": [
+      [
+       286.8,
+       131.4
+      ],
+      [
+       298.6,
+       131.4
+      ],
+      [
+       298.6,
+       142.2
+      ],
+      [
+       296.0,
+       142.2
+      ]
+     ],
+     "fill_dir": [
+      0,
+      -1
+     ],
+     "src_gap": 2,
+     "rim_px": 1,
+     "rim_shade": 0.9,
+     "why": "All six girl wave front layers carry the same rectangular clearance notch around the far eyebrow tail (flat hair bottom at y~132 over x288-295, then a vertical edge at x~296), which reads as an angular skin wedge. The square notch is filled with hair that follows the eyebrow tail outline at 1.5 px of soft clearance, so the hair tucks around the brow end; the brow itself is never covered (eye/brow shield active). Colour from the hair directly above; soft 1-px edge.",
+     "avoid_brow_px": 1.5
+    },
+    {
+     "op": "pinholes",
+     "name": "C3 two pinholes in the curls under the jaw",
+     "box": [
+      232,
+      213,
+      244,
+      222
+     ],
+     "thr": 0.9,
+     "max_px": 6,
+     "why": "C3: two 4-px partial holes (alpha 0.5-0.9) enclosed in the curl mass under the jaw at (236,217) and (240,218) show background as dots."
+    },
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-braids/front/hc-brown": {
+   "why": "Braids front: flat forehead edge (x244-282, y~124-125) with a pale, stair-stepped semi-transparent tail band.",
+   "ops": [
+    {
+     "op": "contour",
+     "name": "forehead hairline: smoothed rim + parting seat",
+     "box": [
+      242,
+      120,
+      284,
+      146
+     ],
+     "keep_polygon": [
+      [
+       238.0,
+       118
+      ],
+      [
+       288.0,
+       118
+      ],
+      [
+       288.0,
+       148
+      ],
+      [
+       287.5,
+       138.2
+      ],
+      [
+       286.5,
+       137.32
+      ],
+      [
+       285.5,
+       136.53
+      ],
+      [
+       284.5,
+       135.56
+      ],
+      [
+       283.5,
+       134.13
+      ],
+      [
+       282.5,
+       131.93
+      ],
+      [
+       281.5,
+       130.0
+      ],
+      [
+       280.5,
+       128.1
+      ],
+      [
+       279.5,
+       127.54
+      ],
+      [
+       278.5,
+       127.08
+      ],
+      [
+       277.5,
+       126.73
+      ],
+      [
+       276.5,
+       126.46
+      ],
+      [
+       275.5,
+       126.25
+      ],
+      [
+       274.5,
+       126.07
+      ],
+      [
+       273.5,
+       125.92
+      ],
+      [
+       272.5,
+       125.82
+      ],
+      [
+       271.5,
+       125.77
+      ],
+      [
+       270.5,
+       125.57
+      ],
+      [
+       269.5,
+       125.22
+      ],
+      [
+       268.5,
+       124.89
+      ],
+      [
+       267.5,
+       124.6
+      ],
+      [
+       266.5,
+       124.39
+      ],
+      [
+       265.5,
+       124.29
+      ],
+      [
+       264.5,
+       124.33
+      ],
+      [
+       263.5,
+       124.45
+      ],
+      [
+       262.5,
+       124.62
+      ],
+      [
+       261.5,
+       124.82
+      ],
+      [
+       260.5,
+       125.06
+      ],
+      [
+       259.5,
+       125.19
+      ],
+      [
+       258.5,
+       125.17
+      ],
+      [
+       257.5,
+       125.16
+      ],
+      [
+       256.5,
+       125.15
+      ],
+      [
+       255.5,
+       125.14
+      ],
+      [
+       254.5,
+       125.15
+      ],
+      [
+       253.5,
+       125.16
+      ],
+      [
+       252.5,
+       125.23
+      ],
+      [
+       251.5,
+       125.36
+      ],
+      [
+       250.5,
+       125.58
+      ],
+      [
+       249.5,
+       125.88
+      ],
+      [
+       248.5,
+       126.23
+      ],
+      [
+       247.5,
+       126.62
+      ],
+      [
+       246.5,
+       127.06
+      ],
+      [
+       245.5,
+       127.58
+      ],
+      [
+       244.5,
+       129.42
+      ],
+      [
+       243.5,
+       131.47
+      ],
+      [
+       242.5,
+       133.74
+      ],
+      [
+       241.5,
+       134.62
+      ],
+      [
+       240.5,
+       135.16
+      ],
+      [
+       239.5,
+       136.49
+      ],
+      [
+       238.5,
+       137.91
+      ],
+      [
+       238.0,
+       148
+      ]
+     ],
+     "rim_px": 2,
+     "rim_shade": 0.8,
+     "why": "Bob front option d method, fitted to this look: new edge = published edge smoothed (gaussian 2 px, shape kept), faint lighter tail cut, lock ends re-darkened over 2 px, rounded <=1.0 px seat at the parting (x265.5); ramped out to no change at the temples. Cut only."
+    },
+    {
+     "op": "levels",
+     "name": "crown haze",
+     "box": [
+      236,
+      88,
+      264,
+      93
+     ],
+     "polygon": [
+      [
+       236,
+       88
+      ],
+      [
+       264,
+       88
+      ],
+      [
+       264,
+       92.0
+      ],
+      [
+       236,
+       92.0
+      ]
+     ],
+     "lo": 0.34,
+     "hi": 1.0,
+     "why": "faint grey haze loop (alpha <= 0.33) floating one to two px above the crown outline reads as a dirty fringe on white; the crown edge itself (row 92 down) is untouched"
+    },
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-braids/wave/hc-brown": {
+   "why": "Braids wave: ruler-straight forehead edge with a light fringe band; the parting already has a small seat, which is kept and rounded. Also: far temple / brow junction (wave review).",
+   "ops": [
+    {
+     "op": "contour",
+     "name": "forehead hairline: smoothed rim + parting seat",
+     "box": [
+      225,
+      100,
+      280,
+      140
+     ],
+     "keep_polygon": [
+      [
+       221.0,
+       98
+      ],
+      [
+       284.0,
+       98
+      ],
+      [
+       284.0,
+       142
+      ],
+      [
+       283.5,
+       108.98
+      ],
+      [
+       282.5,
+       131.96
+      ],
+      [
+       281.5,
+       131.36
+      ],
+      [
+       280.5,
+       130.81
+      ],
+      [
+       279.5,
+       130.16
+      ],
+      [
+       278.5,
+       128.15
+      ],
+      [
+       277.5,
+       126.2
+      ],
+      [
+       276.5,
+       124.18
+      ],
+      [
+       275.5,
+       123.5
+      ],
+      [
+       274.5,
+       122.82
+      ],
+      [
+       273.5,
+       122.16
+      ],
+      [
+       272.5,
+       121.53
+      ],
+      [
+       271.5,
+       120.91
+      ],
+      [
+       270.5,
+       120.31
+      ],
+      [
+       269.5,
+       119.75
+      ],
+      [
+       268.5,
+       119.23
+      ],
+      [
+       267.5,
+       118.79
+      ],
+      [
+       266.5,
+       118.43
+      ],
+      [
+       265.5,
+       118.12
+      ],
+      [
+       264.5,
+       117.85
+      ],
+      [
+       263.5,
+       117.6
+      ],
+      [
+       262.5,
+       117.38
+      ],
+      [
+       261.5,
+       117.18
+      ],
+      [
+       260.5,
+       117.02
+      ],
+      [
+       259.5,
+       116.91
+      ],
+      [
+       258.5,
+       116.85
+      ],
+      [
+       257.5,
+       116.84
+      ],
+      [
+       256.5,
+       116.85
+      ],
+      [
+       255.5,
+       116.88
+      ],
+      [
+       254.5,
+       116.92
+      ],
+      [
+       253.5,
+       116.98
+      ],
+      [
+       252.5,
+       116.93
+      ],
+      [
+       251.5,
+       116.79
+      ],
+      [
+       250.5,
+       116.68
+      ],
+      [
+       249.5,
+       116.57
+      ],
+      [
+       248.5,
+       116.48
+      ],
+      [
+       247.5,
+       116.47
+      ],
+      [
+       246.5,
+       116.64
+      ],
+      [
+       245.5,
+       116.99
+      ],
+      [
+       244.5,
+       117.46
+      ],
+      [
+       243.5,
+       117.98
+      ],
+      [
+       242.5,
+       118.49
+      ],
+      [
+       241.5,
+       118.87
+      ],
+      [
+       240.5,
+       119.11
+      ],
+      [
+       239.5,
+       119.35
+      ],
+      [
+       238.5,
+       119.61
+      ],
+      [
+       237.5,
+       119.87
+      ],
+      [
+       236.5,
+       120.14
+      ],
+      [
+       235.5,
+       120.43
+      ],
+      [
+       234.5,
+       120.74
+      ],
+      [
+       233.5,
+       121.08
+      ],
+      [
+       232.5,
+       121.46
+      ],
+      [
+       231.5,
+       121.87
+      ],
+      [
+       230.5,
+       122.32
+      ],
+      [
+       229.5,
+       122.83
+      ],
+      [
+       228.5,
+       123.38
+      ],
+      [
+       227.5,
+       125.26
+      ],
+      [
+       226.5,
+       127.27
+      ],
+      [
+       225.5,
+       129.3
+      ],
+      [
+       224.5,
+       129.91
+      ],
+      [
+       223.5,
+       130.98
+      ],
+      [
+       222.5,
+       131.63
+      ],
+      [
+       221.5,
+       132.58
+      ],
+      [
+       221.0,
+       142
+      ]
+     ],
+     "rim_px": 2,
+     "rim_shade": 0.8,
+     "why": "Bob front option d method, fitted to this look: new edge = published edge smoothed (gaussian 2 px, shape kept), faint lighter tail cut, lock ends re-darkened over 2 px, rounded <=0.8 px seat at the parting (x247.5); ramped out to no change at the temples. Cut only."
+    },
+    {
+     "op": "contour",
+     "name": "far temple: rounded brow-clearance corner",
+     "box": [
+      286,
+      131,
+      299,
+      143
+     ],
+     "grow_polygon": [
+      [
+       286.8,
+       131.4
+      ],
+      [
+       298.6,
+       131.4
+      ],
+      [
+       298.6,
+       142.2
+      ],
+      [
+       296.0,
+       142.2
+      ]
+     ],
+     "fill_dir": [
+      0,
+      -1
+     ],
+     "src_gap": 2,
+     "rim_px": 1,
+     "rim_shade": 0.9,
+     "why": "All six girl wave front layers carry the same rectangular clearance notch around the far eyebrow tail (flat hair bottom at y~132 over x288-295, then a vertical edge at x~296), which reads as an angular skin wedge. The square notch is filled with hair that follows the eyebrow tail outline at 1.5 px of soft clearance, so the hair tucks around the brow end; the brow itself is never covered (eye/brow shield active). Colour from the hair directly above; soft 1-px edge.",
+     "avoid_brow_px": 1.5
+    },
+    {
+     "op": "contour",
+     "name": "far-temple side edge below the corner",
+     "box": [
+      293,
+      137,
+      300,
+      148
+     ],
+     "grow_polygon": [
+      [
+       295.8,
+       137.5
+      ],
+      [
+       299.5,
+       137.5
+      ],
+      [
+       299.5,
+       147.5
+      ],
+      [
+       294.9,
+       147.5
+      ]
+     ],
+     "fill_dir": [
+      1,
+      0
+     ],
+     "src_gap": 1,
+     "rim_px": 1,
+     "rim_shade": 0.92,
+     "avoid_brow_px": 1.5,
+     "why": "C2 (F2 review): the side hair below the rounded corner stood as an abrupt vertical edge with a narrow skin wedge between it and the brow end; the edge now leans in to follow the brow end at 1.5 px clearance"
+    },
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-bob/wave/hc-brown": {
+   "why": "Bob wave: flat forehead edge with a light fringe band (halo 47 px); the parting already has a small seat, which is kept and rounded. Also: far temple / brow junction (wave review).",
+   "ops": [
+    {
+     "op": "contour",
+     "name": "forehead hairline: smoothed rim + parting seat",
+     "box": [
+      229,
+      109,
+      277,
+      142
+     ],
+     "keep_polygon": [
+      [
+       225.0,
+       107
+      ],
+      [
+       281.0,
+       107
+      ],
+      [
+       281.0,
+       144
+      ],
+      [
+       280.5,
+       132.48
+      ],
+      [
+       279.5,
+       132.18
+      ],
+      [
+       278.5,
+       131.87
+      ],
+      [
+       277.5,
+       131.41
+      ],
+      [
+       276.5,
+       130.87
+      ],
+      [
+       275.5,
+       128.56
+      ],
+      [
+       274.5,
+       126.41
+      ],
+      [
+       273.5,
+       124.34
+      ],
+      [
+       272.5,
+       123.59
+      ],
+      [
+       271.5,
+       122.87
+      ],
+      [
+       270.5,
+       122.18
+      ],
+      [
+       269.5,
+       121.53
+      ],
+      [
+       268.5,
+       120.92
+      ],
+      [
+       267.5,
+       120.35
+      ],
+      [
+       266.5,
+       119.83
+      ],
+      [
+       265.5,
+       119.34
+      ],
+      [
+       264.5,
+       118.89
+      ],
+      [
+       263.5,
+       118.46
+      ],
+      [
+       262.5,
+       118.07
+      ],
+      [
+       261.5,
+       117.72
+      ],
+      [
+       260.5,
+       117.44
+      ],
+      [
+       259.5,
+       117.23
+      ],
+      [
+       258.5,
+       117.09
+      ],
+      [
+       257.5,
+       117.0
+      ],
+      [
+       256.5,
+       116.93
+      ],
+      [
+       255.5,
+       116.87
+      ],
+      [
+       254.5,
+       116.82
+      ],
+      [
+       253.5,
+       116.73
+      ],
+      [
+       252.5,
+       116.34
+      ],
+      [
+       251.5,
+       115.9
+      ],
+      [
+       250.5,
+       115.45
+      ],
+      [
+       249.5,
+       115.14
+      ],
+      [
+       248.5,
+       115.1
+      ],
+      [
+       247.5,
+       115.37
+      ],
+      [
+       246.5,
+       115.85
+      ],
+      [
+       245.5,
+       116.39
+      ],
+      [
+       244.5,
+       116.92
+      ],
+      [
+       243.5,
+       117.46
+      ],
+      [
+       242.5,
+       118.05
+      ],
+      [
+       241.5,
+       118.4
+      ],
+      [
+       240.5,
+       118.77
+      ],
+      [
+       239.5,
+       119.14
+      ],
+      [
+       238.5,
+       119.53
+      ],
+      [
+       237.5,
+       119.96
+      ],
+      [
+       236.5,
+       120.47
+      ],
+      [
+       235.5,
+       121.04
+      ],
+      [
+       234.5,
+       121.69
+      ],
+      [
+       233.5,
+       122.41
+      ],
+      [
+       232.5,
+       123.21
+      ],
+      [
+       231.5,
+       125.33
+      ],
+      [
+       230.5,
+       127.64
+      ],
+      [
+       229.5,
+       129.94
+      ],
+      [
+       228.5,
+       130.94
+      ],
+      [
+       227.5,
+       132.17
+      ],
+      [
+       226.5,
+       133.52
+      ],
+      [
+       225.5,
+       134.87
+      ],
+      [
+       225.0,
+       144
+      ]
+     ],
+     "rim_px": 2,
+     "rim_shade": 0.8,
+     "why": "Bob front option d method, fitted to this look: new edge = published edge smoothed (gaussian 2 px, shape kept), faint lighter tail cut, lock ends re-darkened over 2 px, rounded <=0.8 px seat at the parting (x248.0); ramped out to no change at the temples. Cut only."
+    },
+    {
+     "op": "contour",
+     "name": "far temple: rounded brow-clearance corner",
+     "box": [
+      286,
+      131,
+      299,
+      143
+     ],
+     "grow_polygon": [
+      [
+       286.8,
+       131.4
+      ],
+      [
+       298.6,
+       131.4
+      ],
+      [
+       298.6,
+       142.2
+      ],
+      [
+       296.0,
+       142.2
+      ]
+     ],
+     "fill_dir": [
+      0,
+      -1
+     ],
+     "src_gap": 2,
+     "rim_px": 1,
+     "rim_shade": 0.9,
+     "why": "All six girl wave front layers carry the same rectangular clearance notch around the far eyebrow tail (flat hair bottom at y~132 over x288-295, then a vertical edge at x~296), which reads as an angular skin wedge. The square notch is filled with hair that follows the eyebrow tail outline at 1.5 px of soft clearance, so the hair tucks around the brow end; the brow itself is never covered (eye/brow shield active). Colour from the hair directly above; soft 1-px edge.",
+     "avoid_brow_px": 1.5
+    },
+    {
+     "op": "contour",
+     "name": "far-temple side edge below the corner",
+     "box": [
+      293,
+      137,
+      300,
+      148
+     ],
+     "grow_polygon": [
+      [
+       295.8,
+       137.5
+      ],
+      [
+       299.5,
+       137.5
+      ],
+      [
+       299.5,
+       147.5
+      ],
+      [
+       294.9,
+       147.5
+      ]
+     ],
+     "fill_dir": [
+      1,
+      0
+     ],
+     "src_gap": 1,
+     "rim_px": 1,
+     "rim_shade": 0.92,
+     "avoid_brow_px": 1.5,
+     "why": "C2 (F2 review): the side hair below the rounded corner stood as an abrupt vertical edge with a narrow skin wedge between it and the brow end; the edge now leans in to follow the brow end at 1.5 px clearance"
+    },
+    {
+     "op": "seal",
+     "name": "C3 bob bottom / shoulder seam",
+     "box": [
+      210,
+      204,
+      248,
+      228
+     ],
+     "why": "C3: the bob's anti-aliased bottom and back edges (alpha 0.5-0.7) lie exactly over the plate's anti-aliased neck/shoulder edge (0.3-0.7), so the composite is only 0.65-0.8 opaque along a 1-px line (x210-244 along the bottom y224-226, x244 y216-224, and the jaw contact y205-214): background shows as a magenta/cyan/dark line. The front alpha there is raised just enough for an opaque composite; no hair over open background; plate untouched."
+    },
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "boy/boy-short/front/hc-brown": {
+   "why": "Right sideburn inner edge on the cheek is a ruler-straight vertical run (x~305.3, y132-158) that reads as a cut-out.",
+   "ops": [
+    {
+     "op": "contour",
+     "name": "right sideburn inner-edge taper",
+     "box": [
+      302,
+      130,
+      310,
+      164
+     ],
+     "keep_polygon": [
+      [
+       305.0,
+       128
+      ],
+      [
+       305.3,
+       134
+      ],
+      [
+       305.5,
+       140
+      ],
+      [
+       305.9,
+       146
+      ],
+      [
+       306.4,
+       150
+      ],
+      [
+       306.9,
+       154
+      ],
+      [
+       307.3,
+       158
+      ],
+      [
+       307.4,
+       163
+      ],
+      [
+       330,
+       165
+      ],
+      [
+       330,
+       120
+      ],
+      [
+       305.0,
+       120
+      ]
+     ],
+     "rim_px": 1,
+     "rim_shade": 0.9,
+     "why": "Inner edge eased outward by up to 2 px toward the ear so the sideburn tapers instead of ending on a straight vertical line; top (y<=134) unchanged. Cut only; soft 1-px rim."
+    },
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-curly/walk/hc-brown": {
+   "why": "Temple: the wisp in front of the ear (x218-231, y171-189) is drawn at alpha 0.3-0.7, so over the cheek it reads as a grey see-through smudge; a 1-px pocket at x214-216, y161-163 shows skin through the hair.",
+   "ops": [
+    {
+     "op": "contour",
+     "name": "pocket in temple hair",
+     "box": [
+      212,
+      159,
+      219,
+      165
+     ],
+     "grow_polygon": [
+      [
+       212.6,
+       160.4
+      ],
+      [
+       217.6,
+       160.4
+      ],
+      [
+       217.6,
+       164.6
+      ],
+      [
+       212.6,
+       164.6
+      ]
+     ],
+     "fill_dir": [
+      0,
+      -1
+     ],
+     "src_gap": 1,
+     "why": "Fill the small skin-showing pocket with the hair colour from directly above."
+    },
+    {
+     "op": "levels",
+     "name": "temple wisp removed",
+     "box": [
+      217,
+      170,
+      233,
+      192
+     ],
+     "polygon": [
+      [
+       217,
+       176.5
+      ],
+      [
+       226,
+       174
+      ],
+      [
+       233,
+       184
+      ],
+      [
+       233,
+       192
+      ],
+      [
+       226,
+       192
+      ],
+      [
+       217,
+       180
+      ]
+     ],
+     "lo": 0.99,
+     "hi": 1.0,
+     "why": "The see-through wisp below y~176 (alpha 0.3-0.7, reads as a grey smudge on the cheek) is removed, so the hair mass ends above the ear front as in the other looks. Opacifying it in place was tried (alternative alt_opaque): it reads as a dark lumpy tuft."
+    },
+    {
+     "op": "contour",
+     "name": "C3 temple slit: notch",
+     "box": [
+      197,
+      140,
+      203,
+      146
+     ],
+     "grow_polygon": [
+      [
+       197.6,
+       140.0
+      ],
+      [
+       202.0,
+       140.0
+      ],
+      [
+       202.0,
+       144.0
+      ],
+      [
+       197.6,
+       144.0
+      ]
+     ],
+     "fill_dir": [
+      -1,
+      0
+     ],
+     "src_gap": 0,
+     "why": "C3: the published art has a 1-px see-through notch inside the temple curls (x199-201, y141-144, alpha 0.25-0.55): skin shows as a light dash in all eight colours. Filled with the strand colour beside it."
+    },
+    {
+     "op": "contour",
+     "name": "C3 temple slit: crease",
+     "box": [
+      194,
+      143,
+      205,
+      148
+     ],
+     "grow_polygon": [
+      [
+       195.0,
+       144.0
+      ],
+      [
+       204.0,
+       144.0
+      ],
+      [
+       204.0,
+       147.0
+      ],
+      [
+       195.0,
+       147.0
+      ]
+     ],
+     "fill_dir": [
+      0,
+      1
+     ],
+     "src_gap": 1,
+     "why": "C3: the 1-px slit (x196-202, y145 alpha 0; y146 alpha ~0.5) under it shows skin between two curl strands. Closed with the darker curl-gap shade from 1 px below the strand edge, so the strand separation still reads as a crease, not a hole."
+    },
+    {
+     "op": "despeckle",
+     "name": "C3 r2 temple slit fill colour",
+     "box": [
+      196,
+      142,
+      205,
+      147
+     ],
+     "radius": 3,
+     "thr": 0.1,
+     "why": "C3 r2 (re-inspection: the C3 slit fill took the crease's darkest tone and left a hard near-black inverted-T/dash in brown, a grey dash in the light colours, at the former skin-leak position (199,144)): opaque pixels in this 9x5 box that differ from their 7x7 opaque-hair median by more than 0.1 take that median. Alpha unchanged; only the fill and its immediate crease pixels move toward the surrounding curl tone."
+    },
+    {
+     "op": "contour",
+     "name": "C3 sideburn: short tapered tips",
+     "box": [
+      202,
+      163,
+      227,
+      180
+     ],
+     "keep_polygon": [
+      [
+       196,
+       150
+      ],
+      [
+       240,
+       150
+      ],
+      [
+       240,
+       160
+      ],
+      [
+       228,
+       163.5
+      ],
+      [
+       224.6,
+       168.2
+      ],
+      [
+       222.4,
+       172.4
+      ],
+      [
+       220.4,
+       176.2
+      ],
+      [
+       218.4,
+       175.0
+      ],
+      [
+       216.4,
+       173.6
+      ],
+      [
+       214.4,
+       175.4
+      ],
+      [
+       212.2,
+       177.2
+      ],
+      [
+       210.0,
+       176.0
+      ],
+      [
+       208.2,
+       175.2
+      ],
+      [
+       206.6,
+       176.6
+      ],
+      [
+       205.2,
+       178.5
+      ],
+      [
+       196,
+       181
+      ]
+     ],
+     "why": "C3 (review: refine the light-colour haze with a natural short taper, not hardening): the sideburn's lower band ended in a near-straight cut at y~175-176 with see-through pixels on its right edge. Its bottom is redrawn as four short lock tips (y173.5-177) inside the old outline; nothing is added below or beside it. C3 r2 (re-inspection found the four 3-px tips read as a 1-px sawtooth along the ear rim): redrawn as two broader rounded lock tips (~8 px period, ~3.6 px deep), still entirely inside the old outline."
+    },
+    {
+     "op": "levels",
+     "name": "C3 sideburn: tips opaque, faint edge haze out",
+     "box": [
+      202,
+      163,
+      227,
+      180
+     ],
+     "polygon": [
+      [
+       196,
+       150
+      ],
+      [
+       240,
+       150
+      ],
+      [
+       240,
+       160
+      ],
+      [
+       228,
+       163.5
+      ],
+      [
+       224.6,
+       168.2
+      ],
+      [
+       222.4,
+       172.4
+      ],
+      [
+       220.4,
+       176.2
+      ],
+      [
+       218.4,
+       175.0
+      ],
+      [
+       216.4,
+       173.6
+      ],
+      [
+       214.4,
+       175.4
+      ],
+      [
+       212.2,
+       177.2
+      ],
+      [
+       210.0,
+       176.0
+      ],
+      [
+       208.2,
+       175.2
+      ],
+      [
+       206.6,
+       176.6
+      ],
+      [
+       205.2,
+       178.5
+      ],
+      [
+       196,
+       181
+      ]
+     ],
+     "lo": 0.35,
+     "hi": 0.85,
+     "why": "C3: inside the tips the band was drawn at alpha 0.6-0.95, so skin mixed in and read as a grey-green/skin-like veil in blonde and platinum. Alpha >= 0.85 becomes opaque in its own drawn colour; 0.35-0.85 is rescaled (soft anti-aliased tips kept); <= 0.35 haze goes."
+    },
+    {
+     "op": "tone",
+     "name": "C3 r2 sideburn shading lift (light colours only)",
+     "box": [
+      203,
+      165,
+      226,
+      181
+     ],
+     "polygon": [
+      [
+       196,
+       150
+      ],
+      [
+       240,
+       150
+      ],
+      [
+       240,
+       160
+      ],
+      [
+       228,
+       163.5
+      ],
+      [
+       224.6,
+       168.2
+      ],
+      [
+       222.4,
+       172.4
+      ],
+      [
+       220.4,
+       176.2
+      ],
+      [
+       218.4,
+       175.0
+      ],
+      [
+       216.4,
+       173.6
+      ],
+      [
+       214.4,
+       175.4
+      ],
+      [
+       212.2,
+       177.2
+      ],
+      [
+       210.0,
+       176.0
+      ],
+      [
+       208.2,
+       175.2
+      ],
+      [
+       206.6,
+       176.6
+      ],
+      [
+       205.2,
+       178.5
+      ],
+      [
+       196,
+       181
+      ]
+     ],
+     "ref_box": [
+      204,
+      150,
+      224,
+      163
+     ],
+     "k": 0.5,
+     "ramp": 3,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "C3 r2 (review: refine the Curly sideburn haze in lighter colours): the sideburn is painted in the shadow tone, which in blonde/platinum is a flat mid grey-taupe (lum ~50 vs ~85-93 for the hair above) and reads as a grey/olive veil on the skin even at full alpha. Its mean colour is moved half-way toward the hair directly above, keeping each pixel's own texture and alpha; weight ramps in over 3 px from the top. Not applied to the darker six colours, where the shadow tone reads as hair."
+    },
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-curly/walk/hc-brown#alt_opaque": {
+   "why": "Temple: the wisp in front of the ear (x218-231, y171-189) is drawn at alpha 0.3-0.7, so over the cheek it reads as a grey see-through smudge; a 1-px pocket at x214-216, y161-163 shows skin through the hair.",
+   "ops": [
+    {
+     "op": "contour",
+     "name": "pocket in temple hair",
+     "box": [
+      212,
+      159,
+      219,
+      165
+     ],
+     "grow_polygon": [
+      [
+       212.6,
+       160.4
+      ],
+      [
+       217.6,
+       160.4
+      ],
+      [
+       217.6,
+       164.6
+      ],
+      [
+       212.6,
+       164.6
+      ]
+     ],
+     "fill_dir": [
+      0,
+      -1
+     ],
+     "src_gap": 1,
+     "why": "Fill the small skin-showing pocket with the hair colour from directly above."
+    },
+    {
+     "op": "levels",
+     "name": "temple wisp made opaque in place (alternative)",
+     "box": [
+      217,
+      170,
+      233,
+      192
+     ],
+     "polygon": [
+      [
+       217,
+       170
+      ],
+      [
+       226,
+       170
+      ],
+      [
+       233,
+       184
+      ],
+      [
+       233,
+       192
+      ],
+      [
+       226,
+       192
+      ],
+      [
+       217,
+       178
+      ]
+     ],
+     "lo": 0.3,
+     "hi": 0.62,
+     "why": "The wisp keeps its painted shape and colour; its alpha is remapped (0.12 -> 0, 0.5 -> 1) so it reads as a dark-brown strand instead of a grey see-through smudge, and the faintest haze around it goes."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "boy/boy-spiky/front/hc-brown": {
+   "why": "Review item: right sideburn inner edge is a near-vertical run on the cheek (x~306-307, y131-157), milder than Short front.",
+   "ops": [
+    {
+     "op": "contour",
+     "name": "right sideburn inner-edge taper",
+     "box": [
+      303,
+      138,
+      311,
+      162
+     ],
+     "keep_polygon": [
+      [
+       306.5,
+       128
+      ],
+      [
+       306.8,
+       136
+      ],
+      [
+       306.9,
+       140
+      ],
+      [
+       307.0,
+       144
+      ],
+      [
+       307.2,
+       148
+      ],
+      [
+       307.5,
+       151
+      ],
+      [
+       307.9,
+       154
+      ],
+      [
+       308.2,
+       157
+      ],
+      [
+       308.3,
+       161
+      ],
+      [
+       330,
+       162
+      ],
+      [
+       330,
+       120
+      ],
+      [
+       306.5,
+       120
+      ]
+     ],
+     "rim_px": 1,
+     "rim_shade": 0.9,
+     "why": "Inner edge eased outward by up to ~2 px below y~144 so the sideburn tapers toward the ear; top unchanged. Cut only; soft 1-px rim."
+    },
+    {
+     "op": "islands",
+     "name": "C3 r2 faint fleck off the right brow-tail hair edge",
+     "box": [
+      300,
+      123,
+      305,
+      129
+     ],
+     "thr": 0.3,
+     "max_px": 3,
+     "why": "C3 r2 (re-inspection: faint 1-2 px hair-coloured fleck just outside the temple hair edge at the right brow tail, (303,126)): the 0.4-alpha pixel at (303,126) is joined to the edge only through 0.1-alpha pixels; at a 0.3 threshold it is its own component and is removed. Sub-0.3 edge anti-aliasing is left."
+    },
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "boy/boy-wavy/wave/hc-brown": {
+   "why": "Review item: Shaggy wave outer rim (highest light fringe, 293 px). The 5-px fragment at x~207, y~133 lies on the eye/brow protection ring and is left.",
+   "ops": [
+    {
+     "op": "dematte",
+     "name": "outer rim light matte",
+     "box": [
+      150,
+      40,
+      360,
+      280
+     ],
+     "max_alpha": 0.95,
+     "dl": 0.12,
+     "why": "Semi-transparent exterior rim pixels more than 0.12 lighter than the nearest opaque hair take that hair colour; alpha unchanged, opaque highlights untouched."
+    },
+    {
+     "op": "pinholes",
+     "name": "see-through dot in the fringe",
+     "box": [
+      240,
+      99,
+      251,
+      110
+     ],
+     "thr": 0.5,
+     "max_px": 8,
+     "why": "fully transparent 5-px hole: skin shows through the fringe as a white dot"
+    },
+    {
+     "op": "pinholes",
+     "name": "C3 r2 partial ring of the filled fringe dot",
+     "box": [
+      242,
+      101,
+      249,
+      106
+     ],
+     "thr": 0.8,
+     "max_px": 2,
+     "why": "C3 r2 (re-inspection and colour-guard review: faint dots remain where the C2 pinhole was filled): the hole's own anti-aliased ring (alpha 0.73-0.76) is enclosed by opaque hair and shows skin as light dots; single enclosed ring pixels get the median alpha/mean colour of their opaque neighbours. Ring pixels that open into the lock gap below are left."
+    },
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-ponytail/wave/hc-brown": {
+   "why": "Far temple / brow junction (wave review).",
+   "ops": [
+    {
+     "op": "contour",
+     "name": "far temple: rounded brow-clearance corner",
+     "box": [
+      286,
+      131,
+      299,
+      143
+     ],
+     "grow_polygon": [
+      [
+       286.8,
+       131.4
+      ],
+      [
+       298.6,
+       131.4
+      ],
+      [
+       298.6,
+       142.2
+      ],
+      [
+       296.0,
+       142.2
+      ]
+     ],
+     "fill_dir": [
+      0,
+      -1
+     ],
+     "src_gap": 2,
+     "rim_px": 1,
+     "rim_shade": 0.9,
+     "why": "All six girl wave front layers carry the same rectangular clearance notch around the far eyebrow tail (flat hair bottom at y~132 over x288-295, then a vertical edge at x~296), which reads as an angular skin wedge. The square notch is filled with hair that follows the eyebrow tail outline at 1.5 px of soft clearance, so the hair tucks around the brow end; the brow itself is never covered (eye/brow shield active). Colour from the hair directly above; soft 1-px edge.",
+     "avoid_brow_px": 1.5
+    },
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-long/wave/hc-brown": {
+   "why": "Far temple / brow junction (wave review).",
+   "ops": [
+    {
+     "op": "contour",
+     "name": "far temple: rounded brow-clearance corner",
+     "box": [
+      286,
+      131,
+      299,
+      143
+     ],
+     "grow_polygon": [
+      [
+       286.8,
+       131.4
+      ],
+      [
+       298.6,
+       131.4
+      ],
+      [
+       298.6,
+       142.2
+      ],
+      [
+       296.0,
+       142.2
+      ]
+     ],
+     "fill_dir": [
+      0,
+      -1
+     ],
+     "src_gap": 2,
+     "rim_px": 1,
+     "rim_shade": 0.9,
+     "why": "All six girl wave front layers carry the same rectangular clearance notch around the far eyebrow tail (flat hair bottom at y~132 over x288-295, then a vertical edge at x~296), which reads as an angular skin wedge. The square notch is filled with hair that follows the eyebrow tail outline at 1.5 px of soft clearance, so the hair tucks around the brow end; the brow itself is never covered (eye/brow shield active). Colour from the hair directly above; soft 1-px edge.",
+     "avoid_brow_px": 1.5
+    },
+    {
+     "op": "levels",
+     "name": "C3 r2 semi-transparent pixel at the hair/arm/sleeve corner",
+     "box": [
+      196,
+      243,
+      197,
+      244
+     ],
+     "lo": 0.15,
+     "hi": 0.6,
+     "why": "C3 r2 (re-inspection: single faint semi-transparent pinhole in the hair at the far left of the collar box, (196,243)): one 0.7-alpha hair pixel between opaque hair and the opaque raised arm, with nothing under it, so the background tints through. That one pixel is made opaque in its own drawn colour (levels on a 1-px box)."
+    },
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-buns/wave/hc-brown": {
+   "why": "Far temple / brow junction (wave review). Also: outer silhouette notch below the far bun.",
+   "ops": [
+    {
+     "op": "contour",
+     "name": "far temple: rounded brow-clearance corner",
+     "box": [
+      286,
+      131,
+      299,
+      143
+     ],
+     "grow_polygon": [
+      [
+       286.8,
+       131.4
+      ],
+      [
+       298.6,
+       131.4
+      ],
+      [
+       298.6,
+       142.2
+      ],
+      [
+       296.0,
+       142.2
+      ]
+     ],
+     "fill_dir": [
+      0,
+      -1
+     ],
+     "src_gap": 2,
+     "rim_px": 1,
+     "rim_shade": 0.9,
+     "why": "All six girl wave front layers carry the same rectangular clearance notch around the far eyebrow tail (flat hair bottom at y~132 over x288-295, then a vertical edge at x~296), which reads as an angular skin wedge. The square notch is filled with hair that follows the eyebrow tail outline at 1.5 px of soft clearance, so the hair tucks around the brow end; the brow itself is never covered (eye/brow shield active). Colour from the hair directly above; soft 1-px edge.",
+     "avoid_brow_px": 1.5
+    },
+    {
+     "op": "contour",
+     "name": "outer silhouette notch below the far bun",
+     "box": [
+      300,
+      119,
+      317,
+      134
+     ],
+     "grow_polygon": [
+      [
+       301.0,
+       123.6
+      ],
+      [
+       315.6,
+       120.4
+      ],
+      [
+       313.6,
+       122.6
+      ],
+      [
+       311.0,
+       125.0
+      ],
+      [
+       308.6,
+       127.6
+      ],
+      [
+       306.6,
+       130.4
+      ],
+      [
+       305.4,
+       133.2
+      ],
+      [
+       302.5,
+       133.2
+      ]
+     ],
+     "fill_dir": [
+      -1,
+      0
+     ],
+     "src_gap": 2,
+     "rim_px": 1,
+     "rim_shade": 0.9,
+     "why": "The outer silhouette between the far bun and the side hair has a sharp concave corner with a flat top edge (x302-316, y123-126) that shows the background as an angular bite. A smooth concave fillet joins the bun edge to the side hair; colour from the hair to the left; soft 1-px edge. New silhouette art."
+    },
+    {
+     "op": "contour",
+     "name": "far-temple notch below the corner",
+     "box": [
+      293,
+      139,
+      300,
+      146
+     ],
+     "grow_polygon": [
+      [
+       295.6,
+       140.0
+      ],
+      [
+       299.5,
+       140.0
+      ],
+      [
+       299.5,
+       145.0
+      ],
+      [
+       295.4,
+       145.0
+      ]
+     ],
+     "fill_dir": [
+      1,
+      0
+     ],
+     "src_gap": 1,
+     "rim_px": 1,
+     "rim_shade": 0.92,
+     "avoid_brow_px": 1.5,
+     "why": "C2 (F2 review): a skin notch at y141-143 under the rounded corner left the side-hair strip below reading as a detached dark vertical nub; the side edge now runs on continuously"
+    },
+    {
+     "op": "despeckle",
+     "name": "C3 enclosed bun rim line",
+     "box": [
+      302,
+      124,
+      312,
+      126
+     ],
+     "radius": 2,
+     "thr": 0.08,
+     "why": "C3 (review: Buns temple improved but a small abrupt junction remains): after the C2 fillet under the far bun, the bun's old bottom rim (a flat 1-px darker/pinkish row at y124-125, x303-311) lies inside the hair and reads as a hard horizontal seam where bun and side hair join. Those row pixels take their 5x5 hair median; alpha unchanged."
+    },
+    {
+     "op": "contour",
+     "name": "C3 fillet/side-hair kink",
+     "box": [
+      304,
+      127,
+      310,
+      135
+     ],
+     "grow_polygon": [
+      [
+       305.6,
+       127.8
+      ],
+      [
+       308.4,
+       127.8
+      ],
+      [
+       307.8,
+       130.6
+      ],
+      [
+       307.4,
+       133.6
+      ],
+      [
+       305.6,
+       133.6
+      ]
+     ],
+     "fill_dir": [
+      -1,
+      0
+     ],
+     "src_gap": 1,
+     "rim_px": 1,
+     "rim_shade": 0.9,
+     "why": "C3: where the C2 fillet meets the side hair (x306-307, y129-131) the outline dips 1-2 px inward (alpha 0.2-0.55), a small concave kink that reads as an abrupt join. A short convex run carries the fillet edge into the side-hair edge; colour from the hair to the left."
+    },
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-long/walk/hc-brown": {
+   "ops": [
+    {
+     "op": "pinholes",
+     "name": "lock-tip pale flecks (near side)",
+     "box": [
+      314,
+      250,
+      321,
+      258
+     ],
+     "thr": 0.85,
+     "max_px": 12,
+     "why": "enclosed see-through fleck between the lock and the hand (ChatGPT F2: refine pale flecks near the lock tips)"
+    },
+    {
+     "op": "contour",
+     "name": "lock pale fleck (far side)",
+     "box": [
+      168,
+      266,
+      176,
+      274
+     ],
+     "grow_polygon": [
+      [
+       169.0,
+       267.6
+      ],
+      [
+       171.0,
+       267.6
+      ],
+      [
+       174.4,
+       271.0
+      ],
+      [
+       174.4,
+       272.8
+      ],
+      [
+       171.6,
+       272.8
+      ],
+      [
+       169.0,
+       269.6
+      ]
+     ],
+     "fill_dir": [
+      1,
+      0
+     ],
+     "src_gap": 1,
+     "rim_px": 0,
+     "rim_shade": 1.0,
+     "why": "diagonal pale sliver inside the far lock: the front is see-through there and the lighter back-layer colour shows (f1 speck-close region)"
+    },
+    {
+     "op": "contour",
+     "name": "collar seam",
+     "box": [
+      300,
+      262,
+      308,
+      273
+     ],
+     "grow_polygon": [
+      [
+       303.2,
+       263.0
+      ],
+      [
+       308.0,
+       263.0
+      ],
+      [
+       305.2,
+       272.0
+      ],
+      [
+       300.2,
+       272.0
+      ]
+     ],
+     "fill_dir": [
+      1,
+      0
+     ],
+     "src_gap": 1,
+     "rim_px": 0,
+     "rim_shade": 1.0,
+     "why": "diagonal background seam where the lock edge meets the collar edge: neither layer covers it"
+    },
+    {
+     "op": "contour",
+     "name": "lock tip / hand notch",
+     "box": [
+      315,
+      260,
+      322,
+      277
+     ],
+     "grow_polygon": [
+      [
+       319.0,
+       261.5
+      ],
+      [
+       320.6,
+       262.0
+      ],
+      [
+       320.8,
+       276.5
+      ],
+      [
+       315.5,
+       276.5
+      ],
+      [
+       318.0,
+       270.0
+      ]
+     ],
+     "fill_dir": [
+      -1,
+      0
+     ],
+     "src_gap": 1,
+     "rim_px": 1,
+     "rim_shade": 0.9,
+     "why": "residual background notch between the lock tip, hand and shoulder"
+    },
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "boy/boy-curly/front/hc-brown": {
+   "ops": [
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "boy/boy-side/front/hc-brown": {
+   "ops": [
+    {
+     "op": "contour",
+     "name": "C3 see-through block in the right side tuft",
+     "box": [
+      287,
+      99,
+      302,
+      110
+     ],
+     "grow_polygon": [
+      [
+       288.8,
+       100.0
+      ],
+      [
+       301.0,
+       100.0
+      ],
+      [
+       301.0,
+       106.8
+      ],
+      [
+       298.2,
+       108.2
+      ],
+      [
+       294.0,
+       108.8
+      ],
+      [
+       290.6,
+       108.0
+      ],
+      [
+       288.6,
+       105.6
+      ]
+     ],
+     "fill_dir": [
+      0,
+      -1
+     ],
+     "src_gap": 2,
+     "why": "C3: the published right tuft has a hard-edged see-through block (x290-300, y101-107, alpha 0-0.5) enclosed by the tuft; skin shows through it in all eight colours. Filled with the tuft strands from directly above; the tuft outline is unchanged."
+    },
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "boy/boy-buzz/front/hc-brown": {
+   "ops": [
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-ponytail/front/hc-brown": {
+   "ops": [
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-curly/front/hc-brown": {
+   "ops": [
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-long/front/hc-brown": {
+   "ops": [
+    {
+     "op": "pinholes",
+     "name": "C3 pinhole in the side hair",
+     "box": [
+      218,
+      205,
+      226,
+      212
+     ],
+     "thr": 0.9,
+     "max_px": 6,
+     "why": "C3: a 4-px partial hole (alpha 0.5-0.9) enclosed in the side hair at (222,208) shows background as a faint dot."
+    },
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-buns/front/hc-brown": {
+   "ops": [
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "boy/boy-short/wave/hc-brown": {
+   "ops": [
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "boy/boy-curly/wave/hc-brown": {
+   "ops": [
+    {
+     "op": "islands",
+     "name": "C3 speck outside the right curls",
+     "box": [
+      308,
+      110,
+      318,
+      122
+     ],
+     "thr": 0.1,
+     "max_px": 3,
+     "why": "C3: a 1-px hair speck (alpha 0.22) floats on the background just outside the right curl outline at (312,115)."
+    },
+    {
+     "op": "islands",
+     "name": "C3 r2 lower speck outside the right curls",
+     "box": [
+      309,
+      119,
+      316,
+      124
+     ],
+     "thr": 0.35,
+     "max_px": 6,
+     "why": "C3 r2 (re-inspection: one floating speck still sits outside the right curls at (312,122)): a 4-px blob (alpha 0.46-0.81) joined to the curl only through a 0.26-0.31 pixel; at a 0.35 threshold it is its own component and is removed. The curl's own anti-aliased edge stays."
+    },
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "boy/boy-spiky/wave/hc-brown": {
+   "ops": [
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "boy/boy-side/wave/hc-brown": {
+   "ops": [
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "boy/boy-buzz/wave/hc-brown": {
+   "ops": [
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "boy/boy-short/walk/hc-brown": {
+   "ops": [
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "boy/boy-curly/walk/hc-brown": {
+   "ops": [
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "boy/boy-spiky/walk/hc-brown": {
+   "ops": [
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "boy/boy-side/walk/hc-brown": {
+   "ops": [
+    {
+     "op": "islands",
+     "name": "C3 two specks on the shaved side",
+     "box": [
+      205,
+      127,
+      226,
+      142
+     ],
+     "thr": 0.25,
+     "max_px": 4,
+     "why": "C3: two 1-2 px hair specks (alpha 0.45-0.5) float on the shaved-side skin at (221,131) and (209,137), detached from the hair at alpha > 0.25 (their faint stubble surround stays)."
+    },
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "boy/boy-buzz/walk/hc-brown": {
+   "ops": [
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "boy/boy-wavy/walk/hc-brown": {
+   "ops": [
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-ponytail/walk/hc-brown": {
+   "ops": [
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-braids/walk/hc-brown": {
+   "ops": [
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-bob/walk/hc-brown": {
+   "ops": [
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  },
+  "girl/girl-buns/walk/hc-brown": {
+   "ops": [
+    {
+     "op": "seal",
+     "name": "C3 contact seams (whole layer, interior only)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "target": 0.97,
+     "span": 2,
+     "reach": 1.5,
+     "min_hair": 0.3,
+     "min_under": 0.2,
+     "why": "C3 (review: resolve remaining ear / neck / nape defects): wherever the hair's anti-aliased edge lies over the plate's anti-aliased edge (ear rims, jaw, neck, shoulder) the composite stays partly see-through, a 1-px background line between hair and skin (the HQ-01 / HQ-06 seam class). Only interior pixels (opaque composite within 2 px on both sides along an axis) get the smallest front alpha giving an opaque composite; outer silhouette, open background, plate and eye/brow art untouched."
+    },
+    {
+     "op": "dered",
+     "name": "D-07 reddish crumbs (colour-specific)",
+     "box": [
+      0,
+      0,
+      512,
+      512
+     ],
+     "why": "C2: reddish crumbs inside opaque hair carried from brown into every recolour (D-07; worst in blonde). Detected on each colour's own layer; L* kept, a*/b* from the surrounding hair; bows excluded"
+    }
+   ]
+  }
+ }
+}

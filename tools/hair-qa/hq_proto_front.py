@@ -35,6 +35,13 @@ Operations (spec["cases"][id]["ops"], applied in order):
                 luminance exceeds the nearest opaque hair by more than `dl` take that hair colour (alpha kept):
                 a light matte fringe on dark backgrounds. Opaque highlights are not touched.
   despeckle     Opaque hair pixels in `box` far (`thr`) from their 5x5 hair median take that median (specks).
+  seal          Coincident-edge seam: the smallest front alpha that makes hair over a partly transparent plate
+                edge composite to `target` (0.97); only where (published back or reviewed --under-patch + plate + undershirt) alpha >= `min_under` and the pixel is
+                hair (>= `min_hair`) or within `reach` px of it, and only BETWEEN opaque content (opaque composite within `span`
+                px on both sides along some axis), so the outer silhouette keeps its anti-aliasing; never removes alpha.
+  tone          Shading lift: the mean RGB of the alpha>=0.5 pixels in `box` (& `polygon`) moves a fraction `k` toward
+                the mean of opaque hair in `ref_box`, keeping per-pixel texture and alpha (ramped in over `ramp` px).
+  Any op may carry `colours: [..]`: it is then applied only to those hair colours (skipped and reported otherwise).
   edge          Re-render a fuzzy edge inside `box`: alpha is rebuilt from a smoothed (gaussian sigma) solid
                 mask as a 1-px anti-aliased rim. It can both add and remove alpha; every changed pixel is
                 reported. Colour of newly covered rim pixels comes from the nearest opaque hair.
@@ -237,6 +244,53 @@ def op_pinholes(F, op):
     return out
 
 
+def op_tone(F, op):
+    """Shading lift for a region painted in a shadow tone that reads as a grey/olive haze in light colours: the region's
+    mean RGB (alpha >= 0.5 pixels in box & polygon) is moved a fraction `k` toward the mean of the reference hair in
+    `ref_box`, keeping every pixel's own variation (texture) and alpha. Weight ramps in over `ramp` px from the region's
+    top edge so no new line appears. Use with `colours` to restrict it to the light colours."""
+    bm = boxmask(F.shape[:2], op['box'])
+    if op.get('polygon'):
+        bm &= poly_coverage(F.shape[:2], op['polygon']) >= 0.5
+    a = F[..., 3]; reg = bm & (a >= 0.5)
+    rb = boxmask(F.shape[:2], op['ref_box']) & (a >= 0.95) & ~reg
+    if not reg.any() or not rb.any():
+        return F
+    shift = (F[rb, :3].mean(0) - F[reg, :3].mean(0)) * op.get('k', 0.5)
+    yy = np.arange(F.shape[0], dtype=np.float32)[:, None] * np.ones((1, F.shape[1]), np.float32)
+    w = np.clip((yy - op['box'][1]) / max(op.get('ramp', 3), 1e-6), 0, 1) * reg
+    out = F.copy(); out[..., :3] = np.clip(F[..., :3] + w[..., None] * shift, 0, 1)
+    return out
+
+
+def op_seal(F, op):
+    """Coincident-edge seam: where the hair's anti-aliased edge lies over a partly transparent plate edge
+    (published back + plate + undershirt alpha `_under` >= `min_under`), the composite stays see-through (1-px background seam).
+    Inside `box`, interior pixels (opaque composite within `span` px on both sides along an axis) with composite alpha < `target` that are hair (alpha >= `min_hair`) or within `reach` px of
+    hair at >= 0.5 get the SMALLEST front alpha that makes the composite reach `target`; nothing is added where the
+    plate is absent (open background), nothing is removed. RGB kept where the hair already had colour (alpha >= 0.1),
+    else taken from the nearest opaque hair."""
+    bm = boxmask(F.shape[:2], op['box'])
+    a = F[..., 3]; u = op['_under']; tgt = op.get('target', 0.97)
+    comp = a + u * (1 - a)
+    near_hair = ndimage.distance_transform_edt(a < 0.5) <= op.get('reach', 1.5)
+    # a seam lies BETWEEN opaque content: along at least one of the 4 axes there is an opaque composite pixel
+    # within `span` px on both sides; the outer silhouette (background on one side) is never sealed
+    opq = comp >= tgt; sp = op.get('span', 2); inter = np.zeros_like(opq)
+    for dy, dx in ((0, 1), (1, 0), (1, 1), (1, -1)):
+        fw = np.zeros_like(opq); bw = np.zeros_like(opq)
+        for k in range(1, sp + 1):
+            fw |= np.roll(opq, (-dy * k, -dx * k), (0, 1)); bw |= np.roll(opq, (dy * k, dx * k), (0, 1))
+        inter |= fw & bw
+    m = bm & inter & (u >= op.get('min_under', 0.2)) & (comp < tgt) & ((a >= op.get('min_hair', 0.3)) | near_hair)
+    need = np.clip((tgt - u) / np.maximum(1 - u, 1e-6), 0, 1)
+    out = F.copy()
+    out[..., 3] = np.where(m, np.maximum(a, need), a)
+    newc = m & (a < 0.1)
+    out[..., :3] = np.where(newc[..., None], nearest_opaque_rgb(F), F[..., :3])
+    return out
+
+
 def op_dered(F, op):
     # D-07: reddish crumbs inside opaque hair (the hq_hue_specks.py detector, run on THIS layer so the
     # result is colour-specific). Bows are excluded via `_bows`.
@@ -265,7 +319,7 @@ def op_dered(F, op):
     return out
 
 
-OPS = {'dered': op_dered, 'pinholes': op_pinholes, 'islands': op_islands, 'dematte': op_dematte, 'levels': op_levels, 'despeckle': op_despeckle, 'contour': op_contour, 'decontaminate': op_decontaminate, 'edge': op_edge}
+OPS = {'dered': op_dered, 'pinholes': op_pinholes, 'islands': op_islands, 'dematte': op_dematte, 'levels': op_levels, 'despeckle': op_despeckle, 'contour': op_contour, 'decontaminate': op_decontaminate, 'edge': op_edge, 'seal': op_seal, 'tone': op_tone}
 
 
 def main(argv=None):
@@ -276,6 +330,8 @@ def main(argv=None):
     ap.add_argument('--spec-case', help='take the ops of this spec entry (e.g. the reviewed hc-brown recipe) and apply them '
                     'to --case; refused unless both are the same style/pose/body with byte-identical front alpha')
     ap.add_argument('--start-front', help='start from an earlier front COPY instead of the published layer')
+    ap.add_argument('--under-patch', help='reviewed back patch (patch_only.png) that will sit under this front: the seal op '
+                    'counts its alpha as cover, so a seam the patch already fills is left to the back hair')
     a = ap.parse_args(argv)
     spec = json.loads((HERE / a.spec).read_text() if (HERE / a.spec).exists() else Path(a.spec).read_text())
     key = (a.spec_case or a.case) + (f'#{a.variant}' if a.variant else '')
@@ -297,6 +353,12 @@ def main(argv=None):
     # keeps its published value whatever an op asks; reverted pixels are reported
     shield = ndimage.binary_dilation(M['eye_core'] | M['brow_core'], disk(1))
     for op in ops:
+        if op.get('colours') and c['color'] not in op['colours']:
+            # colour-restricted op (e.g. a shading lift for the light colours only): not applied to this colour
+            rows.append({'op': op['op'], 'name': op.get('name', ''), 'box': op['box'], 'why': op.get('why', ''),
+                         'skipped_for_colour': c['color'], 'px_changed': 0, 'px_changed_outside_box': 0,
+                         'reverted_on_eye_brow_shield_px': 0, 'alpha_added_px': 0, 'alpha_removed_px': 0})
+            continue
         if op['op'] == 'dered':
             # colour-invariant bow pixels of this look (as hq_hue_specks.py): the same in all eight colours
             from hq_common import COLORS, load_manifest
@@ -304,6 +366,13 @@ def main(argv=None):
             arr = np.stack([load_rgba(hm[col]['front'])[0] for col in COLORS])
             spread = (arr[..., :3].max(0) - arr[..., :3].min(0)).max(-1)
             op['_bows'] = ndimage.binary_dilation((spread < 24 / 255) & (arr[..., 3] >= .5).all(0), iterations=op.get('bow_margin', 5))
+        if op['op'] == 'seal':
+            # everything under the front: published back hair (if any) + plate + undershirt, so a seam that back hair
+            # already fills is left alone (and the back plane's visible pixels are not hidden)
+            Bu = load_rgba(c['back'])[0][..., 3] if c['back'] else np.zeros(F.shape[:2], np.float32)
+            if a.under_patch:
+                Bu = np.maximum(Bu, np.asarray(Image.open(a.under_patch).convert('RGBA'))[..., 3].astype(np.float32) / 255)
+            op['_under'] = 1 - (1 - Bu) * (1 - sk[..., 3]) * (1 - of[..., 3])
         if op.get('avoid_brow_px'):
             op['_brow_dist'] = ndimage.distance_transform_edt(~M['brow'])
         Fn = q8(OPS[op['op']](F, op))

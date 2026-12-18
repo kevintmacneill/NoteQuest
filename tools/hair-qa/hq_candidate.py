@@ -10,6 +10,9 @@ For every one of the 288 looks (or --only ids):
   3. QA: hq_proto_d03_r2.py --front/--base-patch writes the full v1/v2/anatomy QA (PROTO_QA.json).
 Looks with neither are still QA'd (unchanged). Every command, exit code and duration goes to COMMANDS.jsonl;
 CANDIDATE.json records per-look inputs/outputs with SHA-256 and the disposition (changed / unchanged / blocked).
+A layer whose recipe changes no decoded pixel keeps the PUBLISHED FILE (bytes and path), never a re-encode; every
+look records byte, decoded-RGBA and serving identity per layer ('identity') separately from composite change
+('composite_px_changed', 'visible_change'). 'changed' means at least one served layer differs in decoded RGBA.
 Nothing is written into assets/. Intent stays UNRESOLVED; nothing here accepts or clears a look.
 
     python3 -I tools/hair-qa/hq_candidate.py --plan <plan.json> --out <dir> [--jobs 4] [--only <id> ...]
@@ -55,13 +58,21 @@ def one(c, plan, out, variant=None):
         fo = out / 'front' / slug
         cmd = ['python3', '-I', 'hq_proto_front.py', '--spec', plan['front_spec'], '--case', c['id'], '--spec-case', sid,
                '--out', fo, '--revision', rev] + (['--variant', variant] if variant else [])
+        if plan['patches'].get(sid):   # the reviewed back patch counts as cover for the seal op (its alpha is colour-invariant)
+            cmd += ['--under-patch', plan['patches'][sid]]
         if run(cmd, log):
             rec['disposition'] = 'blocked'; rec['blocked_at'] = 'front'; return rec, log
         front = glob.glob(f'{fo}/*-{rev}proto.webp')[0]
         fq = json.loads((fo / 'FRONT_QA.json').read_text())
-        rec['front'] = {'path': str(Path(front).relative_to(out)), 'sha256': sha(front), 'px_changed': fq['front_px_changed'],
-                        'px_changed_outside_op_boxes': fq['front_px_changed_outside_op_boxes'],
-                        'shield_reverted_px': sum(o['reverted_on_eye_brow_shield_px'] for o in fq['ops'])}
+        if fq['front_px_changed'] == 0:
+            # the recipe changed no decoded pixel: keep the published bytes, never a re-encode
+            rec['front_recipe'] = {'ran': True, 'px_changed': 0, 'result': 'no pixel change; published file retained',
+                                   'reencoded_copy_discarded': str(Path(front).relative_to(out))}
+            front = None
+        else:
+            rec['front'] = {'path': str(Path(front).relative_to(out)), 'sha256': sha(front), 'px_changed': fq['front_px_changed'],
+                            'px_changed_outside_op_boxes': fq['front_px_changed_outside_op_boxes'],
+                            'shield_reverted_px': sum(o['reverted_on_eye_brow_shield_px'] for o in fq['ops'])}
     patch = None
     src_patch = plan['patches'].get(sid)
     if src_patch and (np.asarray(Image.open(src_patch).convert('RGBA'))[..., 3] > 0).any():
@@ -81,13 +92,43 @@ def one(c, plan, out, variant=None):
         rec['disposition'] = 'blocked'; rec['blocked_at'] = 'qa'; return rec, log
     q = json.loads((qo / 'PROTO_QA.json').read_text())
     if q.get('no_change'):
-        rec['composite_px_changed'] = 0; rec['disposition'] = 'unchanged'; return rec, log
-    backs = glob.glob(f'{qo}/*back*-{rev}*.webp')
-    if backs and patch:
-        rec['back'] = {'path': str(Path(backs[0]).relative_to(out)), 'sha256': sha(backs[0])}
-    rec['composite_px_changed'] = q['composite_change']['pixels_changed']
-    rec['disposition'] = 'changed' if (front or patch) and rec['composite_px_changed'] else 'unchanged'
+        rec['composite_px_changed'] = 0
+    else:
+        backs = glob.glob(f'{qo}/*back*-{rev}*.webp')
+        if backs and patch:
+            rec['back'] = {'path': str(Path(backs[0]).relative_to(out)), 'sha256': sha(backs[0])}
+        rec['composite_px_changed'] = q['composite_change']['pixels_changed']
+    rec['identity'] = identity(c, rec, out)
+    modified = any(v['served'] == 'candidate' and not v['rgba_equal_published'] for v in rec['identity'].values())
+    rec['disposition'] = 'changed' if modified else 'unchanged'
+    rec['visible_change'] = bool(rec['composite_px_changed'])
     return rec, log
+
+
+def identity(c, rec, out):
+    """Byte, decoded-RGBA and serving identity per layer, measured, never inferred from a pixel count."""
+    res = {}
+    for ln in ('front', 'back'):
+        pub = c[ln]
+        if rec.get(ln):
+            p = out / rec[ln]['path']
+            served = 'candidate'
+        elif pub:
+            p = ROOT / pub
+            served = 'published'
+        else:
+            continue
+        pb = (ROOT / pub).read_bytes() if pub else None
+        cb = Path(p).read_bytes()
+        if pub:
+            a = np.asarray(Image.open(ROOT / pub).convert('RGBA')); b = np.asarray(Image.open(p).convert('RGBA'))
+            rgba_eq = bool(np.array_equal(a, b)); diff = int((a != b).any(-1).sum())
+        else:
+            rgba_eq, diff = False, None
+        res[ln] = {'served': served, 'path': str(pub if served == 'published' else rec[ln]['path']),
+                   'sha256': hashlib.sha256(cb).hexdigest(), 'published_layer_present': bool(pub), 'byte_equal_published': pb == cb,
+                   'rgba_equal_published': rgba_eq, 'rgba_px_differing': diff}
+    return res
 
 
 def main(argv=None):
