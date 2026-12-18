@@ -15,6 +15,19 @@ Operations (spec["cases"][id]["ops"], applied in order):
   decontaminate Replace the RGB of semi-transparent rim pixels (alpha in (0, max_alpha]) inside `box` whose
                 colour is off the hair hue (pink/red/magenta-ish fringe: chroma test below) with the colour of
                 the nearest opaque hair pixel; alpha is unchanged.
+  levels        Remap alpha inside `box` (optionally only inside `polygon`): a -> clip((a - lo) / (hi - lo), 0, 1)
+                for a > 0. Straight-alpha RGB is kept, so a painted see-through strand becomes opaque in its own
+                drawn shape and colour, and its faintest haze (a <= lo) goes.
+  islands       Remove detached hair specks inside `box`: connected components (8-neighbour, alpha > `thr`, default 0.02) that are
+                not connected to the main hair mass (the largest component of the whole layer) and have at most
+                `max_px` pixels. Real strands that join the hair are never touched.
+  pinholes      Fill enclosed see-through holes inside `box`: pixels below `thr` alpha (default 0.5) fully enclosed by
+                hair at >= `thr`, in components of at most `max_px` pixels (default 6), take the mean colour and
+                median alpha of their enclosing ring. Use only on holes checked by eye (curl loops and real strand
+                openings are larger or open to the outside and are left).
+  dematte       Exterior rim pixels inside `box` (alpha in (0, max_alpha], touching fully transparent pixels) whose
+                luminance exceeds the nearest opaque hair by more than `dl` take that hair colour (alpha kept):
+                a light matte fringe on dark backgrounds. Opaque highlights are not touched.
   despeckle     Opaque hair pixels in `box` far (`thr`) from their 5x5 hair median take that median (specks).
   edge          Re-render a fuzzy edge inside `box`: alpha is rebuilt from a smoothed (gaussian sigma) solid
                 mask as a 1-px anti-aliased rim. It can both add and remove alpha; every changed pixel is
@@ -74,6 +87,8 @@ def op_contour(F, op):
         new_a = np.where(bm, np.minimum(new_a, cov), new_a)          # cut: hair outside the polygon goes
     if op.get('grow_polygon'):
         gcov = poly_coverage((H, W), op['grow_polygon'])
+        if '_brow_dist' in op:   # keep `avoid_brow_px` of soft clearance from the eyebrow art
+            gcov = gcov * np.clip(op['_brow_dist'] - op['avoid_brow_px'], 0, 1)
         new_a = np.where(bm, np.maximum(new_a, gcov), new_a)         # grow: the polygon becomes hair
     out = F.copy(); out[..., 3] = new_a
     grow = new_a > a0 + 1 / 255
@@ -164,17 +179,70 @@ def op_despeckle(F, op):
     return out
 
 
-OPS = {'despeckle': op_despeckle, 'contour': op_contour, 'decontaminate': op_decontaminate, 'edge': op_edge}
+def op_levels(F, op):
+    bm = boxmask(F.shape[:2], op['box'])
+    if op.get('polygon'):
+        bm &= poly_coverage(F.shape[:2], op['polygon']) >= 0.5
+    a = F[..., 3]; lo, hi = op.get('lo', 0.15), op.get('hi', 0.6)
+    out = F.copy()
+    out[..., 3] = np.where(bm & (a > 0), np.clip((a - lo) / (hi - lo), 0, 1), a)
+    return out
+
+
+def op_islands(F, op):
+    bm = boxmask(F.shape[:2], op['box'])
+    a = F[..., 3]
+    lab, n = ndimage.label(a > op.get('thr', 0.02), np.ones((3, 3), bool))
+    sizes = ndimage.sum(np.ones_like(a), lab, range(n + 1)); main = int(np.argmax(sizes[1:]) + 1)
+    out = F.copy()
+    for i in range(1, n + 1):
+        if i == main or sizes[i] > op.get('max_px', 6):
+            continue
+        m = lab == i
+        if (m & ~bm).any():
+            continue
+        out[m] = 0
+    return out
+
+
+def op_dematte(F, op):
+    bm = boxmask(F.shape[:2], op['box'])
+    a = F[..., 3]; near = nearest_opaque_rgb(F)
+    lum = lambda c: c @ np.array([0.299, 0.587, 0.114], np.float32)
+    ext = ndimage.binary_dilation(a <= 0.0, np.ones((3, 3), bool))
+    m = bm & ext & (a > 0) & (a <= op.get('max_alpha', 0.95)) & (lum(F[..., :3]) - lum(near) > op.get('dl', 0.12))
+    out = F.copy(); out[..., :3] = np.where(m[..., None], near, F[..., :3])
+    return out
+
+
+def op_pinholes(F, op):
+    bm = boxmask(F.shape[:2], op['box'])
+    a = F[..., 3]; solid = a >= op.get('thr', 0.5)
+    holes = ndimage.binary_fill_holes(solid) & ~solid
+    lab, n = ndimage.label(holes)
+    out = F.copy()
+    for i in range(1, n + 1):
+        m = lab == i
+        if m.sum() > op.get('max_px', 6) or (m & ~bm).any():
+            continue
+        ring = ndimage.binary_dilation(m, np.ones((3, 3), bool)) & ~m & solid
+        out[m, :3] = F[ring, :3].mean(0)
+        out[m, 3] = np.median(a[ring])
+    return out
+
+
+OPS = {'pinholes': op_pinholes, 'islands': op_islands, 'dematte': op_dematte, 'levels': op_levels, 'despeckle': op_despeckle, 'contour': op_contour, 'decontaminate': op_decontaminate, 'edge': op_edge}
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--spec', required=True); ap.add_argument('--case', required=True)
     ap.add_argument('--out', required=True); ap.add_argument('--revision', default='f1')
+    ap.add_argument('--variant', help='use spec entry <case>#<variant> (an alternative for side-by-side review)')
     ap.add_argument('--start-front', help='start from an earlier front COPY instead of the published layer')
     a = ap.parse_args(argv)
     spec = json.loads((HERE / a.spec).read_text() if (HERE / a.spec).exists() else Path(a.spec).read_text())
-    ops = spec['cases'][a.case]['ops']
+    ops = spec['cases'][a.case + (f'#{a.variant}' if a.variant else '')]['ops']
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     ctx = Ctx(); c = next(x for x in cases_from_manifest(ctx.m) if x['id'] == a.case)
     M, lm, sk, of, ref = ctx.plate(c['pose'], c['body'])
@@ -186,6 +254,8 @@ def main(argv=None):
     # keeps its published value whatever an op asks; reverted pixels are reported
     shield = ndimage.binary_dilation(M['eye_core'] | M['brow_core'], disk(1))
     for op in ops:
+        if op.get('avoid_brow_px'):
+            op['_brow_dist'] = ndimage.distance_transform_edt(~M['brow'])
         Fn = q8(OPS[op['op']](F, op))
         rev = shield & (np.abs(Fn - F).max(-1) > 0)
         Fn[rev] = F[rev]
