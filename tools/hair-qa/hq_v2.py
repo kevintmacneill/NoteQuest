@@ -221,30 +221,50 @@ def back_visibility(back, front, ref, planes):
     return 'VISIBLE', info
 
 
-def back_role_ledger(back_pub, back_new, front, ref, seam_px=3):
+def back_role_ledger(back_pub, back_new, front_pub, ref, seam_px=3, front_new=None, tol=1.5 / 255):
     """Expected-role / source-ledger gate for a PROPOSED back layer (complements v2-HQ-09, which only says what
     a back plane contributes). The published case fixes the role:
-      rear_hair_required  the published look has a back layer: every published back pixel must survive
-                          (new alpha >= published alpha - 1/255); a lost pixel is REAR_HAIR_LOST
+      rear_hair_required  the published look has a back layer. Every published back pixel must survive:
+                          REAR_HAIR_LOST if new alpha < published alpha - 1/255;
+                          REAR_HAIR_ALTERED if its source colour changed. A proposal may only add hair UNDER the
+                          published rear hair: new_premul = pub_premul + under_premul * (1 - a_pub), so the
+                          recovered under-colour must lie in [0, 1] and any premultiplied RGB change with no
+                          alpha increase is a replacement.
       none                the published look has no back layer: the proposal may only add seam pixels
     For both roles, every ADDED pixel that shows (visible contribution > 0.5/255) must lie in the seam band
-    (within seam_px of solid published hair, front or back, AND of the solid plate); otherwise REMOTE_VISIBLE_ADDITION.
-    Returns (verdict, info); verdict is PASS, REAR_HAIR_LOST or REMOTE_VISIBLE_ADDITION (lost is reported first).
+    (within seam_px of solid published hair, front or back, AND of the solid plate); else REMOTE_VISIBLE_ADDITION.
+    The seam band and the role always come from the PUBLISHED front (front_pub, pinned by the caller); a changed
+    candidate front (front_new) is used only for what covers the back layer, so it cannot widen the band.
+    Verdict order: REAR_HAIR_LOST, REAR_HAIR_ALTERED, REMOTE_VISIBLE_ADDITION, PASS.
     """
-    a_pub = np.zeros(front.shape[:2], np.float32) if back_pub is None else back_pub[..., 3]
-    a_new = np.zeros(front.shape[:2], np.float32) if back_new is None else back_new[..., 3]
-    above = 1 - (1 - ref['Cp']) * (1 - front[..., 3])
+    H, W = front_pub.shape[:2]
+    zero = np.zeros((H, W, 4), np.float32)
+    Bp = zero if back_pub is None else back_pub
+    Bn = zero if back_new is None else back_new
+    a_pub, a_new = Bp[..., 3], Bn[..., 3]
+    fcov = (front_pub if front_new is None else front_new)[..., 3]
+    above = 1 - (1 - ref['Cp']) * (1 - fcov)
     added = np.clip(a_new - a_pub, 0, 1)
     shown_added = (added > 1 / 255) & (added * (1 - above) > 0.5 / 255)
-    hair = (front[..., 3] >= SOLID) | (a_pub >= SOLID)          # published rear hair counts as hair
+    hair = (front_pub[..., 3] >= SOLID) | (a_pub >= SOLID)      # published rear hair counts as hair
     band = ndimage.binary_dilation(hair, disk(seam_px)) & ndimage.binary_dilation(ref['Cp'] >= SOLID, disk(seam_px))
     lost = (a_pub - a_new) > 1 / 255
+    pm_pub, pm_new = Bp[..., :3] * a_pub[..., None], Bn[..., :3] * a_new[..., None]
+    d = pm_new - pm_pub
+    keep = (a_pub > 0) & ~lost
+    grew = added > 1 / 255
+    under = np.where(grew[..., None], d / np.maximum(added, 1e-6)[..., None], 0)
+    altered = keep & ((~grew & (np.abs(d).max(-1) > tol))
+                      | (grew & ((under < -tol * 4).any(-1) | (under > 1 + tol * 4).any(-1))))
     info = {'role': 'rear_hair_required' if back_pub is not None else 'none',
-            'published_back_px': int((a_pub > 0).sum()), 'lost_px': int(lost.sum()),
-            'added_px': int((added > 1 / 255).sum()), 'added_shown_px': int(shown_added.sum()),
-            'added_shown_outside_seam_band_px': int((shown_added & ~band).sum())}
+            'published_back_px': int((a_pub > 0).sum()), 'lost_px': int(lost.sum()), 'altered_px': int(altered.sum()),
+            'added_px': int(grew.sum()), 'added_shown_px': int(shown_added.sum()),
+            'added_shown_outside_seam_band_px': int((shown_added & ~band).sum()),
+            'front_changed': front_new is not None and not np.array_equal(front_new, front_pub)}
     if info['lost_px']:
         return 'REAR_HAIR_LOST', info
+    if info['altered_px']:
+        return 'REAR_HAIR_ALTERED', info
     if info['added_shown_outside_seam_band_px']:
         return 'REMOTE_VISIBLE_ADDITION', info
     return 'PASS', info
