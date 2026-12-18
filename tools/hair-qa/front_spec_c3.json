@@ -3440,17 +3440,17 @@
      "why": "C3: a 1-px hair speck (alpha 0.22) floats on the background just outside the right curl outline at (312,115)."
     },
     {
-     "op": "islands",
+     "op": "levels",
      "name": "C3 r2 lower speck outside the right curls",
      "box": [
-      309,
-      119,
-      316,
-      124
+      311,
+      121,
+      313,
+      123
      ],
-     "thr": 0.35,
-     "max_px": 6,
-     "why": "C3 r2 (re-inspection: one floating speck still sits outside the right curls at (312,122)): a 4-px blob (alpha 0.46-0.81) joined to the curl only through a 0.26-0.31 pixel; at a 0.35 threshold it is its own component and is removed. The curl's own anti-aliased edge stays."
+     "lo": 0.85,
+     "hi": 0.9,
+     "why": "C3 r2 (re-inspection: one floating speck still sits outside the right curls at (312,122)): a 2x2 blob (alpha 0.46-0.81) that touches the curl only diagonally through one pixel reads as a detached speck. Alpha below 0.85 in this 2x2 box goes to 0 (all four pixels); nothing else is touched. (A first r2 attempt with an islands op changed 0 px because of that diagonal contact; replaced before this build.)"
     },
     {
      "op": "seal",
