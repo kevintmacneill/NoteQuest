@@ -1,5 +1,5 @@
 {
- "_doc": "front-layer batch f1: localized front hair corrections (private prototypes; picture-first review) | f2 revision: see per-case why. | C2: F2 recipes + Buns/Bob/Braids wave far-temple follow-ups + colour-specific D-07 dered on every look; applied to all eight colours via hq_proto_front.py --spec-case <brown id> (alpha-identical looks only). | C3: localized refinements after the C2 review (see per-op why); C2 ops kept unchanged and in order; ops with a `colours` list run only for those colours. C3 r2: re-inspection follow-ups: Curly walk sideburn tips broadened (sawtooth regression) + light-colour shading lift (new 'tone' op, colours-restricted); Curly wave lower speck; Wavy wave fringe-dot ring; the Buzz walk crown 'nub' dematte op removed (it changed 25 px without a visible effect: the raised crown plateau is opaque art in a light highlight tone, so its status is UNRESOLVED rather than repaired). Also r2: Spiky front faint brow-tail fleck; Long wave collar-corner pinhole. Also r2: Curly walk temple slit fill colour (despeckle). | C4 (c4): localized artwork redraws of the 64 open inspection sites (SITES_C4.json), appended per look after the unchanged C3 ops; new ops occlude/transplant/behind_plates/shield_remove_only (see hq_proto_front.py). Proposed new art; intent UNRESOLVED.",
+ "_doc": "front-layer batch f1: localized front hair corrections (private prototypes; picture-first review) | f2 revision: see per-case why. | C2: F2 recipes + Buns/Bob/Braids wave far-temple follow-ups + colour-specific D-07 dered on every look; applied to all eight colours via hq_proto_front.py --spec-case <brown id> (alpha-identical looks only). | C3: localized refinements after the C2 review (see per-op why); C2 ops kept unchanged and in order; ops with a `colours` list run only for those colours. C3 r2: re-inspection follow-ups: Curly walk sideburn tips broadened (sawtooth regression) + light-colour shading lift (new 'tone' op, colours-restricted); Curly wave lower speck; Wavy wave fringe-dot ring; the Buzz walk crown 'nub' dematte op removed (it changed 25 px without a visible effect: the raised crown plateau is opaque art in a light highlight tone, so its status is UNRESOLVED rather than repaired). Also r2: Spiky front faint brow-tail fleck; Long wave collar-corner pinhole. Also r2: Curly walk temple slit fill colour (despeckle). | C4 (c4): localized artwork redraws of the 64 open inspection sites (SITES_C4.json), appended per look after the unchanged C3 ops; new ops occlude/transplant/behind_plates/shield_remove_only (see hq_proto_front.py). Proposed new art; intent UNRESOLVED. C4 r2: fixes for the C3->C4 automated regressions found in the first full C4 build (ponytail wave hairline scallop; wavy front and bob walk neck tucks behind the plates; long front and short wave light-colour edge passes); op names start 'C4 r2'.",
  "cases": {
   "boy/boy-wavy/front/hc-brown": {
    "ops": [
@@ -612,6 +612,104 @@
      "rim_px": 2,
      "rim_shade": 0.86,
      "why": "C4: redraw the hair seen below the ear beside the neck as jaw-length shaggy locks hanging behind the head: tapered wavy tips at about jaw level replace the sawtooth strip, pockets and pinholes; new hair sits behind the face/neck plates."
+    },
+    {
+     "op": "contour",
+     "name": "C4 r2 S03 lock behind the neck reaches the shoulder (L)",
+     "box": [
+      234,
+      204,
+      245,
+      215
+     ],
+     "grow_polygon": [
+      [
+       238.5,
+       204.5
+      ],
+      [
+       244.5,
+       204.5
+      ],
+      [
+       244.5,
+       214.5
+      ],
+      [
+       239.5,
+       214.5
+      ],
+      [
+       237.2,
+       212.2
+      ],
+      [
+       236.6,
+       209.0
+      ],
+      [
+       237.2,
+       206.4
+      ]
+     ],
+     "behind_plates": true,
+     "fill_dir": [
+      0,
+      -1
+     ],
+     "src_gap": 2,
+     "rim_px": 1,
+     "rim_shade": 0.85,
+     "why": "C4 r2 (C3->C4 V2-BOUNDARY regression): after the jaw-length redraw the lock tips stop short of the shoulder, leaving a background sliver against the neck's soft edge (reads as a cut-out notch at 4x). Hair hanging behind the neck is drawn down to the shoulder as a tapered lock behind the plates (alpha x (1 - plate)), colour from the lock above; the jaw stays clear."
+    },
+    {
+     "op": "contour",
+     "name": "C4 r2 S02 lock behind the neck reaches the shoulder (R)",
+     "box": [
+      266,
+      204,
+      278,
+      215
+     ],
+     "grow_polygon": [
+      [
+       266.5,
+       204.5
+      ],
+      [
+       273.5,
+       204.5
+      ],
+      [
+       275.6,
+       206.4
+      ],
+      [
+       276.2,
+       209.5
+      ],
+      [
+       275.4,
+       212.4
+      ],
+      [
+       273.0,
+       214.5
+      ],
+      [
+       266.5,
+       214.5
+      ]
+     ],
+     "behind_plates": true,
+     "fill_dir": [
+      0,
+      -1
+     ],
+     "src_gap": 2,
+     "rim_px": 1,
+     "rim_shade": 0.85,
+     "why": "C4 r2 (C3->C4 V2-BOUNDARY regression): after the jaw-length redraw the lock tips stop short of the shoulder, leaving a background sliver against the neck's soft edge (reads as a cut-out notch at 4x). Hair hanging behind the neck is drawn down to the shoulder as a tapered lock behind the plates (alpha x (1 - plate)), colour from the lock above; the jaw stays clear."
     }
    ]
   },
@@ -4933,19 +5031,19 @@
       ],
       [
        271.0,
-       119.02
+       119.76
       ],
       [
        270.0,
-       118.53
+       119.18
       ],
       [
        269.0,
-       118.11
+       118.59
       ],
       [
        268.0,
-       117.75
+       118.01
       ],
       [
        267.0,
@@ -4953,35 +5051,35 @@
       ],
       [
        266.0,
-       117.2
+       116.94
       ],
       [
        265.0,
-       116.99
+       116.51
       ],
       [
        264.0,
-       116.83
+       116.18
       ],
       [
        263.0,
-       116.71
+       115.97
       ],
       [
        262.0,
-       116.62
+       115.88
       ],
       [
        261.0,
-       116.56
+       115.91
       ],
       [
        260.0,
-       116.53
+       116.05
       ],
       [
        259.0,
-       116.52
+       116.26
       ],
       [
        258.0,
@@ -4989,35 +5087,35 @@
       ],
       [
        257.0,
-       116.55
+       116.81
       ],
       [
        256.0,
-       116.59
+       117.07
       ],
       [
        255.0,
-       116.65
+       117.3
       ],
       [
        254.0,
-       116.71
+       117.45
       ],
       [
        253.0,
-       116.78
+       117.52
       ],
       [
        252.0,
-       116.86
+       117.51
       ],
       [
        251.0,
-       116.95
+       117.43
       ],
       [
        250.0,
-       117.04
+       117.3
       ],
       [
        249.0,
@@ -5025,35 +5123,35 @@
       ],
       [
        248.0,
-       117.24
+       116.98
       ],
       [
        247.0,
-       117.35
+       116.87
       ],
       [
        246.0,
-       117.47
+       116.82
       ],
       [
        245.0,
-       117.59
+       116.85
       ],
       [
        244.0,
-       117.72
+       116.98
       ],
       [
        243.0,
-       117.86
+       117.21
       ],
       [
        242.0,
-       118.01
+       117.53
       ],
       [
        241.0,
-       118.17
+       117.91
       ],
       [
        240.0,
@@ -5061,35 +5159,35 @@
       ],
       [
        239.0,
-       118.54
+       118.8
       ],
       [
        238.0,
-       118.75
+       119.23
       ],
       [
        237.0,
-       118.99
+       119.64
       ],
       [
        236.0,
-       119.25
+       119.99
       ],
       [
        235.0,
-       119.54
+       120.28
       ],
       [
        234.0,
-       119.86
+       120.51
       ],
       [
        233.0,
-       120.23
+       120.71
       ],
       [
        232.0,
-       120.63
+       120.89
       ],
       [
        231.0,
@@ -5119,19 +5217,19 @@
       ],
       [
        271.0,
-       119.02
+       119.76
       ],
       [
        270.0,
-       118.53
+       119.18
       ],
       [
        269.0,
-       118.11
+       118.59
       ],
       [
        268.0,
-       117.75
+       118.01
       ],
       [
        267.0,
@@ -5139,35 +5237,35 @@
       ],
       [
        266.0,
-       117.2
+       116.94
       ],
       [
        265.0,
-       116.99
+       116.51
       ],
       [
        264.0,
-       116.83
+       116.18
       ],
       [
        263.0,
-       116.71
+       115.97
       ],
       [
        262.0,
-       116.62
+       115.88
       ],
       [
        261.0,
-       116.56
+       115.91
       ],
       [
        260.0,
-       116.53
+       116.05
       ],
       [
        259.0,
-       116.52
+       116.26
       ],
       [
        258.0,
@@ -5175,35 +5273,35 @@
       ],
       [
        257.0,
-       116.55
+       116.81
       ],
       [
        256.0,
-       116.59
+       117.07
       ],
       [
        255.0,
-       116.65
+       117.3
       ],
       [
        254.0,
-       116.71
+       117.45
       ],
       [
        253.0,
-       116.78
+       117.52
       ],
       [
        252.0,
-       116.86
+       117.51
       ],
       [
        251.0,
-       116.95
+       117.43
       ],
       [
        250.0,
-       117.04
+       117.3
       ],
       [
        249.0,
@@ -5211,35 +5309,35 @@
       ],
       [
        248.0,
-       117.24
+       116.98
       ],
       [
        247.0,
-       117.35
+       116.87
       ],
       [
        246.0,
-       117.47
+       116.82
       ],
       [
        245.0,
-       117.59
+       116.85
       ],
       [
        244.0,
-       117.72
+       116.98
       ],
       [
        243.0,
-       117.86
+       117.21
       ],
       [
        242.0,
-       118.01
+       117.53
       ],
       [
        241.0,
-       118.17
+       117.91
       ],
       [
        240.0,
@@ -5247,35 +5345,35 @@
       ],
       [
        239.0,
-       118.54
+       118.8
       ],
       [
        238.0,
-       118.75
+       119.23
       ],
       [
        237.0,
-       118.99
+       119.64
       ],
       [
        236.0,
-       119.25
+       119.99
       ],
       [
        235.0,
-       119.54
+       120.28
       ],
       [
        234.0,
-       119.86
+       120.51
       ],
       [
        233.0,
-       120.23
+       120.71
       ],
       [
        232.0,
-       120.63
+       120.89
       ],
       [
        231.0,
@@ -5295,7 +5393,7 @@
       -1
      ],
      "src_gap": 2,
-     "why": "C4 S01: the hairline across the forehead (x 231-270) steps up and down by 1-2 px in small square notches (crenellation). It is redrawn as one smooth anti-aliased arc (a 4th-order fit to the existing edge position, so the hairline keeps its height and shape): hair below the arc is cut, notches above it are filled with the hair colour directly above. Bow and hair above untouched."
+     "why": "C4 S01: the hairline across the forehead (x 231-270) steps up and down by 1-2 px in small square notches (crenellation). It is redrawn as one smooth anti-aliased arc (a 4th-order fit to the existing edge position, so the hairline keeps its height and shape): hair below the arc is cut, notches above it are filled with the hair colour directly above. Bow and hair above untouched. C4 r2: the single 4th-order arc read as one 21-px straight row across the forehead; the arc now carries a gentle 0.75-px lock scallop (period ~18 px) so the edge follows soft hair locks rather than a ruled line."
     }
    ]
   },
@@ -7970,6 +8068,23 @@
      "rim_px": 5,
      "rim_shade": 0.55,
      "why": "C4 S01: same flat grey-taupe block on the right of the neck (mirror of the left side); redrawn with strand texture from 12 px further out inside its opaque area, shaded toward the neck."
+    },
+    {
+     "op": "dematte",
+     "name": "C4 r2 S01 light rim on the top edge of the re-textured blocks (light colours)",
+     "box": [
+      232,
+      212,
+      283,
+      232
+     ],
+     "max_alpha": 0.99,
+     "dl": 0.06,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "C4 r2 (C3->C4 V2-HQ-10 regression, platinum): the transplanted strand texture brought strand highlights onto the blocks' soft top edge (y 215-223), where they read as a thin light rim at 4x. Exterior soft-edge pixels lighter than the nearest opaque hair take that colour; alpha unchanged; light colours only."
     }
    ]
   },
@@ -8152,6 +8267,46 @@
       "hc-platinum"
      ],
      "why": "C4: after the first pass a few light dashes of the edge strand remain where their 5x5 median was still bright; a second pass (thr 0.12) takes them to the hair colour"
+    },
+    {
+     "op": "dematte",
+     "name": "C4 r2 S03 left temple soft edge after the despeckle passes (light colours)",
+     "box": [
+      194,
+      112,
+      214,
+      146
+     ],
+     "max_alpha": 0.999,
+     "dl": 0.04,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "C4 r2 (C3->C4 V2-HQ-10 regression, platinum): after the two despeckle passes darkened the near-white edge strand, a few soft edge pixels outside it are now lighter than the hair next to them (x 202-204, y 127-142). Same colour-specific dematte as above, run after the despeckles."
+    },
+    {
+     "op": "tone",
+     "name": "C4 r2 S03 left temple: last soft-edge light line takes the hair tone (light colours)",
+     "box": [
+      202,
+      122,
+      205,
+      145
+     ],
+     "ref_box": [
+      195,
+      122,
+      202,
+      145
+     ],
+     "k": 0.75,
+     "ramp": 0,
+     "colours": [
+      "hc-blonde",
+      "hc-platinum"
+     ],
+     "why": "C4 r2 (C3->C4 V2-HQ-10, platinum 29->31): the remaining part of the near-white edge strand sits on semi-opaque edge pixels (alpha 0.57-0.94, x 202-204, y 122-144) that the despeckle (opaque only) and dematte (outer rim only) passes do not reach. Its mean colour moves 75% toward the adjacent hair; texture and alpha are kept; light colours only."
     }
    ],
    "why_c4": "C4: C3 ops kept verbatim, C4 ops appended (names start with \"C4 <site>\")"
@@ -10198,6 +10353,51 @@
      "min_hair": 0.3,
      "min_under": 0.2,
      "why": "C4: where the redrawn bob end meets the neck edge (x272-275, y216-222) the hair's and the neck's soft edges overlap; those hair pixels get the smallest alpha that makes the contact opaque (same seam fix as C3, re-run after the redraw)."
+    },
+    {
+     "op": "contour",
+     "name": "C4 r2 S01 bob end tucks behind the neck edge",
+     "box": [
+      271,
+      219,
+      279,
+      227
+     ],
+     "grow_polygon": [
+      [
+       271.5,
+       219.5
+      ],
+      [
+       277.6,
+       219.5
+      ],
+      [
+       277.0,
+       222.4
+      ],
+      [
+       275.2,
+       224.6
+      ],
+      [
+       272.8,
+       225.8
+      ],
+      [
+       271.5,
+       225.8
+      ]
+     ],
+     "behind_plates": true,
+     "fill_dir": [
+      0,
+      -1
+     ],
+     "src_gap": 2,
+     "rim_px": 1,
+     "rim_shade": 0.8,
+     "why": "C4 r2 (C3->C4 V2-BOUNDARY regression): the redrawn far-side bob end stops 1-2 px short of the neck's soft edge, so a background sliver shows in the corner between bob end and neck. The bob end now continues 3-4 px behind the neck edge as a rounded tip (behind the plates), colour from the bob above."
     }
    ]
   },
