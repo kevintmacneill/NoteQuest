@@ -1,0 +1,49 @@
+{
+ "_doc": "batch f1: no back-layer sites for the front-layer cases (used only to run the full QA on a front-layer COPY via --front); girl-long walk adds two close sites on top of the reviewed r3a patch (--base-patch), as asked in the follow-up-2 review",
+ "shade": 0.85,
+ "cases": {
+  "boy/boy-wavy/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/walk/hc-brown": {
+   "sites": [
+    {
+     "name": "lock/jeans slit",
+     "kind": "close",
+     "radius": 2,
+     "box": [
+      216,
+      306,
+      226,
+      320
+     ],
+     "binarize": true,
+     "why": "enclosed 18-px slit (x219-223, y309-317) between the right edge of the lock tip and the jeans/shirt; reads as a seam on every background (follow-up 1)"
+    },
+    {
+     "name": "lock-tip specks",
+     "kind": "close",
+     "radius": 1,
+     "box": [
+      167,
+      266,
+      176,
+      275
+     ],
+     "binarize": true,
+     "why": "five enclosed 1-px specks between strand tips at the left lock tip (x170-172, y269-272); queued for picture-first review in follow-up 1"
+    }
+   ],
+   "leave": []
+  }
+ }
+}

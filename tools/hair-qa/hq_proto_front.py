@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""Localized FRONT-hair-layer correction prototypes (private, picture-first; never writes into assets/).
+
+Works on a COPY of a published front layer. Every operation is confined to its own box and is explicit new
+art for review: intent is UNRESOLVED and no automated result clears anything.
+
+    python3 -I tools/hair-qa/hq_proto_front.py --spec <front_spec.json> --case <id> --out <dir> [--revision f1]
+
+Operations (spec["cases"][id]["ops"], applied in order):
+  contour       Re-draw a hair outline inside `box`. Coverage is supersampled 8x8 so new rims are anti-aliased.
+                `keep_polygon` (image px, x/y): hair outside it is cut (the published body art is underneath).
+                `grow_polygon`: it becomes hair; new colour is carried along `fill_dir` (unit step, e.g. [0,-1]
+                = from straight above) from the nearest opaque hair, `src_gap` px further in. The last `rim_px`
+                px towards the new edge are shaded by `rim_shade` (cartoon lock tips carry a darker rim).
+  decontaminate Replace the RGB of semi-transparent rim pixels (alpha in (0, max_alpha]) inside `box` whose
+                colour is off the hair hue (pink/red/magenta-ish fringe: chroma test below) with the colour of
+                the nearest opaque hair pixel; alpha is unchanged.
+  despeckle     Opaque hair pixels in `box` far (`thr`) from their 5x5 hair median take that median (specks).
+  edge          Re-render a fuzzy edge inside `box`: alpha is rebuilt from a smoothed (gaussian sigma) solid
+                mask as a 1-px anti-aliased rim. It can both add and remove alpha; every changed pixel is
+                reported. Colour of newly covered rim pixels comes from the nearest opaque hair.
+Writes the front copy (PNG + lossless WebP, round-trip checked), FRONT_QA.json (per-op changed pixels, pixels
+changed outside the op boxes = must be 0, eye/brow/plate-core overlap, alpha added/removed) and an op sheet.
+Run hq_proto_d03_r2.py with --front <copy> for the full v1/v2/anatomy QA of the result.
+"""
+import argparse, hashlib, json, sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from hq_common import cases_from_manifest, load_rgba, composite, flatten, BACKGROUNDS, to_img, ROOT
+from hq_masks import disk
+from hq_v2 import Ctx
+from hq_evidence import label
+
+
+def q8(a):
+    return np.round(np.clip(a, 0, 1) * 255) / 255
+
+
+def boxmask(shape, b):
+    m = np.zeros(shape, bool); m[b[1]:b[3], b[0]:b[2]] = True
+    return m
+
+
+def poly_coverage(shape, poly, ss=8):
+    """Anti-aliased coverage of a polygon (image px coordinates, pixel centres at +0.5)."""
+    H, W = shape
+    im = Image.new('L', (W * ss, H * ss), 0)
+    ImageDraw.Draw(im).polygon([(x * ss, y * ss) for x, y in poly], fill=255)
+    a = np.asarray(im, np.float32).reshape(H, ss, W, ss).mean((1, 3)) / 255
+    return a
+
+
+def nearest_opaque_rgb(F, thr=0.98, erode=1):
+    core = F[..., 3] >= thr
+    if erode:
+        core = ndimage.binary_erosion(core, disk(erode))
+    _, (iy, ix) = ndimage.distance_transform_edt(~core, return_indices=True)
+    return F[..., :3][iy, ix]
+
+
+def op_contour(F, op):
+    H, W = F.shape[:2]
+    bm = boxmask((H, W), op['box'])
+    a0 = F[..., 3]
+    new_a = a0.copy()
+    if op.get('keep_polygon'):
+        cov = poly_coverage((H, W), op['keep_polygon'])
+        new_a = np.where(bm, np.minimum(new_a, cov), new_a)          # cut: hair outside the polygon goes
+    if op.get('grow_polygon'):
+        gcov = poly_coverage((H, W), op['grow_polygon'])
+        new_a = np.where(bm, np.maximum(new_a, gcov), new_a)         # grow: the polygon becomes hair
+    out = F.copy(); out[..., 3] = new_a
+    grow = new_a > a0 + 1 / 255
+    if grow.any():
+        dx, dy = op.get('fill_dir', [0, -1]); gap = op.get('src_gap', 2)
+        solid = a0 >= 0.98
+        ys, xs = np.nonzero(grow)
+        rgb = np.zeros((len(ys), 3), np.float32)
+        nd = np.zeros(len(ys), np.float32)
+        for i, (y, x) in enumerate(zip(ys, xs)):
+            k, yy, xx = 0, float(y), float(x)
+            found = None
+            for k in range(1, 40):
+                yy, xx = y + dy * k, x + dx * k
+                iy, ix = int(round(yy)), int(round(xx))
+                if not (0 <= iy < H and 0 <= ix < W):
+                    break
+                if solid[iy, ix]:
+                    iy2, ix2 = int(round(y + dy * (k + gap))), int(round(x + dx * (k + gap)))
+                    found = F[iy2, ix2, :3] if (0 <= iy2 < H and 0 <= ix2 < W and solid[iy2, ix2]) else F[iy, ix, :3]
+                    break
+            if found is None:
+                found = nearest_opaque_rgb(F)[y, x]
+            rgb[i] = found
+        # premultiplied blend: the grown part sits behind what was already there
+        a_old = a0[ys, xs][:, None]
+        base = F[ys, xs, :3] * a_old
+        add = rgb * (new_a[ys, xs][:, None] - a_old)
+        out[ys, xs, :3] = (base + add) / np.maximum(new_a[ys, xs][:, None], 1e-6)
+    # rim shading toward the new edge (only on pixels this op touched or within rim_px of the new edge)
+    rp = op.get('rim_px', 0)
+    if rp:
+        outside = (new_a < 0.5) & bm
+        d = ndimage.distance_transform_edt(~outside)
+        rim = bm & (new_a > 0) & (d <= rp)
+        shade = op.get('rim_shade', 0.85)
+        f = 1 - (1 - shade) * np.clip((rp + 1 - d) / (rp + 1), 0, 1)
+        out[..., :3] = np.where(rim[..., None], out[..., :3] * f[..., None], out[..., :3])
+    return out
+
+
+def chroma_off_hair(rgb, hair_rgb):
+    """Distance of a colour from the hair hue: pink/red/magenta fringe has R and B high relative to G compared
+    with the hair; measured in a simple opponent space against the nearest opaque hair colour."""
+    def opp(c):
+        r, g, b = c[..., 0], c[..., 1], c[..., 2]
+        return np.stack([r - g, b - (r + g) / 2], -1)
+    return np.linalg.norm(opp(rgb) - opp(hair_rgb), axis=-1)
+
+
+def op_decontaminate(F, op):
+    bm = boxmask(F.shape[:2], op['box'])
+    a = F[..., 3]
+    near = nearest_opaque_rgb(F)
+    off = chroma_off_hair(F[..., :3], near)
+    m = bm & (a > 0) & (a <= op.get('max_alpha', 0.9)) & (off > op.get('chroma', 0.12))
+    out = F.copy(); out[..., :3] = np.where(m[..., None], near, F[..., :3])
+    return out
+
+
+def op_edge(F, op):
+    bm = boxmask(F.shape[:2], op['box'])
+    a = F[..., 3]
+    sm = ndimage.gaussian_filter(a, op.get('sigma', 0.8))
+    solid = sm >= 0.5
+    d_in = ndimage.distance_transform_edt(solid); d_out = ndimage.distance_transform_edt(~solid)
+    sd = np.where(solid, d_in - 0.5, -(d_out - 0.5))
+    new_a = np.clip(0.5 + sd, 0, 1)
+    out = F.copy(); out[..., 3] = np.where(bm, new_a, a)
+    grow = bm & (new_a > a + 1 / 255)
+    near = nearest_opaque_rgb(F)
+    out[..., :3] = np.where(grow[..., None], near, F[..., :3])
+    return out
+
+
+def op_despeckle(F, op):
+    """Opaque hair pixels inside `box` whose colour is further than `thr` (0..1 RGB distance) from the median of
+    their 5x5 opaque-hair neighbourhood become that median (stray skin-tinted or bright specks); alpha unchanged."""
+    bm = boxmask(F.shape[:2], op['box'])
+    solid = F[..., 3] >= 0.98
+    r = op.get('radius', 2); out = F.copy(); n = 0
+    for y, x in zip(*np.nonzero(bm & solid)):
+        y0, y1, x0, x1 = max(y - r, 0), y + r + 1, max(x - r, 0), x + r + 1
+        nb = F[y0:y1, x0:x1][solid[y0:y1, x0:x1]][:, :3]
+        med = np.median(nb, 0)
+        if np.linalg.norm(F[y, x, :3] - med) > op.get('thr', 0.12):
+            out[y, x, :3] = med; n += 1
+    return out
+
+
+OPS = {'despeckle': op_despeckle, 'contour': op_contour, 'decontaminate': op_decontaminate, 'edge': op_edge}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--spec', required=True); ap.add_argument('--case', required=True)
+    ap.add_argument('--out', required=True); ap.add_argument('--revision', default='f1')
+    ap.add_argument('--start-front', help='start from an earlier front COPY instead of the published layer')
+    a = ap.parse_args(argv)
+    spec = json.loads((HERE / a.spec).read_text() if (HERE / a.spec).exists() else Path(a.spec).read_text())
+    ops = spec['cases'][a.case]['ops']
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    ctx = Ctx(); c = next(x for x in cases_from_manifest(ctx.m) if x['id'] == a.case)
+    M, lm, sk, of, ref = ctx.plate(c['pose'], c['body'])
+    F0 = load_rgba(c['front'])[0]
+    F = F0 if not a.start_front else np.asarray(Image.open(a.start_front).convert('RGBA')).astype(np.float32) / 255
+    allbox = np.zeros(F.shape[:2], bool)
+    rows = []
+    # eye and brow art is never re-exposed or re-covered: hair over an eye/brow core pixel (or its 1-px ring)
+    # keeps its published value whatever an op asks; reverted pixels are reported
+    shield = ndimage.binary_dilation(M['eye_core'] | M['brow_core'], disk(1))
+    for op in ops:
+        Fn = q8(OPS[op['op']](F, op))
+        rev = shield & (np.abs(Fn - F).max(-1) > 0)
+        Fn[rev] = F[rev]
+        ch = np.abs(Fn - F).max(-1) > 0
+        bm = boxmask(F.shape[:2], op['box']); allbox |= bm
+        rows.append({'op': op['op'], 'name': op.get('name', ''), 'box': op['box'], 'why': op.get('why', ''),
+                     'px_changed': int(ch.sum()), 'px_changed_outside_box': int((ch & ~bm).sum()),
+                     'reverted_on_eye_brow_shield_px': int(rev.sum()),
+                     'alpha_added_px': int((Fn[..., 3] > F[..., 3] + 1 / 255).sum()),
+                     'alpha_removed_px': int((Fn[..., 3] < F[..., 3] - 1 / 255).sum())})
+        F = Fn
+    ch = np.abs(F - F0).max(-1) > 0
+    prot = M['eye_core'] | M['brow_core']
+    tag = f"hair-{c['style']}-{c['color']}-front-{a.revision}proto"
+    img = Image.fromarray((F * 255).round().astype(np.uint8), 'RGBA')
+    img.save(out / f'{tag}.png'); img.save(out / f'{tag}.webp', lossless=True, exact=True, quality=100, method=6)
+    rt = np.asarray(Image.open(out / f'{tag}.webp').convert('RGBA')).astype(np.float32) / 255
+    assert np.array_equal(rt, F), 'lossless WebP round trip changed the front copy'
+    Image.fromarray((ch * 255).astype(np.uint8)).save(out / 'front_change_mask.png')
+    qa = {'case': a.case, 'revision': a.revision, 'front_copy': f'{tag}.webp',
+          'published_front': {'path': c['front'], 'sha256': hashlib.sha256((ROOT / c['front']).read_bytes()).hexdigest()},
+          'ops': rows, 'front_px_changed': int(ch.sum()), 'front_px_changed_outside_op_boxes': int((ch & ~allbox).sum()),
+          'eye_brow_core_px_under_changed_front': int((ch & prot).sum()),
+          'alpha_added_px': int((F[..., 3] > F0[..., 3] + 1 / 255).sum()), 'alpha_removed_px': int((F[..., 3] < F0[..., 3] - 1 / 255).sum()),
+          'intent': 'UNRESOLVED: no trusted contour reference; every change is proposed new art for picture-first review',
+          'not_cleared': 'held v1 flags, legacy straight-edge flags, HQ-14 and HQ-19 stay held; no automated result is acceptance'}
+    (out / 'FRONT_QA.json').write_text(json.dumps(qa, indent=1))
+    # op sheet: before/after on white, black, magenta at 6x around each op box, plus the change mask
+    B = load_rgba(c['back'])[0] if c['back'] else None
+    C0 = composite(([B] if B is not None else []) + [sk, of, F0]); C1 = composite(([B] if B is not None else []) + [sk, of, F])
+    tiles = []
+    for r in rows:
+        b = r['box']; pad = 6; bx = (b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad)
+        w, h = bx[2] - bx[0], bx[3] - bx[1]; k = max(3, min(8, 300 // max(w, h)))
+        ims = []
+        for C, bg in ((C0, 'white'), (C1, 'white'), (C0, 'black'), (C1, 'black'), (C0, 'magenta'), (C1, 'magenta')):
+            ims.append(to_img(flatten(C, BACKGROUNDS[bg])).crop(bx).resize((w * k, h * k), Image.NEAREST))
+        ims.append(Image.fromarray((ch * 255).astype(np.uint8)).convert('RGB').crop(bx).resize((w * k, h * k), Image.NEAREST))
+        t = Image.new('RGB', (len(ims) * (w * k + 4), h * k + 18), 'white')
+        for i, im in enumerate(ims):
+            t.paste(im, (i * (w * k + 4), 18))
+        tiles.append(label(t, f"{r['op']} {r['name']} [before|after white, before|after black, before|after magenta, changed]"))
+    W = max(t.size[0] for t in tiles); Hh = sum(t.size[1] + 4 for t in tiles)
+    sheet = Image.new('RGB', (W, Hh), (200, 200, 200)); y = 0
+    for t in tiles:
+        sheet.paste(t, (0, y)); y += t.size[1] + 4
+    sheet.save(out / 'sheet_front_ops.png')
+    print(json.dumps({k: qa[k] for k in ('front_px_changed', 'front_px_changed_outside_op_boxes', 'eye_brow_core_px_under_changed_front', 'alpha_added_px', 'alpha_removed_px')}))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

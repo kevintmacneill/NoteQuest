@@ -262,8 +262,11 @@ def main(argv=None):
 
     Fa = np.asarray(Image.open(a.front).convert('RGBA')).astype(np.float32) / 255 if a.front else F
     front_changed = np.abs(Fa - F).max(-1) > 0.5 / 255
-    t = run_case(ctx, c, Fa, Nb)
-    before = composite(([B0] if B0 is not None else []) + [sk, of, F]); after = composite([Nb, sk, of, Fa])
+    # a front-only run on a look without a back layer writes an empty layer file, but measures the look as it
+    # would ship: with no back plane (an empty plane would otherwise read as OCCLUDED under v2-HQ-09)
+    Nq = Nb if (B0 is not None or R.any()) else None
+    t = run_case(ctx, c, Fa, Nq)
+    before = composite(([B0] if B0 is not None else []) + [sk, of, F]); after = composite(([Nq] if Nq is not None else []) + [sk, of, Fa])
     pm = lambda x: np.concatenate([x[..., :3] * x[..., 3:], x[..., 3:]], -1)
     diff = np.abs(pm(after) - pm(before)).max(-1)
     changed = diff > 0.5 / 255
@@ -290,7 +293,8 @@ def main(argv=None):
     qa = {'case': c['id'], 'revision': a.revision, 'shade': shade, 'layer_file': f'{tag}.webp',
           'published_layers_unchanged': hashes,
           'patch': {'px': int(R.sum()), 'from_base_patch_px': int(Rbase.sum()), 'new_px': int(Rnew.sum()), 'tapered_end_px': int(taper.sum()), 'bbox': bbox(R) if R.any() else None,
-                    'webp_sha256': sha((out / f'{tag}.webp').read_bytes()), 'lossless_roundtrip_exact': True},
+                    'webp_sha256': sha((out / f'{tag}.webp').read_bytes()), 'lossless_roundtrip_exact': True,
+                    'empty_back_not_used': Nq is None},
           'sites': site_rows, 'rejected_sites': rejected, 'left_unfilled': leave_rows,
           'composite_change': {'pixels_changed': int(changed.sum()), 'changed_outside_mask': int((changed & ~R & ~front_changed).sum()),
                                'front_copy_px_changed': int(front_changed.sum()), 'front_copy': a.front and Path(a.front).name},
