@@ -1,0 +1,168 @@
+index.html curriculum block is up to date
+curriculum lint: approved source and generated curriculum pass
+curriculum lint: 7 seeded defects detected
+70 passed, 0 failed
+52 passed, 0 failed
+63 passed, 0 failed
+54 passed, 0 failed
+114 passed, 0 failed
+  v3.2 engine-typed skills: 33, mapped here: 26, not mapped: NQ-00-U01-S03 NQ-00-U03-S03 NQ-00-U04-S02 NQ-01-U04-S02 NQ-07-U05-S01 NQ-08-U03-S02 NQ-08-U07-S01
+271 passed, 0 failed
+113 passed, 0 failed
+83 passed, 0 failed
+60 passed, 0 failed
+64 passed, 0 failed
+PASS C major
+PASS G major
+PASS D major
+PASS A major
+PASS E major
+PASS B major
+PASS F# major
+PASS Db major
+PASS Ab major
+PASS Eb major
+PASS Bb major
+PASS F major
+PASS A natural
+PASS A harmonic
+PASS E natural
+PASS E harmonic
+PASS B natural
+PASS B harmonic
+PASS F# natural
+PASS F# harmonic
+PASS C# natural
+PASS C# harmonic
+PASS G# natural
+PASS G# harmonic
+PASS D# natural
+PASS D# harmonic
+PASS Bb natural
+PASS Bb harmonic
+PASS F natural
+PASS F harmonic
+PASS C natural
+PASS C harmonic
+PASS G natural
+PASS G harmonic
+PASS D natural
+PASS D harmonic
+54 passed, 0 failed
+friendship: 25 pets with points, max 18
+sanctuary: 89 neglect charges, 29 open issues, 27 pets in hospital at the end
+actions: decor=59 mess=43 wild=48 placement-pick=38 round=46 time=45 mark-learned=58 saveCode=59 feed=49 companion=39 starter=46 away=58 buy=43 j-finish=50 j-play=40 j-confirm=51 crossProfile=54 adopt=51 coins=51 clean=56 play=49 scoop=58 j-cancel=32 switch=58 reload=43 bath=46 record=46 view=48 learn=36 j-start=56 j-answer=44
+journey: 6 parts passed, 2 worlds unlocked (invariants checked on these)
+1500 passed, 0 failed
+288 passed, 0 failed
+friendship: 42 pets with points, max 46
+sanctuary: 325 neglect charges, 43 open issues, 42 pets in hospital at the end
+actions: decor=107 mess=84 wild=104 placement-pick=73 round=102 time=96 mark-learned=102 saveCode=109 feed=89 companion=83 starter=106 away=100 buy=88 j-finish=95 j-play=94 j-confirm=100 crossProfile=88 adopt=102 coins=111 clean=106 play=101 scoop=112 j-cancel=91 switch=107 reload=87 bath=81 record=97 view=98 learn=83 j-start=111 j-answer=93
+journey: 48 parts passed, 16 worlds unlocked (invariants checked on these)
+3000 passed, 0 failed
+19 passed, 0 failed
+29 passed, 0 failed
+PASS hub 9 world cards
+PASS world NQ-00
+PASS readiness NQ-00
+PASS stop NQ-00-U01
+PASS stop NQ-00-U02
+PASS stop NQ-00-U03
+PASS stop NQ-00-U04
+PASS stop NQ-00-U05
+PASS stop NQ-00-U06
+PASS world NQ-01
+PASS readiness NQ-01
+PASS stop NQ-01-U01
+PASS stop NQ-01-U02
+PASS stop NQ-01-U03
+PASS stop NQ-01-U04
+PASS stop NQ-01-U05
+PASS stop NQ-01-U06
+PASS stop NQ-01-U07
+PASS stop NQ-01-U08
+PASS world NQ-02
+PASS readiness NQ-02
+PASS stop NQ-02-U01
+PASS stop NQ-02-U02
+PASS stop NQ-02-U03
+PASS stop NQ-02-U04
+PASS stop NQ-02-U05
+PASS stop NQ-02-U06
+PASS stop NQ-02-U07
+PASS stop NQ-02-U08
+PASS world NQ-03
+PASS readiness NQ-03
+PASS stop NQ-03-U01
+PASS stop NQ-03-U02
+PASS stop NQ-03-U03
+PASS stop NQ-03-U04
+PASS stop NQ-03-U05
+PASS stop NQ-03-U06
+PASS stop NQ-03-U07
+PASS stop NQ-03-U08
+PASS world NQ-04
+PASS readiness NQ-04
+PASS stop NQ-04-U01
+PASS stop NQ-04-U02
+PASS stop NQ-04-U03
+PASS stop NQ-04-U04
+PASS stop NQ-04-U05
+PASS stop NQ-04-U06
+PASS stop NQ-04-U07
+PASS stop NQ-04-U08
+PASS world NQ-05
+PASS readiness NQ-05
+PASS stop NQ-05-U01
+PASS stop NQ-05-U02
+PASS stop NQ-05-U03
+PASS stop NQ-05-U04
+PASS stop NQ-05-U05
+PASS stop NQ-05-U06
+PASS stop NQ-05-U07
+PASS stop NQ-05-U08
+PASS world NQ-06
+PASS readiness NQ-06
+PASS stop NQ-06-U01
+PASS stop NQ-06-U02
+PASS stop NQ-06-U03
+PASS stop NQ-06-U04
+PASS stop NQ-06-U05
+PASS stop NQ-06-U06
+PASS stop NQ-06-U07
+PASS stop NQ-06-U08
+PASS world NQ-07
+PASS readiness NQ-07
+PASS stop NQ-07-U01
+PASS stop NQ-07-U02
+PASS stop NQ-07-U03
+PASS stop NQ-07-U04
+PASS stop NQ-07-U05
+PASS stop NQ-07-U06
+PASS stop NQ-07-U07
+PASS stop NQ-07-U08
+PASS world NQ-08
+PASS readiness NQ-08
+PASS stop NQ-08-U01
+PASS stop NQ-08-U02
+PASS stop NQ-08-U03
+PASS stop NQ-08-U04
+PASS stop NQ-08-U05
+PASS stop NQ-08-U06
+PASS stop NQ-08-U07
+PASS stop NQ-08-U08
+PASS engine lacks candidate curriculum
+PASS compatible engine read-only
+PASS world navigation button
+PASS live atlas never exposes legacy progress
+PASS renamed curriculum exposes runtime atlas
+PASS renamed curriculum renders exact runtime titles and routes
+PASS runtime capability does not require curriculum method
+PASS incomplete sample contract remains preview
+PASS malformed runtime status fails closed
+PASS duplicate runtime ID fails closed
+PASS wrong stop world fails closed
+PASS throwing runtime API remains preview
+101 UI mock-DOM checks completed
+WP-T1 registry: 49 checks passed
+129 avatar art foundation checks passed

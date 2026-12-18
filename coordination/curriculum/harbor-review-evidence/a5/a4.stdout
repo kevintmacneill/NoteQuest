@@ -1,0 +1,32 @@
+{
+  "referenceInstances": 362,
+  "categoryTierPools": 63,
+  "plans": 30,
+  "conditionalRounds": 3000,
+  "originalShortageRounds": 2600,
+  "resolvedConditionalWindows": 26,
+  "actualEligibilityBlocked": 3000,
+  "noPianoBlocked": 1000,
+  "missingCategoryBlocked": 3000,
+  "recurrences": [
+    {
+      "skill": "U05-S02",
+      "tier": 1,
+      "minDistinct": 6,
+      "rounds": 100
+    },
+    {
+      "skill": "U10-S03",
+      "tier": 1,
+      "minDistinct": 5,
+      "rounds": 100
+    },
+    {
+      "skill": "U11-S03",
+      "tier": 1,
+      "minDistinct": 5,
+      "rounds": 100
+    }
+  ],
+  "minCategoryDistinct": 4
+}

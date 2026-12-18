@@ -1,0 +1,12 @@
+{
+  "references": 2264,
+  "pools": 324,
+  "plans": 97,
+  "conditionalPassWindows": 88,
+  "blockedWindows": 9,
+  "conditionalAssemblies": 8800,
+  "blockedAssemblies": 900,
+  "actualEligibilityBlocked": 9700,
+  "noPianoBlocked": 2700,
+  "missingCategoryBlocked": 9700
+}
