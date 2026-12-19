@@ -1,0 +1,1158 @@
+{
+ "_doc": "C2 consolidated full-colour candidate: no new back-layer sites. Every look runs on its own COLOUR copy of the reviewed brown back patch (hq_proto_recolour.py: alpha kept exactly, RGB from that colour's own hair) via --base-patch, and on its C2 front copy (--front) where the brown recipe has front ops.",
+ "shade": 0.85,
+ "cases": {
+  "boy/boy-short/front/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/front/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/front/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/front/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/front/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/front/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/front/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/front/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/front/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/front/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/front/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/front/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/front/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/front/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/front/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/front/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/front/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/front/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/front/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/front/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/front/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/front/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/front/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/front/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/front/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/front/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/front/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/front/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/front/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/front/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/front/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/front/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/front/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/front/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/front/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/front/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/front/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/front/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/front/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/front/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/front/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/front/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/front/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/front/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/front/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/front/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/front/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/front/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/front/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/front/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/front/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/front/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/front/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/front/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/front/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/front/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/front/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/front/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/front/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/front/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/front/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/front/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/front/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/front/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/front/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/front/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/front/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/front/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/front/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/front/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/front/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/front/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/front/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/front/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/front/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/front/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/front/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/front/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/front/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/front/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/front/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/front/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/front/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/front/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/wave/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/wave/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/wave/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/wave/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/wave/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/wave/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/wave/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/wave/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/wave/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/wave/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/wave/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/wave/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/wave/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/wave/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/wave/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/wave/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/wave/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/wave/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/wave/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/wave/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/wave/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/wave/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/wave/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/wave/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/wave/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/wave/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/wave/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/wave/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/wave/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/wave/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/wave/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/wave/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/wave/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/wave/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/wave/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/wave/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/wave/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/wave/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/wave/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/wave/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/wave/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/wave/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/wave/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/wave/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/wave/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/wave/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/wave/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/wave/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/wave/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/wave/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/wave/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/wave/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/wave/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/wave/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/wave/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/wave/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/wave/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/wave/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/wave/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/wave/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/wave/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/wave/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/wave/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/wave/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/wave/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/wave/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/wave/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/wave/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/wave/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/wave/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/wave/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/wave/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/wave/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/wave/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/wave/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/wave/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/wave/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/wave/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/wave/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/wave/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/wave/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/wave/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/wave/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/wave/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/walk/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/walk/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/walk/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/walk/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/walk/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/walk/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/walk/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/walk/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/walk/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/walk/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/walk/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/walk/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/walk/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-curly/walk/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/walk/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/walk/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/walk/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/walk/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/walk/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/walk/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/walk/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/walk/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/walk/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/walk/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/walk/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/walk/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/walk/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-side/walk/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/walk/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/walk/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/walk/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/walk/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/walk/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/walk/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-buzz/walk/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/walk/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/walk/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/walk/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/walk/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/walk/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/walk/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/walk/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/walk/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/walk/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/walk/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/walk/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/walk/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/walk/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/walk/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/walk/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/walk/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/walk/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/walk/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/walk/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/walk/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/walk/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/walk/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/walk/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/walk/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/walk/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/walk/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/walk/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/walk/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/walk/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/walk/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/walk/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/walk/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/walk/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/walk/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/walk/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/walk/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/walk/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/walk/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/walk/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/walk/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/walk/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/walk/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/walk/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/walk/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/walk/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/walk/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/walk/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/walk/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/walk/hc-platinum": {
+   "sites": [],
+   "leave": []
+  }
+ }
+}

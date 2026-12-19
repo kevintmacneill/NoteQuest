@@ -1,0 +1,75 @@
+{
+ "_doc": "batch f2: back-layer sites for the F2 front-layer looks. Every look is run on its F2 front COPY (--front) on top of its reviewed b2/r2/f1 back patch (--base-patch); only girl-long wave adds a new back-layer site.",
+ "shade": 0.85,
+ "cases": {
+  "boy/boy-wavy/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-braids/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-bob/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-short/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-spiky/front/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/wave/hc-brown": {
+   "sites": [
+    {
+     "name": "under-arm hair strip",
+     "kind": "close",
+     "radius": 4,
+     "box": [
+      190,
+      264,
+      228,
+      282
+     ],
+     "why": "background wedge between the underside of the waving arm and the hair below it (the look has no back layer, so the hair visibly stops short of the arm); closed BEHIND the plates as hair, so the arm outline is untouched"
+    }
+   ],
+   "leave": []
+  },
+  "girl/girl-buns/wave/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  }
+ }
+}

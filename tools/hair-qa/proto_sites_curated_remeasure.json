@@ -1,0 +1,26 @@
+{
+ "_doc": "re-measure of the reviewed curated five with the current QA (V2-HQ-09); base patches kept pixel-for-pixel, no new sites",
+ "shade": 0.85,
+ "cases": {
+  "girl/girl-long/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-buns/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-curly/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  },
+  "boy/boy-wavy/walk/hc-brown": {
+   "sites": [],
+   "leave": []
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+  "_doc": "D-03 r3 staged prototype, girl-long only: rear hair lock over the near arm. The skin/outfit plates have a cut-out shaped like the hanging lock but 1-2 px larger, leaving a background ring between the lock and the arm/sleeve (not intended arm/torso space: the ring follows the lock outline on all sides). Variant b: fill from the nearest opaque neighbour: shaded hair on the lock side, arm/sleeve plate colour on the plate side (neither grows as a whole). Same mask rules as r2 (never touches the exterior, never fills intent-required pixels).",
+  "shade": 0.85,
+  "cases": {
+    "girl/girl-long/walk/hc-brown": {
+      "base_patch": "r2 (reviewed: ear + jaw/neck seams); kept pixel-for-pixel",
+      "sites": [
+        {
+          "name": "rear lock to arm/sleeve ring",
+          "kind": "enclosed",
+          "box": [
+            186,
+            252,
+            250,
+            305
+          ],
+          "colour": "nearest",
+          "why": "background ring around the hanging lock where the plate cut-out is larger than the lock"
+        }
+      ],
+      "leave": [
+        {
+          "name": "hair over collar edge",
+          "box": [
+            222,
+            222,
+            245,
+            234
+          ],
+          "why": "faint (bg energy 0.6); r2 review asked for inspection: the hair edge over the shirt is anti-aliased art, no visible seam on white/magenta at 8x"
+        },
+        {
+          "name": "lower mouth of the ring (opens to background beside the hip)",
+          "box": [
+            186,
+            305,
+            250,
+            322
+          ],
+          "why": "opens onto the exterior between the lock end and the arm; a fill would draw new contour"
+        }
+      ]
+    }
+  }
+}

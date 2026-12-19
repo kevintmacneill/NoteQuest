@@ -1,0 +1,259 @@
+{
+  "_doc": "D-03 walk prototypes r2: per-case repair sites, chosen by visual inspection of each look (8x crops on magenta with v2 defect/intent overlays). Boxes are [x0, y0, x1, y1] in the 512 px layer frame. kind 'gap': fill the low-cover pixels geodesically connected to v2 defect pixels in the box. kind 'contact': fill the narrow hair-to-plate contact band (within 2 px of both solid hair and the solid plate) in the box. Every site also requires: composite alpha < 0.98, plate alpha < 0.98, within 3 px of solid hair and of the solid plate, inside the figure's 3 px closing, NOT within 1 px of the figure's closing exterior, and NOT a v2 intent-required pixel. A fill pixel that still touches visible background (an unfilled intent pocket) keeps alpha 0.5 as a one-step taper; a site with more than 4 such px is rejected. 'leave' lists inspected places deliberately not filled. Geometry only; no art.",
+  "shade": 0.85,
+  "cases": {
+    "girl/girl-long/walk/hc-brown": {
+      "base_patch": "r1 shade85 (reviewed); kept pixel-for-pixel",
+      "sites": [
+        {
+          "name": "jaw-neck contact seam",
+          "kind": "contact",
+          "box": [
+            222,
+            196,
+            258,
+            232
+          ],
+          "plate": "skin",
+          "why": "ChatGPT r1 review: magenta seam beneath the earlobe along the jaw/neck in the browser render. Partial-cover line between the hair and the jaw contour; hair belongs behind the jaw here."
+        },
+        {
+          "name": "far-side jaw and cheek contact seam",
+          "kind": "contact",
+          "box": [
+            288,
+            126,
+            320,
+            214
+          ],
+          "plate": "skin",
+          "why": "Faint background line along the far temple, cheek and jaw where the hair sits behind the face; same jaw-line leakage as the near side."
+        },
+        {
+          "name": "far-side neck contact seam",
+          "kind": "contact",
+          "box": [
+            268,
+            210,
+            280,
+            230
+          ],
+          "plate": "skin",
+          "why": "Faint background line where the far side of the neck meets the hair behind it."
+        }
+      ],
+      "leave": [
+        {
+          "name": "hair over collar edge",
+          "box": [
+            222,
+            222,
+            245,
+            234
+          ],
+          "why": "hair-to-shirt line; reported with its background energy, not filled unless the leak is visible"
+        }
+      ]
+    },
+    "girl/girl-buns/walk/hc-brown": {
+      "sites": [
+        {
+          "name": "near-ear crescent",
+          "kind": "gap",
+          "box": [
+            190,
+            170,
+            210,
+            190
+          ],
+          "why": "Background slit between the side hair and the top-front of the ear."
+        },
+        {
+          "name": "far-side face contact seam",
+          "kind": "contact",
+          "box": [
+            298,
+            136,
+            320,
+            208
+          ],
+          "plate": "skin",
+          "why": "Faint background line along the far temple, cheek and jaw where the hair sits behind the face."
+        }
+      ],
+      "leave": [
+        {
+          "name": "side-of-head slit",
+          "box": [
+            178,
+            144,
+            192,
+            162
+          ],
+          "why": "opens onto the exterior at the hair edge: a fill would become new outline (new contour art); left for review"
+        },
+        {
+          "name": "pocket tip below the crescent",
+          "box": [
+            194,
+            182,
+            200,
+            188
+          ],
+          "why": "v2 intent-required: the crescent meets open background below the hair lock; filling would draw a new contour"
+        },
+        {
+          "name": "tendril root at the jaw",
+          "box": [
+            206,
+            200,
+            230,
+            212
+          ],
+          "why": "slit and intent pixels where the hanging tendril leaves the head; it opens to real background (negative space)"
+        }
+      ]
+    },
+    "boy/boy-wavy/walk/hc-brown": {
+      "sites": [
+        {
+          "name": "near-ear crescent",
+          "kind": "gap",
+          "box": [
+            186,
+            160,
+            206,
+            194
+          ],
+          "why": "Tall background slit between the shaggy side hair and the ear, plus the contact band at the lobe."
+        },
+        {
+          "name": "far-side temple and face contact seam",
+          "kind": "contact",
+          "box": [
+            297,
+            111,
+            317,
+            165
+          ],
+          "plate": "skin",
+          "why": "Faint background line along the far temple and cheek where the shaggy hair sits behind the face."
+        }
+      ],
+      "leave": [
+        {
+          "name": "neck slit above the collar",
+          "box": [
+            228,
+            206,
+            246,
+            218
+          ],
+          "why": "inner corner of a large open space between the hair tuft and the shoulder; filling would add a new exterior contour (new art beyond a local repair)"
+        }
+      ]
+    },
+    "girl/girl-ponytail/walk/hc-brown": {
+      "sites": [
+        {
+          "name": "near-ear sliver",
+          "kind": "gap",
+          "box": [
+            192,
+            176,
+            206,
+            200
+          ],
+          "why": "Narrow background sliver between the side hair and the ear."
+        },
+        {
+          "name": "far-temple contact seam",
+          "kind": "contact",
+          "box": [
+            298,
+            118,
+            316,
+            150
+          ],
+          "plate": "skin",
+          "why": "Faint background line between the hair strand and the forehead edge on the far side."
+        },
+        {
+          "name": "near-side jaw contact seam below the lobe",
+          "kind": "contact",
+          "box": [
+            200,
+            196,
+            220,
+            210
+          ],
+          "plate": "skin",
+          "why": "Faint background line where the jaw below the earlobe meets the hair behind it."
+        }
+      ],
+      "leave": []
+    },
+    "girl/girl-curly/walk/hc-brown": {
+      "sites": [
+        {
+          "name": "far-side face contact seam (temple to jaw)",
+          "kind": "contact",
+          "box": [
+            294,
+            116,
+            330,
+            212
+          ],
+          "plate": "skin",
+          "why": "Faint background line along the far temple and cheek where the curls sit behind the face (continues above the brow end)."
+        },
+        {
+          "name": "near-side jaw contact seam",
+          "kind": "contact",
+          "box": [
+            194,
+            174,
+            252,
+            216
+          ],
+          "plate": "skin",
+          "why": "Faint background line along the near jaw from the earlobe toward the chin, where curls sit behind it."
+        },
+        {
+          "name": "neck contact seam",
+          "kind": "contact",
+          "box": [
+            268,
+            207,
+            297,
+            231
+          ],
+          "plate": "skin",
+          "why": "Faint background line where the far side of the neck meets the curls behind it."
+        }
+      ],
+      "leave": [
+        {
+          "name": "temple notch",
+          "box": [
+            188,
+            108,
+            206,
+            130
+          ],
+          "why": "opens onto the exterior at its upper end: a fill would become new outline. Readings: missing hair mass behind the curl near the skull, or a curl-loop opening like those on the outer silhouette. Intent unresolved; left for review"
+        },
+        {
+          "name": "curl-loop openings on the outer silhouette",
+          "box": [
+            318,
+            140,
+            345,
+            260
+          ],
+          "why": "background through curl loops at the figure's edge reads as intended curl texture"
+        }
+      ]
+    }
+  }
+}

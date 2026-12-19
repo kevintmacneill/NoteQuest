@@ -1,0 +1,62 @@
+{
+ "_doc": "colour expansion: reviewed brown walk patches (Long r1+r2+r3a, Ponytail r2) carried by hq_proto_recolour.py; no new sites",
+ "shade": 0.85,
+ "cases": {
+  "girl/girl-long/walk/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/walk/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/walk/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/walk/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/walk/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/walk/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-long/walk/hc-platinum": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/walk/hc-black": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/walk/hc-darkbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/walk/hc-lightbrown": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/walk/hc-auburn": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/walk/hc-ginger": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/walk/hc-blonde": {
+   "sites": [],
+   "leave": []
+  },
+  "girl/girl-ponytail/walk/hc-platinum": {
+   "sites": [],
+   "leave": []
+  }
+ }
+}
