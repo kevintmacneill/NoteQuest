@@ -46,6 +46,10 @@ Operations (spec["cases"][id]["ops"], applied in order):
   transplant    Redraw a region with this layer's own strand texture: `polygon` is filled from the same layer at
                 `src_offset` (optionally mirrored, `flip_x`/`flip_cx`); `mode` under|replace, `keep_polygon` cut,
                 `behind_plates` (new hair hidden by the plates, i.e. behind the head/neck), `rim_px`/`rim_shade`.
+  restrand      (C6) Re-texture a region with this layer's own strands along the hair flow: RGB inside `box` (& `polygon`)
+                is resampled (bilinear, premultiplied) from `src_offset` with a `shear` that follows the strand slant,
+                blended in over `feather` px (`mix`); within `edge_px` of the silhouette a graded contact shade
+                (`edge_shade` at the edge, 1 inside). Alpha is never changed.
   Any op may carry `shield_remove_only: true`: on the eye/brow shield it may then REMOVE hair alpha (a detached
                 hair speck lying on the brow art; hair RGB kept, plate untouched, never adds hair); reported per op.
   Any op may carry `colours: [..]`: it is then applied only to those hair colours (skipped and reported otherwise).
@@ -431,7 +435,46 @@ def op_even(F, op):
     return out
 
 
-OPS = {'dered': op_dered, 'pinholes': op_pinholes, 'islands': op_islands, 'dematte': op_dematte, 'levels': op_levels, 'despeckle': op_despeckle, 'contour': op_contour, 'decontaminate': op_decontaminate, 'edge': op_edge, 'seal': op_seal, 'tone': op_tone, 'occlude': op_occlude, 'transplant': op_transplant, 'even': op_even}
+def op_restrand(F, op):
+    """C6. Re-texture a region with this layer's own strands ALONG THE HAIR FLOW, keeping alpha exactly (silhouette and
+    coverage unchanged; only straight RGB changes). Inside `box` & `polygon` the colour comes from the same layer at
+    sx = x + dx + `shear` * (y - box top), sy = y + dy (nearest pixel, `src_offset` = [dx, dy]); `shear` follows the
+    strand slant so copied strands lean like their neighbours instead of standing as vertical bars. The new colour is
+    blended in with weight `mix` x w, where w ramps from 0 at the polygon edge to 1 at `feather` px inside it (no new
+    seam). Then a graded contact shade: hair within `edge_px` of the silhouette (alpha < 0.5 pixels inside the box) is
+    multiplied by edge_shade + (1 - edge_shade) * d / edge_px (d = distance to the silhouette), so the lock darkens
+    smoothly where it turns behind the neck instead of ending in a flat block or a 1-px outline. Alpha is never
+    changed; use with `colours` where only some colours need it."""
+    H, W = F.shape[:2]
+    bm = boxmask((H, W), op['box'])
+    inside = bm & (poly_coverage((H, W), op['polygon']) >= 0.5) if op.get('polygon') else bm
+    fe = op.get('feather', 0)
+    w = np.clip(ndimage.distance_transform_edt(inside) / fe, 0, 1) if fe else inside.astype(np.float32)
+    w = w * inside * op.get('mix', 1.0)
+    dx, dy = op.get('src_offset', [0, 0])
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    sx = xx + dx + op.get('shear', 0.0) * (yy - op['box'][1]); sy = yy + dy
+    # bilinear source sample on premultiplied colour (a sheared copy sampled by nearest pixel staircases every few rows
+    # and scrambles the strand stripes into a mottled texture)
+    pm = np.concatenate([F[..., :3] * F[..., 3:4], F[..., 3:4]], -1)
+    S = np.stack([ndimage.map_coordinates(pm[..., k], [sy, sx], order=1, mode='nearest') for k in range(4)], -1)
+    S[..., :3] = S[..., :3] / np.maximum(S[..., 3:4], 1e-6)
+    a = F[..., 3]
+    ok = (S[..., 3] >= 0.5) & (a > 0)          # only take colour from real hair
+    w = np.where(ok, w, 0)
+    out = F.copy()
+    out[..., :3] = F[..., :3] * (1 - w[..., None]) + S[..., :3] * w[..., None]
+    ep = op.get('edge_px', 0)
+    if ep:
+        d = ndimage.distance_transform_edt(a >= 0.5)
+        f = op.get('edge_shade', 0.8) + (1 - op.get('edge_shade', 0.8)) * np.clip((d - 0.5) / ep, 0, 1)
+        sel = inside & (a > 0)
+        out[..., :3] = np.where(sel[..., None], out[..., :3] * f[..., None], out[..., :3])
+    out[..., 3] = a
+    return np.clip(out, 0, 1)
+
+
+OPS = {'restrand': op_restrand, 'dered': op_dered, 'pinholes': op_pinholes, 'islands': op_islands, 'dematte': op_dematte, 'levels': op_levels, 'despeckle': op_despeckle, 'contour': op_contour, 'decontaminate': op_decontaminate, 'edge': op_edge, 'seal': op_seal, 'tone': op_tone, 'occlude': op_occlude, 'transplant': op_transplant, 'even': op_even}
 
 
 def main(argv=None):
