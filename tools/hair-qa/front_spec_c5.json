@@ -12208,7 +12208,7 @@
      "name": "C5 final girl_girl-long_wave__C5S01 temple hair edge across the brow tail: one continuous diagonal sweep",
      "box": [
       206,
-      136,
+      138,
       220,
       158
      ],
@@ -12218,12 +12218,12 @@
        130
       ],
       [
-       222,
+       230,
        130
       ],
       [
-       218.6,
-       137.0
+       230,
+       138.5
       ],
       [
        217.4,
@@ -12289,7 +12289,7 @@
      "rim_px": 1,
      "rim_shade": 0.9,
      "shield_remove_only": true,
-     "why": "C5 final inspection: across the brow height (y 144-150) the temple hair still ended in a hard 7-px vertical edge at x=212 (alpha 0.9 -> 0 with no anti-aliasing) between the sloped edge above and the C5S01 curve below, so the brow tail looked clipped. The edge is redrawn as one continuous anti-aliased diagonal sweep from the hairline above (218,137) to the C5S01 curve (209,158). Cut only: hair alpha goes down (shield_remove_only on the brow shield: hair RGB kept, plate untouched, nothing added), which re-exposes 1-2 px of the plate's own brow tail per row."
+     "why": "C5 final inspection: across the brow height (y 144-150) the temple hair still ended in a hard 7-px vertical edge at x=212 (alpha 0.9 -> 0 with no anti-aliasing) between the sloped edge above and the C5S01 curve below, so the brow tail looked clipped. The edge is redrawn as one continuous anti-aliased diagonal sweep from the hairline above (218,137) to the C5S01 curve (209,158). Cut only: hair alpha goes down (shield_remove_only on the brow shield: hair RGB kept, plate untouched, nothing added), which re-exposes 1-2 px of the plate's own brow tail per row. The cut starts at y=138.5 so the hairline anti-aliasing above (y<=138) is untouched (a first version also thinned the faint hairline pixel (220,137) to alpha 0.11, which HQ-10 counted as detached haze)."
     },
     {
      "op": "levels",
