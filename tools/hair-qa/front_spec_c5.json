@@ -12204,6 +12204,94 @@
      "why": "C5S01: below the brow tail the left temple hair edge still ran near-vertically (x~213) with the r3 bulge, so the brow tail looked clipped in a notch with a cut edge under it. The edge across the brow itself (y<=149) lies on the eye/brow shield and cannot change; from there down it is redrawn as one smooth anti-aliased curve sweeping down-left toward the outer eye corner (continuing the direction of the hair edge over the brow, as the long front/walk and the other girls' wave temples do), with the usual 1-px darker rim. Replaces the r3 bulge op."
     },
     {
+     "op": "contour",
+     "name": "C5 final girl_girl-long_wave__C5S01 temple hair edge across the brow tail: one continuous diagonal sweep",
+     "box": [
+      206,
+      136,
+      220,
+      158
+     ],
+     "keep_polygon": [
+      [
+       190,
+       130
+      ],
+      [
+       222,
+       130
+      ],
+      [
+       218.6,
+       137.0
+      ],
+      [
+       217.4,
+       138.5
+      ],
+      [
+       216.0,
+       140.0
+      ],
+      [
+       214.7,
+       141.5
+      ],
+      [
+       213.6,
+       143.0
+      ],
+      [
+       212.7,
+       144.5
+      ],
+      [
+       212.0,
+       146.0
+      ],
+      [
+       211.4,
+       147.5
+      ],
+      [
+       210.9,
+       149.0
+      ],
+      [
+       210.5,
+       150.5
+      ],
+      [
+       210.15,
+       152.0
+      ],
+      [
+       209.85,
+       153.5
+      ],
+      [
+       209.6,
+       155.0
+      ],
+      [
+       209.35,
+       156.5
+      ],
+      [
+       209.1,
+       158.0
+      ],
+      [
+       190,
+       158
+      ]
+     ],
+     "rim_px": 1,
+     "rim_shade": 0.9,
+     "shield_remove_only": true,
+     "why": "C5 final inspection: across the brow height (y 144-150) the temple hair still ended in a hard 7-px vertical edge at x=212 (alpha 0.9 -> 0 with no anti-aliasing) between the sloped edge above and the C5S01 curve below, so the brow tail looked clipped. The edge is redrawn as one continuous anti-aliased diagonal sweep from the hairline above (218,137) to the C5S01 curve (209,158). Cut only: hair alpha goes down (shield_remove_only on the brow shield: hair RGB kept, plate untouched, nothing added), which re-exposes 1-2 px of the plate's own brow tail per row."
+    },
+    {
      "op": "levels",
      "name": "C5 girl_girl-long_wave__C5S03 last semi-transparent hair pixels at the hair/arm/sleeve corner made opaque",
      "box": [
